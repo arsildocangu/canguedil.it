@@ -43,13 +43,15 @@ const localBusinessLd = {
     longitude: seo.jsonLdBusiness.geo.lng
   },
   openingHoursSpecification: seo.jsonLdBusiness.openingHours.map((h) => {
-    const [days, times] = h.split(' ');
+    const parts = h.split(' ');
+    const days = parts[0] ?? '';
+    const times = parts[1] ?? '';
     const [opens, closes] = times.split('-');
     return {
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: days.split('-').map((d) => dayOfWeekMap[d] ?? d),
-      opens,
-      closes
+      opens: opens ?? '',
+      closes: closes ?? ''
     };
   }),
   areaServed: seo.jsonLdBusiness.areaServed.map((c) => ({

@@ -1,0 +1,19 @@
+---
+interface Props {
+  phone: string;
+}
+
+const { phone } = Astro.props;
+const cleanPhone = phone.replace(/[^\d+]/g, '');
+---
+
+<a
+  href={`https://wa.me/${cleanPhone}`}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="whatsapp-btn"
+  title="Chatta con noi su WhatsApp"
+  aria-label="Contattaci su WhatsApp"
+>
+  <i class="fab fa-whatsapp"></i>
+</a>
