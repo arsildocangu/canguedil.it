@@ -12,7 +12,7 @@ const ROOT = join(__dirname, '..');
 const SRC = join(ROOT, 'dist');
 const DEST = join(ROOT, 'docs');
 
-const PRESERVE = new Set(['CNAME', '.git']);
+const PRESERVE = new Set(['CNAME', '.git', 'superpowers']);
 
 async function copyDir(srcDir, destDir) {
   await fs.mkdir(destDir, { recursive: true });
