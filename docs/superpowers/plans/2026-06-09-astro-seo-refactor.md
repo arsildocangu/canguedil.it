@@ -208,7 +208,7 @@ git commit -m "chore: scaffold Astro 4 project with strict TS and sitemap"
 
 **Files:**
 - Create: `src/content/config.ts`
-- Create: `src/content/site/homepage.md`
+- Create: `src/content/site/homepage.json` (JSON, non `.md` — Astro richiede JSON/YAML per `type: 'data'`)
 
 - [ ] **Step 1: Creare `src/content/config.ts` con schema Zod**
 
@@ -348,7 +348,7 @@ Note:
 - `z.string().url()` su tutti gli URL per validazione
 - `length(3)` su features, `length(6)` su services per matchare il design
 
-- [ ] **Step 2: Creare `src/content/site/homepage.md` con frontmatter completo**
+- [ ] **Step 2: Creare `src/content/site/homepage.json` con frontmatter completo**
 
 Contenuto del file (frontmatter YAML `---` ... `---` seguito da body vuoto):
 
@@ -531,12 +531,12 @@ faq:
 npx astro sync
 ```
 
-Expected: nessun errore. Se Zod segnala problemi (es. `description` troppo lunga, icona non valida), correggere il file `homepage.md` e rilanciare.
+Expected: nessun errore. Se Zod segnala problemi (es. `description` troppo lunga, icona non valida), correggere il file `homepage.json` e rilanciare.
 
 - [ ] **Step 4: Commit**
 
 ```bash
-git add src/content/config.ts src/content/site/homepage.md
+git add src/content/config.ts src/content/site/homepage.json
 git commit -m "feat(content): add site collection with Zod schema and SEO homepage data"
 ```
 
@@ -755,7 +755,7 @@ Note:
 npx astro check
 ```
 
-Expected: zero errori. Se Zod lamenta un campo, controlla `homepage.md` (vedi Task 2 Step 2).
+Expected: zero errori. Se Zod lamenta un campo, controlla `homepage.json` (vedi Task 2 Step 2).
 
 - [ ] **Step 3: Verificare output JSON-LD in dev**
 
@@ -1477,7 +1477,7 @@ import BackToTop from '../components/BackToTop.astro';
 const entries = await getCollection('site');
 const homepage = entries[0];
 if (!homepage) {
-  throw new Error('homepage.md non trovata in src/content/site/');
+  throw new Error('homepage.json non trovata in src/content/site/');
 }
 const seo = homepage.data;
 
@@ -1833,7 +1833,7 @@ GitHub Pages serve `docs/` su `https://canguedil.it`.
 - Robots: `https://canguedil.it/robots.txt`
 - JSON-LD: `LocalBusiness` + `FAQPage` iniettati in `<head>`
 
-Per modificare meta/description/keywords/FAQ, editare `src/content/site/homepage.md`.
+Per modificare meta/description/keywords/FAQ, editare `src/content/site/homepage.json`.
 
 Per aggiungere/rimuovere sezioni, editare i componenti in `src/components/`.
 
@@ -1843,7 +1843,7 @@ Per aggiungere/rimuovere sezioni, editare i componenti in `src/components/`.
 src/
 ├── layouts/Layout.astro       # <head> SEO + slot
 ├── components/                # 9 componenti riutilizzabili
-├── content/site/              # homepage.md (YAML frontmatter)
+├── content/site/              # homepage.json (data collection)
 ├── scripts/main.ts            # JS vanilla convertito a TS
 ├── styles/global.css          # CSS originale copiato 1:1
 └── pages/index.astro          # orchestrazione homepage
@@ -1855,7 +1855,7 @@ docs/                          # OUTPUT build (tracciato da git)
 
 ## Note operative
 
-- I contenuti SEO vivono in `src/content/site/homepage.md` (modifica → rebuild → push).
+- I contenuti SEO vivono in `src/content/site/homepage.json` (modifica → rebuild → push).
 - Il CSS è in `src/styles/global.css` ed è una copia 1:1 del CSS originale.
 - I test sono manuali (diff visivo, curl, Lighthouse).
 - I branch sperimentali vecchi (`redesign/*`, `feature/ui-refresh`, `feature/sobrio-elegante-responsive`) sono da cancellare dopo merge di `feature/astro-seo`.

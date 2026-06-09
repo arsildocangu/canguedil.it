@@ -70,7 +70,7 @@ src/  ──astro build──>  dist/  ──copy──>  docs/  ──git push�
 │   ├── content/
 │   │   ├── config.ts
 │   │   └── site/
-│   │       └── homepage.md
+│   │       └── homepage.json
 │   ├── scripts/
 │   │   └── main.ts
 │   ├── lib/
@@ -210,7 +210,9 @@ const site = defineCollection({
 export const collections = { site };
 ```
 
-**File `src/content/site/homepage.md`:** frontmatter YAML con tutti i campi. Testi riscritti in italiano con keyword locali naturali.
+**File `src/content/site/homepage.json`:** JSON con tutti i campi del frontmatter. Testi riscritti in italiano con keyword locali naturali.
+
+> Nota implementativa: il piano originale prevedeva `homepage.md`; in fase di esecuzione è stato convertito a `.json` perché Astro richiede `type: 'data'` con file `.json`/`.yaml` (non `.md`).
 
 ## Head SEO e JSON-LD
 
