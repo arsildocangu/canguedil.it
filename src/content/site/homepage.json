@@ -22,7 +22,8 @@
   "locale": "it_IT",
   "hero": {
     "eyebrow": "Dal 2001",
-    "title": "Costruiamo il tuo futuro",
+    "title": "Costruiamo",
+    "tagline": "il tuo futuro",
     "subtitle": "Impresa edile a Montecarlo (Lucca): ristrutturazioni, nuove costruzioni, piscine e lavori in pietra in tutta la Toscana. Materiali di prima scelta, professionisti qualificati.",
     "ctaPrimary": {
       "label": "I nostri servizi",
@@ -83,7 +84,7 @@
         "description": "Progettiamo e costruiamo piscine di ogni dimensione a Montecarlo, Lucca, Pistoia e in tutta la Toscana. Scavo, struttura, impermeabilizzazione, rivestimento e impianto di filtrazione completo."
       },
       {
-        "icon": "home",
+        "icon": "roof",
         "title": "Tetti e coperture",
         "description": "Realizzazione, ripristino e manutenzione di tetti e coperture con materiali di alta qualità. Isolamento termico ottimale e impermeabilizzazione perfetta per proteggere la tua casa negli anni."
       },

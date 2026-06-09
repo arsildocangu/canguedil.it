@@ -13,6 +13,7 @@ const site = defineCollection({
     hero: z.object({
       eyebrow: z.string(),
       title: z.string().max(70),
+      tagline: z.string().max(70),
       subtitle: z.string().max(200),
       ctaPrimary: z.object({ label: z.string(), href: z.string() }),
       ctaSecondary: z.object({ label: z.string(), href: z.string() })
@@ -33,7 +34,7 @@ const site = defineCollection({
       title: z.string(),
       subtitle: z.string(),
       items: z.array(z.object({
-        icon: z.enum(['home', 'tools', 'dungeon', 'swimming-pool', 'border-all']),
+        icon: z.enum(['home', 'tools', 'dungeon', 'swimming-pool', 'border-all', 'roof', 'hammer', 'hard-hat']),
         title: z.string(),
         description: z.string().max(280)
       })).length(6)

@@ -9,7 +9,10 @@ export const serviceIconMap: Record<string, string> = {
   tools: 'fas fa-tools',
   dungeon: 'fas fa-dungeon',
   'swimming-pool': 'fas fa-swimming-pool',
-  'border-all': 'fas fa-border-all'
+  'border-all': 'fas fa-border-all',
+  roof: 'fas fa-house-chimney',
+  hammer: 'fas fa-hammer',
+  'hard-hat': 'fas fa-hard-hat'
 };
 
 export function resolveIcon(name: string, map: Record<string, string>): string {

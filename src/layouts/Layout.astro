@@ -119,8 +119,8 @@ const ogImageUrl = new URL(seo.ogImage, seo.canonical).toString();
     rel="stylesheet"
   />
 
-  <script type="application/ld+json" set:html={JSON.stringify(localBusinessLd)} />
-  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(localBusinessLd)} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(faqLd)} />
 </head>
 <body>
   <slot />
