@@ -20,7 +20,7 @@ Convertire il sito statico `canguedil.it` (impresa edile familiare, Montecarlo L
 ## Vincoli
 
 - **Scope conversione:** singola homepage (nessuna pagina nuova)
-- **Nessun contenuto nuovo generato dall'utente** (decide lui cosa scrivere → in realtà l'utente ha demandato a me la riscrittura testi SEO)
+- **Testi SEO:** riscrittura demandata all'agente (utente non vuole scrivere contenuti), keyword locali decise da agente in fase di implementazione sotto review utente
 - **Nessun framework CSS aggiuntivo** (niente Tailwind, niente Bootstrap)
 - **Niente Three.js / 3D / modelli glTF** (versione `main` non li ha)
 - **Costo zero** per tool e servizi: Astro è MIT, GitHub Pages è free, Pirsch free tier fino a 100k pageview
@@ -342,7 +342,7 @@ git push origin feature/astro-seo
 
 | Rischio | Probabilità | Impatto | Mitigazione |
 |---|---|---|---|
-| Regressione visiva vs online | Media | Alto | CSS copia 1:1, diff visivo locale pre-merge |
+| Regressione visiva vs online | Bassa | Alto | CSS copia 1:1, diff visivo locale pre-merge obbligatorio |
 | `astro check` fallisce su Zod | Bassa | Medio (build rotto) | Validazione a build time, messaggio Zod esplicito |
 | 404 su asset dopo copy | Bassa | Alto | Script preserva `public/`, test curl post-deploy |
 | Google non ri-scansiona subito | Alta | Basso (SEO graduale) | Search Console "Ispeziona URL" per forzare |
@@ -355,6 +355,11 @@ git push origin feature/astro-seo
 - PR con descrizione benefici SEO
 - Review dell'utente (o suo agente) prima del merge
 - Merge finale → GitHub Pages si ri-deploya automaticamente (qualche minuto)
+- **Cleanup branch sperimentali:** dopo merge di `feature/astro-seo` decidere se mantenere, rinominare o cancellare i 4 branch sperimentali (`redesign/threejs-3d`, `redesign/blueprint-animated`, `feature/sobrio-elegante-responsive`, `feature/ui-refresh`) per evitare confusione
+
+## Decisioni pendenti da confermare utente
+
+- **Analytics Pirsch:** proposto come default (free, GDPR ok, no cookie banner). Se utente preferisce zero analytics o altro servizio, modificare in fase di implementazione.
 
 ## Fuori scope (esplicito, anche se potrebbe servire)
 
