@@ -121,7 +121,7 @@ Creare `package.json` con questo contenuto esatto:
   },
   "dependencies": {
     "astro": "^4.16.18",
-    "@astrojs/sitemap": "^3.2.1",
+    "@astrojs/sitemap": "3.4.0",
     "@astrojs/check": "^0.9.4",
     "typescript": "^5.6.3"
   }

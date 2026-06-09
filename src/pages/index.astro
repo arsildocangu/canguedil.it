@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Services from '../components/Services.astro';
+import Projects from '../components/Projects.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFab from '../components/WhatsAppFab.astro';
+import BackToTop from '../components/BackToTop.astro';
+
+const entries = await getCollection('site');
+const homepage = entries[0];
+if (!homepage) {
+  throw new Error('homepage.json non trovata in src/content/site/');
+}
+const seo = homepage.data;
+
+const navLinks = [
+  { label: 'Home', href: '#home' },
+  { label: 'Chi siamo', href: '#about' },
+  { label: 'Servizi', href: '#services' },
+  { label: 'Galleria', href: '#projects' },
+  { label: 'Contatti', href: '#contact' }
+];
+---
+
+<Layout seo={seo}>
+  <Header links={navLinks} />
+  <main>
+    <Hero data={seo.hero} />
+    <About data={seo.about} />
+    <Services data={seo.services} />
+    <Projects data={seo.projects} />
+    <Contact data={seo.contact} />
+  </main>
+  <Footer data={seo.footer} links={navLinks} />
+  <BackToTop />
+  <WhatsAppFab phone={seo.contact.info.phone} />
+</Layout>
