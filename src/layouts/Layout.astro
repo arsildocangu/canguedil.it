@@ -1,0 +1,129 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import '../styles/global.css';
+
+interface Props {
+  seo: CollectionEntry<'site'>['data'];
+}
+
+const { seo } = Astro.props;
+
+const dayOfWeekMap: Record<string, string> = {
+  Mo: 'Monday',
+  Tu: 'Tuesday',
+  We: 'Wednesday',
+  Th: 'Thursday',
+  Fr: 'Friday',
+  Sa: 'Saturday',
+  Su: 'Sunday'
+};
+
+const localBusinessLd = {
+  '@context': 'https://schema.org',
+  '@type': 'GeneralContractor',
+  additionalType: 'https://schema.org/RoofingContractor',
+  name: seo.jsonLdBusiness.name,
+  image: seo.jsonLdBusiness.image,
+  telephone: seo.jsonLdBusiness.telephone,
+  email: seo.jsonLdBusiness.email,
+  url: seo.canonical,
+  foundingDate: '2001',
+  priceRange: seo.jsonLdBusiness.priceRange,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: seo.jsonLdBusiness.address.street,
+    postalCode: seo.jsonLdBusiness.address.postalCode,
+    addressLocality: seo.jsonLdBusiness.address.city,
+    addressRegion: seo.jsonLdBusiness.address.region,
+    addressCountry: seo.jsonLdBusiness.address.country
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: seo.jsonLdBusiness.geo.lat,
+    longitude: seo.jsonLdBusiness.geo.lng
+  },
+  openingHoursSpecification: seo.jsonLdBusiness.openingHours.map((h) => {
+    const [days, times] = h.split(' ');
+    const [opens, closes] = times.split('-');
+    return {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: days.split('-').map((d) => dayOfWeekMap[d] ?? d),
+      opens,
+      closes
+    };
+  }),
+  areaServed: seo.jsonLdBusiness.areaServed.map((c) => ({
+    '@type': 'City',
+    name: c
+  })),
+  sameAs: seo.jsonLdBusiness.sameAs
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: seo.faq.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer
+    }
+  }))
+};
+
+const ogImageUrl = new URL(seo.ogImage, seo.canonical).toString();
+---
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+  <title>{seo.title}</title>
+  <meta name="description" content={seo.description} />
+  <meta name="keywords" content={seo.keywords.join(', ')} />
+  <meta name="robots" content={seo.robots} />
+  <meta name="author" content="Cangu Edil" />
+  <meta name="theme-color" content={seo.themeColor} />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content={seo.locale} />
+  <meta property="og:title" content={seo.title} />
+  <meta property="og:description" content={seo.description} />
+  <meta property="og:url" content={seo.canonical} />
+  <meta property="og:site_name" content="Cangu Edil" />
+  <meta property="og:image" content={ogImageUrl} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Cangu Edil - Impresa edile Montecarlo (LU)" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={seo.title} />
+  <meta name="twitter:description" content={seo.description} />
+  <meta name="twitter:image" content={ogImageUrl} />
+
+  <link rel="canonical" href={seo.canonical} />
+  <link rel="icon" type="image/png" href="/assets/logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <script type="application/ld+json" set:html={JSON.stringify(localBusinessLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+</head>
+<body>
+  <slot />
+  <script>
+    import '../scripts/main.ts';
+  </script>
+</body>
+</html>
