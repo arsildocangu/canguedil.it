@@ -1,0 +1,217 @@
+{
+  "title": "Cangu Edil - Impresa edile a Montecarlo (LU), dal 2001",
+  "description": "Cangu Edil: impresa edile a Montecarlo (Lucca) specializzata in ristrutturazioni, nuove costruzioni, piscine e lavori in pietra in Toscana. Dal 2001.",
+  "keywords": [
+    "impresa edile Montecarlo",
+    "impresa edile Lucca",
+    "ristrutturazioni Lucca",
+    "ristrutturazioni Montecarlo",
+    "nuove costruzioni Toscana",
+    "piscine Montecarlo",
+    "piscine Lucca",
+    "lavori in pietra Toscana",
+    "costruzioni residenziali Lucca",
+    "edilizia Montecarlo",
+    "impresa edile Toscana",
+    "ristrutturazione appartamento",
+    "costruzione piscina interrata",
+    "impresa ristrutturazioni"
+  ],
+  "canonical": "https://canguedil.it",
+  "ogImage": "/assets/og-cover.png",
+  "locale": "it_IT",
+  "hero": {
+    "eyebrow": "Dal 2001",
+    "title": "Costruiamo",
+    "tagline": "il tuo futuro",
+    "subtitle": "Impresa edile a Montecarlo (Lucca): ristrutturazioni, nuove costruzioni, piscine e lavori in pietra in tutta la Toscana. Materiali di prima scelta, professionisti qualificati.",
+    "ctaPrimary": {
+      "label": "I nostri servizi",
+      "href": "#services"
+    },
+    "ctaSecondary": {
+      "label": "Contattaci",
+      "href": "#contact"
+    }
+  },
+  "about": {
+    "title": "Chi siamo",
+    "subtitle": "Dal 2001 realizziamo i tuoi progetti con competenza e professionalità in Toscana",
+    "paragraphs": [
+      "Dal 2001, **Cangu Edil** si distingue nel settore edilizio toscano per la qualità delle sue realizzazioni e per l'affidabilità dimostrata in oltre vent'anni di attività. La nostra impresa familiare, con sede a Montecarlo in provincia di Lucca, è specializzata in costruzioni residenziali, ristrutturazioni complete, realizzazione di piscine e lavorazioni in pietra naturale.",
+      "Utilizziamo solo materiali certificati di prima scelta e ci avvaliamo di professionisti qualificati per garantire risultati eccellenti e duraturi. Ogni progetto viene seguito con cura, dal sopralluogo alla consegna chiavi in mano. La soddisfazione del cliente è da sempre la nostra priorità: la maggior parte dei nostri lavori deriva dal passaparola positivo di chi ci ha scelto."
+    ],
+    "features": [
+      {
+        "icon": "medal",
+        "title": "Qualità garantita",
+        "text": "Materiali certificati e tecniche all'avanguardia per risultati che durano nel tempo, nel rispetto delle normative edilizie vigenti."
+      },
+      {
+        "icon": "clock",
+        "title": "Rispetto dei tempi",
+        "text": "Ci impegniamo a rispettare scrupolosamente i tempi concordati: cronoprogramma dettagliato, comunicazione costante, zero sorprese."
+      },
+      {
+        "icon": "handshake",
+        "title": "Assistenza completa",
+        "text": "Ti guidiamo in ogni fase: progettazione, pratiche edilizie, scelta materiali, direzione lavori e consegna finale. Un unico referente."
+      }
+    ]
+  },
+  "services": {
+    "title": "I nostri servizi",
+    "subtitle": "Soluzioni edili complete per ogni tua esigenza, dalla ristrutturazione alla nuova costruzione",
+    "items": [
+      {
+        "icon": "home",
+        "title": "Costruzioni residenziali",
+        "description": "Realizziamo abitazioni moderne e funzionali a Montecarlo, Lucca e in Toscana, curate in ogni dettaglio. Dalla villetta unifamiliare al piccolo condominio: standard qualitativi elevati e personalizzazione completa."
+      },
+      {
+        "icon": "tools",
+        "title": "Ristrutturazioni complete",
+        "description": "Trasformiamo appartamenti, ville e locali datati in ambienti moderni e confortevoli. Interveniamo su murature, pavimenti, impianti, infissi e finiture. Ristrutturazioni chiavi in mano in provincia di Lucca."
+      },
+      {
+        "icon": "dungeon",
+        "title": "Costruzioni in pietra",
+        "description": "Specializzati in costruzioni e rivestimenti in pietra naturale in Toscana: muretti a secco, facciate, pavimentazioni e dettagli architettonici. Tradizione artigiana unita a tecniche moderne."
+      },
+      {
+        "icon": "swimming-pool",
+        "title": "Piscine interrate e fuori terra",
+        "description": "Progettiamo e costruiamo piscine di ogni dimensione a Montecarlo, Lucca, Pistoia e in tutta la Toscana. Scavo, struttura, impermeabilizzazione, rivestimento e impianto di filtrazione completo."
+      },
+      {
+        "icon": "roof",
+        "title": "Tetti e coperture",
+        "description": "Realizzazione, ripristino e manutenzione di tetti e coperture con materiali di alta qualità. Isolamento termico ottimale e impermeabilizzazione perfetta per proteggere la tua casa negli anni."
+      },
+      {
+        "icon": "border-all",
+        "title": "Pavimentazioni interne ed esterne",
+        "description": "Fornitura e posa di pavimenti interni ed esterni in gres porcellanato, marmo, pietra naturale, parquet e resine. Ogni esigenza estetica e funzionale, per interni ed esterni."
+      }
+    ]
+  },
+  "projects": {
+    "title": "Le nostre realizzazioni",
+    "subtitle": "Scopri i nostri cantieri in Toscana e le recensioni dei clienti che ci hanno scelto",
+    "instagram": {
+      "url": "https://www.instagram.com/canguedil?igsh=MXU5cTh0N3NuNHFiZg==",
+      "title": "Galleria progetti",
+      "cta": "Segui su Instagram",
+      "heading": "Ispirazione quotidiana",
+      "text": "Segui i nostri cantieri in tempo reale a Montecarlo, Lucca e dintorni: foto prima e dopo, dettagli costruttivi, lavori in pietra e piscine ultimate."
+    },
+    "maps": {
+      "url": "https://maps.app.goo.gl/1oNbQgrF24UNGzFN8",
+      "embedSrc": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2879.3092939644927!2d10.661735776495372!3d43.83737073501659!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12d5891390492817%3A0x281987514332204!2sCangu%20Edil!5e0!3m2!1sit!2sit!4v1732531570000!5m2!1sit!2sit",
+      "title": "Dicono di noi",
+      "cta": "Leggi le recensioni su Google",
+      "heading": "La voce dei clienti",
+      "text": "Leggi le recensioni verificate a 5 stelle su Google Maps: oltre vent'anni di lavori in Toscana raccontati da chi ci ha scelto."
+    }
+  },
+  "contact": {
+    "title": "Contattaci",
+    "subtitle": "Parliamo del tuo prossimo progetto edilizio in Toscana",
+    "info": {
+      "address": "Via di Montecarlo 79, 55015 Montecarlo (LU)",
+      "phone": "+39 338 751 8041",
+      "phoneHref": "+393387518041",
+      "email": "canguedil@gmail.com",
+      "hours": [
+        "Lun-Sab: 06:30-19:30",
+        "Domenica: Chiuso"
+      ]
+    },
+    "form": {
+      "title": "Richiedi preventivo",
+      "subjectPrefix": "Richiesta preventivo:",
+      "services": [
+        "Ristrutturazione",
+        "Nuova costruzione",
+        "Piscina",
+        "Tetto/Copertura",
+        "Pavimentazione",
+        "Costruzione in pietra",
+        "Altro"
+      ],
+      "cta": "Apri email e invia",
+      "hint": "Cliccando si aprirà la tua app email con i dati compilati"
+    }
+  },
+  "footer": {
+    "about": "Costruiamo il tuo futuro con passione e professionalità. Dal 2001 realizziamo abitazioni e spazi commerciali curati in ogni dettaglio a Montecarlo, Lucca e in Toscana.",
+    "socialInstagram": "https://www.instagram.com/canguedil?igsh=MXU5cTh0N3NuNHFiZg==",
+    "socialGoogle": "https://maps.app.goo.gl/1oNbQgrF24UNGzFN8",
+    "copyright": "© 2025 Cangu Edil - Tutti i diritti riservati."
+  },
+  "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+  "themeColor": "#C0A062",
+  "jsonLdBusiness": {
+    "name": "Cangu Edil",
+    "image": "https://canguedil.it/assets/logo.png",
+    "telephone": "+39 338 751 8041",
+    "email": "canguedil@gmail.com",
+    "address": {
+      "street": "Via di Montecarlo 79",
+      "postalCode": "55015",
+      "city": "Montecarlo",
+      "region": "LU",
+      "country": "IT"
+    },
+    "geo": {
+      "lat": 43.83737073501659,
+      "lng": 10.661735776495371
+    },
+    "openingHours": [
+      "Mo-Sa 06:30-19:30"
+    ],
+    "priceRange": "€€",
+    "areaServed": [
+      "Montecarlo",
+      "Lucca",
+      "Altopascio",
+      "Pescia",
+      "Capannori",
+      "Porcari",
+      "Pistoia",
+      "Montecatini Terme",
+      "Pisa",
+      "Firenze"
+    ],
+    "sameAs": [
+      "https://www.instagram.com/canguedil?igsh=MXU5cTh0N3NuNHFiZg==",
+      "https://maps.app.goo.gl/1oNbQgrF24UNGzFN8"
+    ]
+  },
+  "faq": [
+    {
+      "question": "Quanto costa una ristrutturazione a Montecarlo o Lucca?",
+      "answer": "Il costo di una ristrutturazione dipende da superficie, stato dell'immobile, qualità dei materiali e tipologia di intervento. Realizziamo sopralluoghi gratuiti e preventivi dettagliati e trasparenti. Contattaci per una consulenza senza impegno: studieremo la soluzione migliore per il tuo budget."
+    },
+    {
+      "question": "Lavorate anche fuori dalla provincia di Lucca?",
+      "answer": "Sì, operiamo in tutta la Toscana. Le aree principali sono Montecarlo, Lucca, Altopascio, Pescia, Capannori, Porcari, Pistoia, Montecatini Terme, Pisa e Firenze, ma valutiamo anche interventi in altre zone su richiesta."
+    },
+    {
+      "question": "Realizzate piscine interrate chiavi in mano?",
+      "answer": "Sì, ci occupiamo di tutte le fasi: progettazione, scavo, struttura, impermeabilizzazione, rivestimento, impianto di filtrazione, collaudo e consegna. Realizziamo piscine interrate di ogni forma e dimensione, con materiali di alta qualità e garanzia decennale sulla struttura."
+    },
+    {
+      "question": "Rilasciate certificazioni e garanzie sui lavori?",
+      "answer": "Certamente. Tutti i nostri lavori sono coperti da garanzia decennale sulla struttura e da garanzia biennale sulle finiture, come previsto dalla normativa italiana. Rilasciamo dichiarazioni di conformità sugli impianti, certificazioni energetiche (APE) e tutta la documentazione necessaria."
+    },
+    {
+      "question": "Da quanto tempo operate nel settore edile?",
+      "answer": "Cangu Edil opera dal 2001: oltre vent'anni di esperienza continuativa nel settore edile in Toscana, con centinaia di progetti realizzati tra ristrutturazioni, nuove costruzioni, piscine e lavori in pietra. La nostra storia parla attraverso le recensioni dei clienti su Google."
+    },
+    {
+      "question": "Fate anche piccoli interventi di manutenzione?",
+      "answer": "Sì, eseguiamo anche piccoli lavori di manutenzione ordinaria e straordinaria: tinteggiature, riparazioni di intonaco, sostituzione pavimenti, impermeabilizzazioni, manutenzione tetti. Contattaci per qualsiasi esigenza: troveremo la soluzione più adatta."
+    }
+  ]
+}

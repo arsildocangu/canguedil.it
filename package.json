@@ -1,0 +1,20 @@
+{
+  "name": "cangu-edil-site",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "deploy": "npm run build && node scripts/copy-dist-to-docs.mjs"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@astrojs/sitemap": "^3.4.0",
+    "astro": "^4.16.18",
+    "typescript": "^5.6.3"
+  }
+}

@@ -1,0 +1,37 @@
+---
+interface Link {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  links: Link[];
+}
+
+const { links } = Astro.props;
+---
+
+<header class="header">
+  <div class="container">
+    <nav class="navbar">
+      <div class="logo">
+        <img src="/assets/logo.png" alt="Cangu Edil Logo" class="logo-png" width="50" height="50" />
+      </div>
+      <ul class="nav-links" id="primary-navigation">
+        {links.map((link) => (
+          <li><a href={link.href}>{link.label}</a></li>
+        ))}
+      </ul>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Apri menu di navigazione"
+        aria-controls="primary-navigation"
+        aria-expanded="false"
+      >
+        <span class="line-1"></span>
+        <span class="line-2"></span>
+      </button>
+    </nav>
+  </div>
+</header>

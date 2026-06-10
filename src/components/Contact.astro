@@ -1,0 +1,94 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  data: CollectionEntry<'site'>['data']['contact'];
+}
+
+const { data } = Astro.props;
+const phoneHref = `tel:${data.info.phoneHref}`;
+const emailHref = `mailto:${data.info.email}`;
+---
+
+<section id="contact" class="contact section">
+  <div class="container">
+    <h2 class="section-title text-center reveal">{data.title}</h2>
+    <p class="section-subtitle text-center">{data.subtitle}</p>
+
+    <div class="contact-wrapper">
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <h3 class="contact-info-title">Contatti diretti</h3>
+          <p class="contact-text">
+            Siamo a tua disposizione per un consulto gratuito o per fornirti maggiori informazioni
+            sui nostri servizi. Contattaci o vieni a trovarci presso la nostra sede a Montecarlo.
+          </p>
+
+          <div class="contact-details">
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <div class="contact-item-content">
+                <h4>Sede</h4>
+                <p>{data.info.address}</p>
+              </div>
+            </div>
+
+            <a href={phoneHref} class="contact-item clickable">
+              <div class="contact-icon"><i class="fas fa-phone"></i></div>
+              <div class="contact-item-content">
+                <h4>Telefono</h4>
+                <p>{data.info.phone}</p>
+              </div>
+            </a>
+
+            <a href={emailHref} class="contact-item clickable">
+              <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+              <div class="contact-item-content">
+                <h4>Email</h4>
+                <p>{data.info.email}</p>
+              </div>
+            </a>
+
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fas fa-clock"></i></div>
+              <div class="contact-item-content">
+                <h4>Orari</h4>
+                <p>{data.info.hours[0]}<br />{data.info.hours[1]}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-container reveal delay-100">
+          <h3 class="contact-info-title">{data.form.title}</h3>
+          <form class="contact-form" id="contact-form">
+            <div class="form-group">
+              <input type="text" name="nome" id="form-nome" class="form-input" placeholder="Il tuo nome *" required />
+            </div>
+            <div class="form-group">
+              <input type="email" name="email" id="form-email" class="form-input" placeholder="La tua email *" required />
+            </div>
+            <div class="form-group">
+              <input type="tel" name="telefono" id="form-telefono" class="form-input" placeholder="Telefono *" required />
+            </div>
+            <div class="form-group">
+              <select name="tipo_intervento" id="form-tipo" class="form-input" required>
+                <option value="" disabled selected>Tipo di intervento *</option>
+                {data.form.services.map((s) => (
+                  <option value={s}>{s}</option>
+                ))}
+              </select>
+            </div>
+            <div class="form-group">
+              <textarea name="messaggio" id="form-messaggio" class="form-input" rows="4" placeholder="Descrivi brevemente il tuo progetto..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-accent btn-block" id="submit-btn">
+              <i class="fas fa-envelope"></i> {data.form.cta}
+            </button>
+            <p class="form-hint">{data.form.hint}</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

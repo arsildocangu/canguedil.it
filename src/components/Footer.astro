@@ -1,0 +1,62 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  data: CollectionEntry<'site'>['data']['footer'];
+  links: { label: string; href: string }[];
+}
+
+const { data, links } = Astro.props;
+const year = new Date().getFullYear();
+const copyrightText = data.copyright.replace('2025', String(year));
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-info">
+        <div class="footer-logo">
+          <img src="/assets/logo.png" alt="Cangu Edil Logo" class="logo-png" width="50" height="50" />
+        </div>
+        <p class="footer-about">{data.about}</p>
+        <div class="footer-social">
+          <a href={data.socialInstagram} aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href={data.socialGoogle} aria-label="Google Maps" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-google"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-nav">
+        <h4 class="footer-title">Link rapidi</h4>
+        <ul class="footer-links">
+          {links.map((link) => (
+            <li><a href={link.href}>{link.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h4 class="footer-title">Contatti</h4>
+        <div class="contact-info-item">
+          <i class="fas fa-map-marker-alt info-icon"></i>
+          <p class="info-text">Via di Montecarlo 79, 55015 Montecarlo (LU)</p>
+        </div>
+        <div class="contact-info-item">
+          <i class="fas fa-phone info-icon"></i>
+          <p class="info-text">+39 338 751 8041</p>
+        </div>
+        <div class="contact-info-item">
+          <i class="fas fa-envelope info-icon"></i>
+          <p class="info-text">canguedil@gmail.com</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="copyright">
+      <p>{copyrightText}</p>
+    </div>
+  </div>
+</footer>

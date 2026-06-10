@@ -1,10 +1,10 @@
 // DOM Elements
-const header = document.querySelector('.header');
-const menuToggle = document.querySelector('.menu-toggle');
-const navLinks = document.querySelector('.nav-links');
-const backToTopBtn = document.querySelector('.back-to-top');
+const header: HTMLElement | null = document.querySelector('.header');
+const menuToggle: HTMLButtonElement | null = document.querySelector('.menu-toggle');
+const navLinks: HTMLElement | null = document.querySelector('.nav-links');
+const backToTopBtn: HTMLButtonElement | null = document.querySelector('.back-to-top');
 
-const setMenuState = (isOpen) => {
+const setMenuState = (isOpen: boolean) => {
     if (!menuToggle || !navLinks) {
         return;
     }
@@ -29,7 +29,7 @@ if (menuToggle && navLinks) {
         link.addEventListener('click', closeMenu);
     });
 
-    window.addEventListener('keydown', (event) => {
+    window.addEventListener('keydown', (event: KeyboardEvent) => {
         if (event.key === 'Escape') {
             closeMenu();
         }
@@ -41,9 +41,9 @@ if (menuToggle && navLinks) {
         }
     }, { passive: true });
 
-    document.addEventListener('click', (event) => {
-        const clickedInsideMenu = navLinks.contains(event.target);
-        const clickedToggle = menuToggle.contains(event.target);
+    document.addEventListener('click', (event: MouseEvent) => {
+        const clickedInsideMenu = navLinks.contains(event.target as Node);
+        const clickedToggle = menuToggle.contains(event.target as Node);
         if (!clickedInsideMenu && !clickedToggle) {
             closeMenu();
         }
@@ -75,8 +75,8 @@ if (backToTopBtn) {
 }
 
 // Smooth scroll for in-page links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', (event) => {
+document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (event: Event) => {
         const targetId = anchor.getAttribute('href');
         if (!targetId || targetId.length < 2) {
             return;
@@ -147,18 +147,18 @@ if ('IntersectionObserver' in window && serviceCards.length > 0) {
 
 // Contact Form - Mailto Raffinato
 // Costruisce un'email precompilata con i dati del form
-const contactForm = document.getElementById('contact-form');
+const contactForm: HTMLFormElement | null = document.getElementById('contact-form') as HTMLFormElement | null;
 
 if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', (e: SubmitEvent) => {
         e.preventDefault();
 
         // Raccoglie i dati dal form
-        const nome = document.getElementById('form-nome').value.trim();
-        const email = document.getElementById('form-email').value.trim();
-        const telefono = document.getElementById('form-telefono').value.trim();
-        const tipo = document.getElementById('form-tipo').value;
-        const messaggio = document.getElementById('form-messaggio').value.trim();
+        const nome = (document.getElementById('form-nome') as HTMLInputElement).value.trim();
+        const email = (document.getElementById('form-email') as HTMLInputElement).value.trim();
+        const telefono = (document.getElementById('form-telefono') as HTMLInputElement).value.trim();
+        const tipo = (document.getElementById('form-tipo') as HTMLSelectElement).value;
+        const messaggio = (document.getElementById('form-messaggio') as HTMLTextAreaElement).value.trim();
 
         // Costruisce il subject
         const subject = `Richiesta Preventivo: ${tipo} - ${nome}`;

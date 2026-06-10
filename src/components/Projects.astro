@@ -1,0 +1,94 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  data: CollectionEntry<'site'>['data']['projects'];
+}
+
+const { data } = Astro.props;
+---
+
+<section id="projects" class="projects section">
+  <div class="container">
+    <h2 class="section-title text-center reveal">{data.title}</h2>
+    <p class="section-subtitle text-center">{data.subtitle}</p>
+
+    <div class="social-showcase">
+      <a
+        href={data.instagram.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="clickable-box instagram-container reveal"
+        aria-label="Vai alla galleria Instagram di Cangu Edil"
+      >
+        <div class="showcase-title instagram-title">
+          <i class="fab fa-instagram"></i>
+          <h3>{data.instagram.title}</h3>
+        </div>
+        <div class="preview-placeholder preview-instagram">
+          <img
+            src="/assets/instagram-preview.png"
+            alt="Anteprima profilo Instagram Cangu Edil"
+            class="preview-image"
+            loading="lazy"
+            decoding="async"
+            width="640"
+            height="640"
+          />
+          <div class="preview-logo-badge">
+            <img
+              src="/assets/logo.png"
+              alt="Cangu Edil"
+              class="preview-logo"
+              loading="lazy"
+              decoding="async"
+              width="50"
+              height="50"
+            />
+          </div>
+        </div>
+        <div class="social-text-content">
+          <h4>{data.instagram.heading}</h4>
+          <p>{data.instagram.text}</p>
+        </div>
+        <span class="social-btn instagram-btn">
+          <i class="fab fa-instagram"></i> {data.instagram.cta}
+        </span>
+      </a>
+
+      <a
+        href={data.maps.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="clickable-box maps-container reveal"
+        aria-label="Leggi le recensioni Google di Cangu Edil"
+      >
+        <div class="showcase-title maps-title">
+          <i class="fab fa-google"></i>
+          <h3>{data.maps.title}</h3>
+        </div>
+        <div class="preview-placeholder preview-maps">
+          <iframe
+            width="100%"
+            height="100%"
+            frameborder="0"
+            scrolling="no"
+            marginheight="0"
+            marginwidth="0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Mappa sede Cangu Edil"
+            src={data.maps.embedSrc}
+          ></iframe>
+        </div>
+        <div class="social-text-content">
+          <h4>{data.maps.heading}</h4>
+          <p>{data.maps.text}</p>
+        </div>
+        <span class="social-btn maps-btn">
+          <i class="fas fa-external-link-alt"></i> {data.maps.cta}
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
