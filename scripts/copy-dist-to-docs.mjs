@@ -69,6 +69,11 @@ async function main() {
 
   await copyDir(SRC, DEST);
 
+  // Disable Jekyll processing on GitHub Pages: without this, GitHub Pages
+  // ignores any directory starting with "_" (e.g. _astro), breaking the
+  // hashed CSS/JS bundles.
+  await fs.writeFile(join(DEST, '.nojekyll'), '');
+
   const { count, total } = await countFiles(DEST);
   const kb = (total / 1024).toFixed(1);
   console.log(`[copy-dist-to-docs] OK: ${count} file copiati in docs/ (${kb} KB totali)`);
