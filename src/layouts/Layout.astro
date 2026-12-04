@@ -22,51 +22,86 @@ const dayRange = (range: string): string[] => {
   return order.slice(start, end + 1).map((d) => dayOfWeekMap[d] ?? d);
 };
 
+const ogImageUrl = new URL(site.ogImage, site.canonical).toString();
+const mapsPlaceUrl = `https://maps.google.com/?cid=${c.googleMapsCid}`;
+const ids = {
+  business: `${site.canonical}#impresa`,
+  website: `${site.canonical}#sito`,
+  page: `${site.canonical}#pagina`,
+  logo: `${site.canonical}#logo`
+};
+
+// One JSON-LD graph: the business, the website and this page, linked by @id.
+// No AggregateRating/Review here: Google ignores (and may penalise) ratings a business publishes about itself.
 const business = {
-  '@context': 'https://schema.org',
   '@type': 'GeneralContractor',
-  '@id': `${site.canonical}#impresa`,
+  '@id': ids.business,
   name: c.name,
   legalName: c.legalName,
   slogan: c.tagline,
   description: site.description,
   url: site.canonical,
-  logo: new URL('/assets/logo.png', site.canonical).toString(),
-  image: new URL(site.ogImage, site.canonical).toString(),
+  logo: {
+    '@type': 'ImageObject',
+    '@id': ids.logo,
+    url: new URL('/assets/logo.png', site.canonical).toString(),
+    caption: c.name
+  },
+  image: ogImageUrl,
   telephone: c.phoneHref,
   email: c.email,
   vatID: `IT${c.vat}`,
   taxID: c.vat,
   foundingDate: String(c.foundingYear),
+  // The office, as on the Google Business Profile; the legal seat is only in the footer's legal line
   address: {
     '@type': 'PostalAddress',
+    streetAddress: c.office.street,
     addressLocality: c.office.city,
     postalCode: c.office.postalCode,
     addressRegion: c.office.province,
     addressCountry: 'IT'
   },
   geo: { '@type': 'GeoCoordinates', latitude: c.office.lat, longitude: c.office.lng },
-  hasMap: c.googleMapsUrl,
+  hasMap: mapsPlaceUrl,
   areaServed: { '@type': 'State', name: c.area },
   openingHoursSpecification: c.openingHours.map((h) => {
     const [days = '', times = ''] = h.split(' ');
     const [opens = '', closes = ''] = times.split('-');
     return { '@type': 'OpeningHoursSpecification', dayOfWeek: dayRange(days), opens, closes };
   }),
+  knowsLanguage: 'it',
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Lavori edili',
     itemListElement: site.services.items.map((s) => ({
       '@type': 'Offer',
-      itemOffered: { '@type': 'Service', name: s.title, description: s.text, areaServed: c.area }
+      itemOffered: { '@type': 'Service', name: s.title, description: s.text, areaServed: c.area, provider: { '@id': ids.business } }
     }))
   },
-  sameAs: [c.googleMapsUrl, c.instagramUrl]
+  sameAs: [mapsPlaceUrl, c.instagramUrl]
 };
 
-const faq = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
+const website = {
+  '@type': 'WebSite',
+  '@id': ids.website,
+  url: site.canonical,
+  name: c.name,
+  inLanguage: 'it-IT',
+  publisher: { '@id': ids.business }
+};
+
+// The page is also the FAQ page: the questions are the ones shown in "Domande frequenti"
+const page = {
+  '@type': ['WebPage', 'FAQPage'],
+  '@id': ids.page,
+  url: site.canonical,
+  name: site.title,
+  description: site.description,
+  inLanguage: 'it-IT',
+  isPartOf: { '@id': ids.website },
+  about: { '@id': ids.business },
+  primaryImageOfPage: { '@type': 'ImageObject', url: ogImageUrl, width: 1200, height: 630 },
   mainEntity: site.faq.items.map((item) => ({
     '@type': 'Question',
     name: item.question,
@@ -74,7 +109,7 @@ const faq = {
   }))
 };
 
-const ogImageUrl = new URL(site.ogImage, site.canonical).toString();
+const schema = { '@context': 'https://schema.org', '@graph': [business, website, page] };
 ---
 
 <!doctype html>
@@ -105,13 +140,11 @@ const ogImageUrl = new URL(site.ogImage, site.canonical).toString();
   <meta property="og:image:alt" content={`${c.name}: ${c.tagline.toLowerCase()} in ${c.area}`} />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Public+Sans:wght@400;600;700&display=swap" />
+  <link rel="preload" href="/fonts/archivo-800-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
 
   <script is:inline>document.documentElement.classList.add('js');</script>
-  <script is:inline type="application/ld+json" set:html={JSON.stringify(business)} />
-  <script is:inline type="application/ld+json" set:html={JSON.stringify(faq)} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
 </head>
 <body class="ce">
   <a class="ce-skip" href="#contenuto">Vai al contenuto</a>

@@ -1,6 +1,6 @@
 {
-  "title": "Cangu Edil · Impresa edile in Toscana dal 2001",
-  "description": "Impresa edile familiare con ufficio a Capannori (LU): tetti e facciate, ristrutturazioni, nuove costruzioni, piscine e lavori in pietra in Toscana dal 2001.",
+  "title": "Cangu Edil · Impresa edile a Capannori (Lucca) dal 2001",
+  "description": "Impresa edile familiare con ufficio a Capannori (Lucca): tetti e facciate, ristrutturazioni, nuove costruzioni, piscine e lavori in pietra in Toscana dal 2001.",
   "canonical": "https://canguedil.it/",
   "ogImage": "/assets/og-cover.png",
   "locale": "it_IT",
@@ -12,7 +12,7 @@
     "tagline": "Costruzioni e ristrutturazioni",
     "vat": "02645760469",
     "foundingYear": 2001,
-    "office": { "city": "Capannori", "postalCode": "55012", "province": "LU", "lat": 43.8354932, "lng": 10.5768272 },
+    "office": { "street": "Via dei Baccioni, 107E", "city": "Capannori", "postalCode": "55012", "province": "LU", "lat": 43.8354932, "lng": 10.5768272 },
     "legalSeat": "Montecarlo (LU)",
     "area": "Toscana",
     "phone": "338 751 8041",
@@ -22,6 +22,7 @@
     "hours": ["Lun–Sab 06:30–19:30", "Domenica chiuso"],
     "openingHours": ["Mo-Sa 06:30-19:30"],
     "googleMapsUrl": "https://maps.app.goo.gl/1oNbQgrF24UNGzFN8",
+    "googleMapsCid": "12236430595274997940",
     "instagramUrl": "https://www.instagram.com/canguedil",
     "instagramHandle": "@canguedil",
     "rating": { "value": "5,0", "count": 20 }

@@ -42,12 +42,14 @@ GitHub Pages serve `docs/` su `https://canguedil.it`.
 ## Content and SEO
 
 - All texts and company data live in `src/content/site/homepage.json` (schema in `src/content/config.ts`). Edit, rebuild, deploy.
-- Structured data (`GeneralContractor` with services, `FAQPage`) is built in `src/layouts/Layout.astro` from the same JSON, so the visible FAQ and the data for Google always match.
-- `public/llms.txt` is the plain summary for AI assistants: keep it in line with the JSON.
+- Structured data is one JSON-LD `@graph` built in `src/layouts/Layout.astro` from the same JSON: the business (`GeneralContractor`, with services), the `WebSite`, and the page (`WebPage` + `FAQPage`), linked by `@id`. The visible FAQ and the data for Google always match. No `AggregateRating` or `Review` markup: Google does not accept ratings a business publishes about itself.
+- `public/llms.txt` is the short summary for AI assistants: keep it in line with the JSON. `/llms-full.txt` (`src/pages/llms-full.txt.ts`) is built from the JSON at build time.
+- `public/robots.txt` allows every crawler and names the AI ones (GPTBot, ClaudeBot, PerplexityBot, Google-Extended…) on purpose.
+- `company.googleMapsCid` is the Google Business Profile id: it gives the stable Maps link used in the structured data and in the llms files.
 - Address policy: the office (Capannori, as on the Google profile) is the public address; the legal seat (Montecarlo) appears only in the footer legal line with the VAT number.
 - Update `company.rating` when the Google rating or review count changes.
 
 ## Design
 
 The look comes from the Claude Design system "Cangu Edil" (logo, colours and fonts of the company's quote paper).
-`src/styles/tokens.css` holds its tokens, `src/styles/components.css` its `ce-` component classes, `src/styles/site.css` the page layout, the "sopralluogo in 3 passi" form and the phone action bar.
+`src/styles/tokens.css` holds its tokens and the self-hosted fonts (`public/fonts/`: Archivo cut to weight 800, Public Sans 400–700, latin subset, with size-matched local fallbacks so the text does not move when the fonts load), `src/styles/components.css` its `ce-` component classes, `src/styles/site.css` the page layout, the "sopralluogo in 3 passi" form and the phone action bar.

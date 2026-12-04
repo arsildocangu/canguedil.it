@@ -19,7 +19,7 @@ const site = defineCollection({
       tagline: z.string(),
       vat: z.string().regex(/^\d{11}$/),
       foundingYear: z.number().int(),
-      office: z.object({ city: z.string(), postalCode: z.string(), province: z.string(), lat: z.number(), lng: z.number() }),
+      office: z.object({ street: z.string(), city: z.string(), postalCode: z.string(), province: z.string(), lat: z.number(), lng: z.number() }),
       legalSeat: z.string(),
       area: z.string(),
       phone: z.string(),
@@ -29,6 +29,8 @@ const site = defineCollection({
       hours: z.array(z.string()).min(1),
       openingHours: z.array(z.string()),
       googleMapsUrl: z.string().url(),
+      // Google Maps place id (cid) of the business profile: gives a stable link for the data read by Google
+      googleMapsCid: z.string().regex(/^\d+$/),
       instagramUrl: z.string().url(),
       instagramHandle: z.string().regex(/^@\w[\w.]*$/),
       rating: z.object({ value: z.string(), count: z.number().int() })
