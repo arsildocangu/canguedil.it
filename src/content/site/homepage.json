@@ -42,8 +42,7 @@
     "primary": { "label": "Chiedi un sopralluogo", "href": "#sopralluogo" },
     "facts": [
       { "value": "{anni}", "label": "anni di lavori" },
-      { "value": "{voto} ★", "label": "su Google, {recensioni} recensioni" },
-      { "value": "Toscana", "label": "e anche fuori, quando serve" }
+      { "value": "{voto} ★", "label": "su Google, {recensioni} recensioni" }
     ]
   },
 
