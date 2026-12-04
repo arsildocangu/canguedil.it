@@ -4,12 +4,22 @@ import '../styles/tokens.css';
 import '../styles/components.css';
 import '../styles/site.css';
 
+type Site = CollectionEntry<'site'>['data'];
 interface Props {
-  site: CollectionEntry<'site'>['data'];
+  site: Site;
+  /** Title, description and address of this page; the home page uses the site's own. */
+  page?: { title: string; description: string; path: string };
+  /** The FAQ shown on this page, repeated as FAQPage data for Google. */
+  faq: Site['faq']['items'];
+  /** More structured data for this page (Service, BreadcrumbList…). */
+  schema?: Record<string, unknown>[];
 }
 
-const { site } = Astro.props;
+const { site, page, faq: faqItems, schema = [] } = Astro.props;
 const c = site.company;
+const title = page?.title ?? site.title;
+const description = page?.description ?? site.description;
+const canonical = page ? new URL(page.path, site.canonical).toString() : site.canonical;
 
 const dayOfWeekMap: Record<string, string> = {
   Mo: 'Monday', Tu: 'Tuesday', We: 'Wednesday', Th: 'Thursday', Fr: 'Friday', Sa: 'Saturday', Su: 'Sunday'
@@ -58,7 +68,13 @@ const business = {
     name: 'Lavori edili',
     itemListElement: site.services.items.map((s) => ({
       '@type': 'Offer',
-      itemOffered: { '@type': 'Service', name: s.title, description: s.text, areaServed: c.area }
+      itemOffered: {
+        '@type': 'Service',
+        name: s.title,
+        description: s.text,
+        url: new URL(`/${s.page.id}/`, site.canonical).toString(),
+        areaServed: c.area
+      }
     }))
   },
   sameAs: [c.googleMapsUrl, c.instagramUrl]
@@ -67,7 +83,7 @@ const business = {
 const faq = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: site.faq.items.map((item) => ({
+  mainEntity: faqItems.map((item) => ({
     '@type': 'Question',
     name: item.question,
     acceptedAnswer: { '@type': 'Answer', text: item.answer }
@@ -82,11 +98,11 @@ const ogImageUrl = new URL(site.ogImage, site.canonical).toString();
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>{site.title}</title>
-  <meta name="description" content={site.description} />
+  <title>{title}</title>
+  <meta name="description" content={description} />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content={site.themeColor} />
-  <link rel="canonical" href={site.canonical} />
+  <link rel="canonical" href={canonical} />
   <link rel="icon" type="image/png" href="/assets/favicon-64.png" />
   <link rel="apple-touch-icon" href="/assets/mark-512.png" />
   <link rel="alternate" type="text/plain" href="/llms.txt" title="Cangu Edil per assistenti AI" />
@@ -94,9 +110,9 @@ const ogImageUrl = new URL(site.ogImage, site.canonical).toString();
   <meta property="og:type" content="website" />
   <meta property="og:locale" content={site.locale} />
   <meta property="og:site_name" content={c.name} />
-  <meta property="og:title" content={site.title} />
-  <meta property="og:description" content={site.description} />
-  <meta property="og:url" content={site.canonical} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
   <meta property="og:image" content={ogImageUrl} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -110,6 +126,7 @@ const ogImageUrl = new URL(site.ogImage, site.canonical).toString();
   <script is:inline>document.documentElement.classList.add('js');</script>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(business)} />
   <script is:inline type="application/ld+json" set:html={JSON.stringify(faq)} />
+  {schema.map((data) => <script is:inline type="application/ld+json" set:html={JSON.stringify(data)} />)}
 </head>
 <body class="ce">
   <a class="ce-skip" href="#contenuto">Vai al contenuto</a>

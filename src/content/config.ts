@@ -1,7 +1,8 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection, reference, z } from 'astro:content';
 
 const link = z.object({ label: z.string(), href: z.string() });
-const icon = z.enum(['roof', 'renovation', 'house', 'pool', 'stone', 'floor', 'guarantee', 'calendar', 'person', 'other']);
+const icon = z.enum(['roof', 'renovation', 'house', 'pool', 'stone', 'floor', 'guarantee', 'calendar', 'person', 'clipboard', 'other']);
+const faqItem = z.object({ question: z.string(), answer: z.string().max(400) });
 
 const site = defineCollection({
   type: 'data',
@@ -47,7 +48,21 @@ const site = defineCollection({
       label: z.string(),
       title: z.string(),
       lead: z.string(),
-      items: z.array(z.object({ icon, title: z.string(), text: z.string().max(200) })).length(6)
+      more: z.string(),
+      items: z.array(z.object({ icon, title: z.string(), text: z.string().max(200), page: reference('servizi') })).length(6)
+    }),
+
+    // Shared texts of the service pages (/tetti-e-facciate/ …); each page's own text is in src/content/servizi/
+    servicePage: z.object({
+      crumbs: z.object({ home: z.string(), services: z.string() }),
+      includesLabel: z.string(),
+      quote: z.object({
+        label: z.string(),
+        title: z.string(),
+        features: z.array(z.object({ icon, title: z.string(), text: z.string().max(200) })).length(3)
+      }),
+      faqLabel: z.string(),
+      others: z.object({ label: z.string(), title: z.string() })
     }),
 
     steps: z.object({
@@ -78,7 +93,7 @@ const site = defineCollection({
     faq: z.object({
       label: z.string(),
       title: z.string(),
-      items: z.array(z.object({ question: z.string(), answer: z.string().max(400) })).min(3).max(8)
+      items: z.array(faqItem).min(3).max(8)
     }),
 
     contact: z.object({ label: z.string(), title: z.string(), lead: z.string() }),
@@ -87,4 +102,23 @@ const site = defineCollection({
   })
 });
 
-export const collections = { site };
+// One file per service page: the file name is the address (tetti-e-facciate.json → /tetti-e-facciate/)
+const servizi = defineCollection({
+  type: 'data',
+  schema: z.object({
+    title: z.string().max(60),
+    description: z.string().min(120).max(160),
+    serviceType: z.string(),
+    // which choice of the "sopralluogo in 3 passi" starts selected
+    work: icon,
+    label: z.string(),
+    h1: z.string().max(70),
+    intro: z.string().max(240),
+    includesTitle: z.string(),
+    includes: z.array(z.string()).min(4).max(8),
+    faqTitle: z.string(),
+    faq: z.array(faqItem).min(3).max(4)
+  })
+});
+
+export const collections = { site, servizi };

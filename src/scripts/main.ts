@@ -75,9 +75,22 @@ if (form) {
     if (focus) steps[current]?.querySelector<HTMLElement>('input')?.focus({ preventScroll: true });
   };
 
+  // A choice moves to the next step. Clicking the choice that is already selected
+  // (e.g. after "Indietro") fires no change event, so a click without a change also moves on.
+  let changed = false;
   form.addEventListener('change', (event) => {
     const input = event.target as HTMLInputElement;
-    if (input.type === 'radio') window.setTimeout(() => show(current + 1), 180);
+    if (input.type !== 'radio') return;
+    changed = true;
+    window.setTimeout(() => show(current + 1), 180);
+  });
+  form.addEventListener('click', (event) => {
+    const input = event.target as HTMLInputElement;
+    if (input.type !== 'radio' || !input.checked) return;
+    changed = false;
+    window.setTimeout(() => {
+      if (!changed) show(current + 1);
+    }, 0);
   });
   form.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('click', () => show(current - 1)));
 
@@ -91,16 +104,7 @@ if (form) {
     window.open(url, '_blank', 'noopener');
   });
 
-  // A service card preselects the matching work type
-  document.querySelectorAll<HTMLAnchorElement>('[data-work]').forEach((card) =>
-    card.addEventListener('click', () => {
-      const radio = form.querySelector<HTMLInputElement>(`input[name="lavoro"][data-icon="${card.dataset.work}"]`);
-      if (radio) {
-        radio.checked = true;
-        show(1, false);
-      }
-    })
-  );
-
-  show(0, false);
+  // On a service page the work is already chosen: start from "Quando vorresti iniziare?"
+  const preselected = form.hasAttribute('data-preselected') && form.querySelector('input[name="lavoro"]:checked');
+  show(preselected ? 1 : 0, false);
 }

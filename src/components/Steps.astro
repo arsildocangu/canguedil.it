@@ -2,8 +2,13 @@
 import type { CollectionEntry } from 'astro:content';
 import { icons } from '../lib/icons';
 type Site = CollectionEntry<'site'>['data'];
-interface Props { data: Site['steps']; company: Site['company'] }
-const { data, company } = Astro.props;
+interface Props {
+  data: Site['steps'];
+  company: Site['company'];
+  /** Icon of the work that starts selected (service pages): the form then opens on step 2. */
+  preselect?: string;
+}
+const { data, company, preselect } = Astro.props;
 ---
 
 <section class="ce-section ce-band" id="sopralluogo" aria-labelledby="sopralluogo-titolo">
@@ -17,7 +22,7 @@ const { data, company } = Astro.props;
       </ul>
     </div>
 
-    <form class="ce-wizard" data-wizard data-whatsapp={company.whatsappNumber} novalidate>
+    <form class="ce-wizard" data-wizard data-whatsapp={company.whatsappNumber} data-preselected={preselect ? '' : undefined} novalidate>
       <ol class="ce-wizard__progress" aria-hidden="true"><li class="is-done"></li><li></li><li></li></ol>
 
       <fieldset data-step="1" class="is-current">
@@ -25,7 +30,7 @@ const { data, company } = Astro.props;
         <div class="ce-choices">
           {data.work.map((w, i) => (
             <label class="ce-choice">
-              <input type="radio" name="lavoro" value={w.label} data-icon={w.icon} required={i === 0} />
+              <input type="radio" name="lavoro" value={w.label} data-icon={w.icon} required={i === 0} checked={w.icon === preselect} />
               <span><span set:html={icons[w.icon]} />{w.label}</span>
             </label>
           ))}

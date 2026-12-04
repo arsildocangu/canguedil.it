@@ -1,0 +1,39 @@
+{
+  "title": "Rifacimento tetti e facciate in Toscana · Cangu Edil",
+  "description": "Rifacimento del tetto, isolamento, guaine, linee vita e lavori sulle facciate in Toscana. Ponteggi compresi. Sopralluogo e preventivo gratuiti.",
+  "serviceType": "Rifacimento tetti e facciate",
+  "work": "roof",
+  "label": "Tetti e facciate · Toscana",
+  "h1": "Rifacimento di tetti e facciate in Toscana",
+  "intro": "Rifacciamo e ripariamo tetti e facciate, dal manto di copertura all'isolamento, con i ponteggi compresi. Prima veniamo a vedere, poi ti diamo un preventivo scritto voce per voce.",
+  "includesTitle": "Cosa comprende il lavoro sul tetto",
+  "includes": [
+    "Rifacimento del manto di copertura",
+    "Travetti",
+    "Guaine e impermeabilizzazioni",
+    "Isolamento",
+    "Comignoli e scossaline",
+    "Linee vita",
+    "Riparazioni di tetti e intonaci",
+    "Ponteggi compresi"
+  ],
+  "faqTitle": "Domande sul rifacimento del tetto",
+  "faq": [
+    {
+      "question": "Quanto costa rifare il tetto?",
+      "answer": "Dipende dalla misura del tetto, dai materiali e da cosa c'è da rifare: per questo veniamo a vedere il lavoro. Sopralluogo e preventivo sono gratuiti, e nel preventivo trovi ogni voce con quantità, prezzo unitario e importo."
+    },
+    {
+      "question": "I ponteggi sono compresi?",
+      "answer": "Sì, i ponteggi sono compresi nel lavoro: ce ne occupiamo noi."
+    },
+    {
+      "question": "Fate anche riparazioni, non solo il rifacimento completo?",
+      "answer": "Sì. Oltre al rifacimento facciamo riparazioni di tetti, impermeabilizzazioni e intonaci."
+    },
+    {
+      "question": "Montate anche le linee vita?",
+      "answer": "Sì, le linee vita fanno parte dei lavori sul tetto che seguiamo, insieme a comignoli, scossaline e isolamento."
+    }
+  ]
+}

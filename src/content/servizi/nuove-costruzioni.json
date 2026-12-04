@@ -1,0 +1,37 @@
+{
+  "title": "Costruzione case unifamiliari in Toscana · Cangu Edil",
+  "description": "Costruiamo case unifamiliari e piccoli edifici in Toscana, dallo scavo e dalle fondamenta fino alla consegna. Sopralluogo e preventivo gratuiti.",
+  "serviceType": "Costruzione di case unifamiliari",
+  "work": "house",
+  "label": "Nuove costruzioni · Toscana",
+  "h1": "Costruzione di case unifamiliari in Toscana",
+  "intro": "Costruiamo case unifamiliari e piccoli edifici, dallo scavo e dalle fondamenta fino alla consegna. Un programma dei lavori prima di iniziare e un solo referente per tutto il cantiere.",
+  "includesTitle": "Cosa comprende la costruzione",
+  "includes": [
+    "Case unifamiliari",
+    "Piccoli edifici",
+    "Scavo",
+    "Fondamenta",
+    "Programma dei lavori concordato prima di iniziare",
+    "Un solo referente fino alla consegna"
+  ],
+  "faqTitle": "Domande sulla costruzione di una casa",
+  "faq": [
+    {
+      "question": "Che tipo di edifici costruite?",
+      "answer": "Case unifamiliari e piccoli edifici."
+    },
+    {
+      "question": "Vi occupate anche dello scavo e delle fondamenta?",
+      "answer": "Sì: seguiamo il lavoro dallo scavo e dalle fondamenta fino alla consegna."
+    },
+    {
+      "question": "Quanto costa costruire una casa?",
+      "answer": "Dipende dalla casa, dal terreno e dai materiali: per questo veniamo a vedere il lavoro. Sopralluogo e preventivo sono gratuiti, e nel preventivo trovi ogni voce con quantità, prezzo unitario e importo."
+    },
+    {
+      "question": "Chi segue il cantiere?",
+      "answer": "Un solo referente, dal sopralluogo alla consegna. Prima di iniziare concordiamo un programma dei lavori e durante il cantiere ti teniamo aggiornato."
+    }
+  ]
+}

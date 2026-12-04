@@ -4,8 +4,10 @@ type Site = CollectionEntry<'site'>['data'];
 interface Props {
   hero: Site['hero'];
   company: Site['company'];
+  /** Breadcrumb shown above the title on the service pages; the last item is the current page. */
+  crumbs?: { label: string; href?: string }[];
 }
-const { hero, company } = Astro.props;
+const { hero, company, crumbs } = Astro.props;
 const years = new Date().getFullYear() - company.foundingYear;
 const fill = (s: string) =>
   s.replace('{anni}', String(years)).replace('{voto}', company.rating.value).replace('{recensioni}', String(company.rating.count));
@@ -14,6 +16,15 @@ const fill = (s: string) =>
 <section class="ce-notte ce-hero-band" id="top">
   <div class="ce-hero">
     <div>
+      {crumbs && (
+        <nav class="ce-crumbs" aria-label="Sei qui">
+          <ol>
+            {crumbs.map((c) => (
+              <li>{c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>
+            ))}
+          </ol>
+        </nav>
+      )}
       <span class="ce-label">{hero.label}</span>
       <h1 class="ce-display">{hero.title}</h1>
       <p class="ce-hero__text">{hero.text}</p>

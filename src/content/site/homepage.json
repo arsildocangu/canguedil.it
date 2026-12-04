@@ -50,13 +50,14 @@
     "label": "Cosa facciamo",
     "title": "Lavori edili completi, dal tetto alle fondamenta",
     "lead": "Seguiamo ogni lavoro dal sopralluogo alla consegna, con la nostra squadra.",
+    "more": "Cosa comprende e domande",
     "items": [
-      { "icon": "roof", "title": "Tetti e facciate", "text": "Rifacimento del manto, travetti, guaine, isolamento, comignoli, scossaline e linee vita. Ponteggi compresi." },
-      { "icon": "renovation", "title": "Ristrutturazioni complete", "text": "Appartamenti, case e locali: murature, impianti, pavimenti, infissi e finiture. Chiavi in mano." },
-      { "icon": "house", "title": "Nuove costruzioni", "text": "Case unifamiliari e piccoli edifici, dallo scavo e dalle fondamenta fino alla consegna." },
-      { "icon": "pool", "title": "Piscine", "text": "Piscine interrate e fuori terra: scavo, struttura, impermeabilizzazione, rivestimento e impianto di filtrazione." },
-      { "icon": "stone", "title": "Lavori in pietra", "text": "Muri, facciate, rivestimenti e pavimentazioni in pietra naturale, nella tradizione toscana." },
-      { "icon": "floor", "title": "Pavimenti interni ed esterni", "text": "Posa di gres, marmo, pietra, parquet e resine, in casa e all'aperto." }
+      { "icon": "roof", "page": "tetti-e-facciate", "title": "Tetti e facciate", "text": "Rifacimento del manto, travetti, guaine, isolamento, comignoli, scossaline e linee vita. Ponteggi compresi." },
+      { "icon": "renovation", "page": "ristrutturazioni-complete", "title": "Ristrutturazioni complete", "text": "Appartamenti, case e locali: murature, impianti, pavimenti, infissi e finiture. Chiavi in mano." },
+      { "icon": "house", "page": "nuove-costruzioni", "title": "Nuove costruzioni", "text": "Case unifamiliari e piccoli edifici, dallo scavo e dalle fondamenta fino alla consegna." },
+      { "icon": "pool", "page": "piscine", "title": "Piscine", "text": "Piscine interrate e fuori terra: scavo, struttura, impermeabilizzazione, rivestimento e impianto di filtrazione." },
+      { "icon": "stone", "page": "lavori-in-pietra", "title": "Lavori in pietra", "text": "Muri, facciate, rivestimenti e pavimentazioni in pietra naturale, nella tradizione toscana." },
+      { "icon": "floor", "page": "pavimenti-interni-ed-esterni", "title": "Pavimenti interni ed esterni", "text": "Posa di gres, marmo, pietra, parquet e resine, in casa e all'aperto." }
     ]
   },
 
@@ -101,6 +102,22 @@
       { "icon": "calendar", "title": "Tempi concordati", "text": "Un programma dei lavori prima di iniziare e aggiornamenti durante il cantiere." },
       { "icon": "person", "title": "Un solo referente", "text": "Dal sopralluogo alla consegna parli sempre con la stessa persona." }
     ]
+  },
+
+  "servicePage": {
+    "crumbs": { "home": "Home", "services": "Servizi" },
+    "includesLabel": "Il lavoro",
+    "quote": {
+      "label": "Il preventivo",
+      "title": "Come funziona il preventivo",
+      "features": [
+        { "icon": "clipboard", "title": "Sopralluogo gratuito", "text": "Veniamo a vedere il lavoro di persona, senza impegno." },
+        { "icon": "guarantee", "title": "Preventivo voce per voce", "text": "Per ogni lavorazione trovi quantità, prezzo unitario e importo, con i totali per gruppo di lavori. Anche il preventivo è gratuito." },
+        { "icon": "person", "title": "Un solo referente", "text": "Dal sopralluogo alla consegna parli sempre con la stessa persona." }
+      ]
+    },
+    "faqLabel": "Domande frequenti",
+    "others": { "label": "Altri lavori", "title": "Facciamo anche" }
   },
 
   "faq": {

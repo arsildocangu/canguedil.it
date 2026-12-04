@@ -17,20 +17,21 @@ const [homepage] = await getCollection('site');
 if (!homepage) throw new Error('src/content/site/homepage.json is missing');
 const site = homepage.data;
 const c = site.company;
+const services = site.services.items.map((s) => ({ ...s, href: `/${s.page.id}/` }));
 ---
 
-<Layout site={site}>
+<Layout site={site} faq={site.faq.items}>
   <Header nav={site.nav} name={c.name} phoneHref={c.phoneHref} />
   <main id="contenuto">
     <Hero hero={site.hero} company={c} />
-    <Services data={site.services} />
+    <Services data={site.services} items={services} />
     <Steps data={site.steps} company={c} />
     <Reviews data={site.reviews} company={c} />
     <About data={site.about} />
     <Faq data={site.faq} />
     <Contact data={site.contact} company={c} />
   </main>
-  <Footer data={site.footer} company={c} services={site.services.items.map((s) => s.title)} />
+  <Footer data={site.footer} company={c} services={services} />
   <MobileBar phoneHref={c.phoneHref} whatsappNumber={c.whatsappNumber} />
   <WhatsAppFab whatsappNumber={c.whatsappNumber} />
 </Layout>

@@ -3,13 +3,16 @@ interface Props {
   nav: { label: string; href: string }[];
   name: string;
   phoneHref: string;
+  /** Where the logo leads: the top of the home page, or the home page from another page. */
+  homeHref?: string;
 }
-const { nav, name, phoneHref } = Astro.props;
+const { nav, name, phoneHref, homeHref = '#top' } = Astro.props;
+const homeLabel = homeHref === '#top' ? `${name}, torna all'inizio` : `${name}, vai alla pagina iniziale`;
 ---
 
 <div class="ce-header-bar" data-header>
   <header class="ce-header">
-    <a class="ce-lockup ce-lockup--compact" href="#top" aria-label={`${name}, torna all'inizio`}>
+    <a class="ce-lockup ce-lockup--compact" href={homeHref} aria-label={homeLabel}>
       <img src="/assets/mark-512.png" alt="" width="72" height="44" />
       <span class="ce-lockup__name">{name}</span>
     </a>

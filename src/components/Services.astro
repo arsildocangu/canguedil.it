@@ -1,24 +1,29 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { icons } from '../lib/icons';
-interface Props { data: CollectionEntry<'site'>['data']['services'] }
-const { data } = Astro.props;
+type Services = CollectionEntry<'site'>['data']['services'];
+interface Props {
+  data: Pick<Services, 'label' | 'title' | 'more'> & { lead?: string };
+  items: (Pick<Services['items'][number], 'icon' | 'title' | 'text'> & { href: string })[];
+  id?: string;
+}
+const { data, items, id = 'servizi' } = Astro.props;
 ---
 
-<section class="ce-section" id="servizi" aria-labelledby="servizi-titolo">
+<section class="ce-section" id={id} aria-labelledby={`${id}-titolo`}>
   <div class="ce-wrap">
     <div class="ce-title-block ce-rise">
       <span class="ce-label">{data.label}</span>
-      <h2 class="ce-h2" id="servizi-titolo">{data.title}</h2>
-      <p class="ce-lead">{data.lead}</p>
+      <h2 class="ce-h2" id={`${id}-titolo`}>{data.title}</h2>
+      {data.lead && <p class="ce-lead">{data.lead}</p>}
     </div>
     <div class="ce-grid-3">
-      {data.items.map((s) => (
-        <a class="ce-service ce-rise" href="#sopralluogo" data-work={s.icon === "floor" ? "stone" : s.icon}>
+      {items.map((s) => (
+        <a class="ce-service ce-rise" href={s.href}>
           <span class="ce-service__icon" set:html={icons[s.icon]} />
           <h3 class="ce-h3">{s.title}</h3>
           <p>{s.text}</p>
-          <span class="ce-service__more">Chiedi un sopralluogo</span>
+          <span class="ce-service__more">{data.more}</span>
         </a>
       ))}
     </div>
