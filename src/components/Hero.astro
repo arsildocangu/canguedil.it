@@ -24,7 +24,7 @@ const fill = (s: string) =>
     } catch (e) {}
   </script>
   <div class="ce-hero">
-    <div>
+    <div class="ce-hero__copy">
       {hero.label && <span class="ce-label">{hero.label}</span>}
       <h1 class="ce-display">{hero.title}</h1>
       <p class="ce-hero__text">{hero.text}</p>
@@ -41,7 +41,7 @@ const fill = (s: string) =>
     <div class="ce-hero__mark-wrap">
       <HeroMark />
       <script is:inline>
-        // Start once most of the mark is on screen; if it leaves the screen before the build ends, rewind
+        // Start once most of the mark (60%) is on screen; if it leaves the screen before the build ends, rewind
         // and wait again. This also covers iOS Safari, which first lays a sideways page out narrower
         // (phone layout, mark on screen) and widens it a moment later.
         (function () {
@@ -51,7 +51,7 @@ const fill = (s: string) =>
           var started = 0;
           function onScreen() {
             var r = mark.getBoundingClientRect();
-            return Math.min(r.bottom, innerHeight) - Math.max(r.top, 0) >= r.height * 0.75;
+            return Math.min(r.bottom, innerHeight) - Math.max(r.top, 0) >= r.height * 0.6;
           }
           function check() {
             if (started && performance.now() - started > 3700) return done();

@@ -7,7 +7,9 @@ interface Props {
 const { nav, name, phoneHref } = Astro.props;
 ---
 
-<div class="ce-header-bar" data-header>
+<!-- Starts without the small mark: the hero's big logo is on screen. main.ts shows the mark once it scrolls away. -->
+<div class="ce-header-bar is-over-hero" data-header>
+  <noscript><style>.ce-header-bar.is-over-hero .ce-lockup img { opacity: 1; transform: none; } .ce-header-bar.is-over-hero .ce-lockup__name { transform: none; }</style></noscript>
   <header class="ce-header">
     <a class="ce-lockup ce-lockup--compact" href="#top" aria-label={`${name}, torna all'inizio`}>
       <img src="/assets/logo.svg" alt="" width="71" height="44" />

@@ -2,7 +2,13 @@
 
 // Header shadow once scrolled
 const header = document.querySelector<HTMLElement>('[data-header]');
-const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 24);
+const heroMark = document.querySelector<SVGElement>('.ce-hero__mark');
+const onScroll = () => {
+  if (!header) return;
+  header.classList.toggle('is-scrolled', window.scrollY > 24);
+  // The header's small mark appears once the hero's big logo has scrolled away
+  if (heroMark) header.classList.toggle('is-over-hero', heroMark.getBoundingClientRect().bottom > header.offsetHeight);
+};
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 

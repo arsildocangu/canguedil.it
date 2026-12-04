@@ -20,11 +20,11 @@
 /* Logo lockup: mark + wordmark + tagline, as on the quote header */
 .ce-lockup { display: inline-flex; align-items: center; gap: var(--space-4); color: var(--blu); text-decoration: none; }
 .ce-lockup img { height: 56px; width: auto; display: block; }
-.ce-lockup__name { display: block; font-family: var(--font-display); font-stretch: 112%; font-weight: 900; font-size: 30px; line-height: 32px; letter-spacing: 0.01em; text-transform: uppercase; white-space: nowrap; }
+.ce-lockup__name { display: block; font-family: var(--font-display); font-stretch: 82%; font-weight: 800; font-size: 34px; line-height: 34px; letter-spacing: 0.01em; text-transform: uppercase; white-space: nowrap; }
 .ce-lockup__name small { font-size: 0.55em; font-weight: 800; letter-spacing: 0; text-transform: none; }
 .ce-lockup__tag { display: block; margin-top: 2px; font-family: var(--font-display); font-style: italic; font-weight: 800; font-size: 11px; line-height: 14px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink); }
 .ce-lockup--compact img { height: 44px; }
-.ce-lockup--compact .ce-lockup__name { font-size: 22px; line-height: 24px; }
+.ce-lockup--compact .ce-lockup__name { font-size: 26px; line-height: 26px; }
 .ce-lockup--compact .ce-lockup__tag { display: none; }
 .ce-notte .ce-lockup, .ce-notte .ce-lockup__tag, .ce-footer .ce-lockup { color: var(--on-notte); }
 .ce-notte .ce-lockup img, .ce-footer .ce-lockup img, .ce-logo--white { filter: brightness(0) invert(1); }
@@ -58,26 +58,29 @@
 .ce-header__phone { font-variant-numeric: tabular-nums; }
 @media (max-width: 960px) { .ce-header__nav li:not(:last-child) { display: none; } }
 .ce-btn__short { display: none; }
-@media (max-width: 520px) { .ce-header { padding: var(--space-3) var(--space-4); } .ce-header .ce-btn__long { display: none; } .ce-header .ce-btn__short { display: inline; } .ce-header .ce-lockup--compact img { height: 36px; } .ce-header .ce-lockup--compact .ce-lockup__name { font-size: 19px; } }
+@media (max-width: 520px) { .ce-header { padding: var(--space-3) var(--space-4); } .ce-header .ce-btn__long { display: none; } .ce-header .ce-btn__short { display: inline; } .ce-header .ce-lockup--compact img { height: 36px; } .ce-header .ce-lockup--compact .ce-lockup__name { font-size: 22px; line-height: 22px; } }
 
 /* Hero */
-.ce-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--space-7); align-items: center; padding: var(--space-8) var(--space-5); }
-.ce-hero .ce-display { margin-block: var(--space-3) var(--space-5); }
+/* Hero: one centred column, the mark on top (it is the only big logo on the page) */
+.ce-hero { display: grid; justify-items: center; gap: var(--space-6); padding: var(--space-8) var(--space-5); text-align: center; }
+.ce-hero__copy { width: 100%; display: grid; justify-items: center; }
+.ce-hero .ce-display { margin: 0 0 var(--space-5); max-width: 24ch; }
 .ce-hero__text { color: var(--on-notte-muted); font-size: 20px; line-height: 30px; max-width: 46ch; margin: 0 0 var(--space-6); }
-.ce-hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
-.ce-hero__facts { display: flex; flex-wrap: wrap; gap: var(--space-6); margin: var(--space-7) 0 0; padding: var(--space-5) 0 0; border-top: 1px solid rgba(156, 184, 234, 0.35); }
+.ce-hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); }
+.ce-hero__facts { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-6) var(--space-7); width: 100%; margin: var(--space-7) 0 0; padding: var(--space-5) 0 0; border-top: 1px solid rgba(156, 184, 234, 0.35); }
 .ce-hero__facts div { display: grid; gap: var(--space-1); }
 .ce-hero__facts dt { order: 2; font-size: 15px; line-height: 22px; color: var(--on-notte-muted); }
 .ce-hero__facts dd { order: 1; margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 30px; line-height: 32px; color: var(--on-notte); font-variant-numeric: tabular-nums; }
-/* The mark is up to 460px wide. Where the page margin is too thin for the intro scene (crane and worker on the right, ~22% of the mark), it steps in from the edge. */
-.ce-hero__mark-wrap { display: grid; justify-items: end; gap: var(--space-4); container-type: inline-size; }
-.ce-hero__mark-wrap > * { --mark-avail: max(24px, calc((100vw - 1200px) / 2 + 8px)); --mark-w: min(460px, 100cqw, calc((100cqw + var(--mark-avail)) / 1.22)); --mark-end: max(0px, calc(var(--mark-w) * .22 - var(--mark-avail))); }
-.ce-hero__mark { display: block; width: var(--mark-w); height: auto; aspect-ratio: 1193 / 737; margin-right: var(--mark-end); overflow: visible; color: var(--on-notte); animation: ce-rise .9s cubic-bezier(.2,.7,.2,1) both; }
-.ce-hero__mark-wrap::after { content: ""; --mark-avail: max(24px, calc((100vw - 1200px) / 2 + 8px)); --mark-w: min(460px, 100cqw, calc((100cqw + var(--mark-avail)) / 1.22)); --mark-end: max(0px, calc(var(--mark-w) * .22 - var(--mark-avail))); width: var(--mark-w); margin-right: var(--mark-end); height: 6px; background: var(--azzurro); transform-origin: left; animation: ce-draw 1.1s .25s cubic-bezier(.2,.7,.2,1) both; }
+.ce-hero__mark-wrap { order: -1; width: 100%; display: grid; justify-items: center; gap: var(--space-4); container-type: inline-size; }
+.ce-hero__mark-wrap > *, .ce-hero__mark-wrap::after { --mark-w: min(340px, 100cqw); }
+.ce-hero__mark { display: block; width: var(--mark-w); height: auto; aspect-ratio: 1193 / 737; overflow: visible; color: var(--on-notte); animation: ce-rise .9s cubic-bezier(.2,.7,.2,1) both; }
+.ce-hero__mark-wrap::after { content: ""; width: var(--mark-w); height: 6px; background: var(--azzurro); transform-origin: center; animation: ce-draw 1.1s .25s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes ce-rise { from { transform: translateY(18px); } to { transform: none; } }
 @keyframes ce-draw { from { transform: scaleX(.15); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .ce-hero__mark, .ce-hero__mark-wrap::after { animation: none; } }
-@media (max-width: 760px) { .ce-hero { grid-template-columns: 1fr; } .ce-hero__mark-wrap { order: -1; justify-items: start; } .ce-hero__mark, .ce-hero__mark-wrap::after { --mark-w: min(160px, 100cqw); --mark-end: 0px; } }
+@media (max-width: 760px) { .ce-hero { gap: var(--space-5); padding-block: var(--space-7); } .ce-hero__mark-wrap > *, .ce-hero__mark-wrap::after { --mark-w: min(220px, 100cqw); } .ce-hero__facts { gap: var(--space-5) var(--space-6); } }
+/* Phones held sideways: keep the whole mark on the first screen */
+@media (max-height: 520px) and (orientation: landscape) { .ce-hero { padding-block: var(--space-5); gap: var(--space-4); } .ce-hero__mark-wrap > *, .ce-hero__mark-wrap::after { --mark-w: min(220px, 100cqw); } }
 
 /* Photo (and its placeholder until real site photos arrive) */
 .ce-photo { position: relative; display: grid; place-items: end start; aspect-ratio: 4 / 3; max-width: 100%; margin: 0; padding: var(--space-3); overflow: hidden; background: var(--azzurro-chiaro); }
@@ -166,7 +169,7 @@ a.ce-contact__value:hover { text-decoration: underline; text-decoration-color: v
 .ce-footer a { color: var(--on-notte); }
 .ce-footer p { margin: 0; color: var(--on-notte-muted); }
 .ce-footer__legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); padding-top: var(--space-5); border-top: 1px solid rgba(156, 184, 234, 0.3); color: var(--on-notte-muted); }
-.ce-footer__legal b { color: var(--on-notte); font-family: var(--font-display); font-stretch: 112%; font-weight: 900; }
+.ce-footer__legal b { color: var(--on-notte); font-family: var(--font-display); font-stretch: 82%; font-weight: 800; }
 /* Square icon + label buttons for the footer's social links */
 .ce-footer__social { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-5); }
 .ce-icon-btn { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-4); border: 1px solid rgba(156, 184, 234, 0.45); color: var(--on-notte); font-weight: 600; font-size: 15px; text-decoration: none; transition: background-color .15s ease, border-color .15s ease; }
