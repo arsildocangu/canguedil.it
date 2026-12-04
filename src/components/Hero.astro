@@ -25,7 +25,7 @@ const fill = (s: string) =>
           </ol>
         </nav>
       )}
-      <span class="ce-label">{hero.label}</span>
+      {hero.label && <span class="ce-label">{hero.label}</span>}
       <h1 class="ce-display">{hero.title}</h1>
       <p class="ce-hero__text">{hero.text}</p>
       <div class="ce-hero__actions">

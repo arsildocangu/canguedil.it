@@ -50,7 +50,7 @@
     "label": "Cosa facciamo",
     "title": "Lavori edili completi, dal tetto alle fondamenta",
     "lead": "Seguiamo ogni lavoro dal sopralluogo alla consegna, con la nostra squadra.",
-    "more": "Cosa comprende e domande",
+    "more": "Scopri di più",
     "items": [
       { "icon": "roof", "page": "tetti-e-facciate", "title": "Tetti e facciate", "text": "Rifacimento del manto, travetti, guaine, isolamento, comignoli, scossaline e linee vita. Ponteggi compresi." },
       { "icon": "renovation", "page": "ristrutturazioni-complete", "title": "Ristrutturazioni complete", "text": "Appartamenti, case e locali: murature, impianti, pavimenti, infissi e finiture. Chiavi in mano." },
@@ -106,18 +106,8 @@
 
   "servicePage": {
     "crumbs": { "home": "Home", "services": "Servizi" },
-    "includesLabel": "Il lavoro",
-    "quote": {
-      "label": "Il preventivo",
-      "title": "Come funziona il preventivo",
-      "features": [
-        { "icon": "clipboard", "title": "Sopralluogo gratuito", "text": "Veniamo a vedere il lavoro di persona, senza impegno." },
-        { "icon": "guarantee", "title": "Preventivo voce per voce", "text": "Per ogni lavorazione trovi quantità, prezzo unitario e importo, con i totali per gruppo di lavori. Anche il preventivo è gratuito." },
-        { "icon": "person", "title": "Un solo referente", "text": "Dal sopralluogo alla consegna parli sempre con la stessa persona." }
-      ]
-    },
-    "faqLabel": "Domande frequenti",
-    "others": { "label": "Altri lavori", "title": "Facciamo anche" }
+    "includesLabel": "Cosa facciamo",
+    "faqLabel": "Domande frequenti"
   },
 
   "faq": {

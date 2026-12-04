@@ -5,10 +5,8 @@ import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
-import Services from '../components/Services.astro';
 import Steps from '../components/Steps.astro';
 import Faq from '../components/Faq.astro';
-import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
 import MobileBar from '../components/MobileBar.astro';
 import WhatsAppFab from '../components/WhatsAppFab.astro';
@@ -34,10 +32,9 @@ if (!card) throw new Error(`No card on the home page links to ${entry.id}`);
 const path = `/${entry.id}/`;
 const url = new URL(path, site.canonical).toString();
 const services = site.services.items.map((i) => ({ ...i, href: `/${i.page.id}/` }));
-const others = services.filter((i) => i.page.id !== entry.id);
 
 // Sections of this page keep their anchors; the others point to the home page
-const here = new Set(['#sopralluogo', '#domande', '#contatti']);
+const here = new Set(['#sopralluogo', '#domande']);
 const nav = site.nav.map((l) => ({ ...l, href: here.has(l.href) ? l.href : `/${l.href}` }));
 
 const crumbs = [
@@ -77,40 +74,22 @@ const schema = [
 <Layout site={site} page={{ title: s.title, description: s.description, path }} faq={s.faq} schema={schema}>
   <Header nav={nav} name={c.name} phoneHref={c.phoneHref} homeHref="/" />
   <main id="contenuto">
-    <Hero hero={{ ...site.hero, label: s.label, title: s.h1, text: s.intro }} company={c} crumbs={crumbs} />
+    <Hero hero={{ ...site.hero, label: '', title: s.h1, text: s.intro }} company={c} crumbs={crumbs} />
 
     <section class="ce-section" id="lavoro" aria-labelledby="lavoro-titolo">
-      <div class="ce-wrap ce-about">
-        <div class="ce-rise">
-          <div class="ce-title-block">
-            <span class="ce-label">{sp.includesLabel}</span>
-            <h2 class="ce-h2" id="lavoro-titolo">{s.includesTitle}</h2>
-          </div>
-          <ul class="ce-includes">
-            {s.includes.map((item) => <li><span set:html={icons.guarantee} />{item}</li>)}
-          </ul>
+      <div class="ce-wrap">
+        <div class="ce-title-block ce-rise">
+          <span class="ce-label">{sp.includesLabel}</span>
+          <h2 class="ce-h2" id="lavoro-titolo">{s.includesTitle}</h2>
         </div>
-        <div class="ce-rise">
-          <div class="ce-title-block">
-            <span class="ce-label">{sp.quote.label}</span>
-            <h2 class="ce-h2">{sp.quote.title}</h2>
-          </div>
-          <div class="ce-includes__quote">
-            {sp.quote.features.map((f) => (
-              <div class="ce-feature">
-                <span class="ce-feature__icon" set:html={icons[f.icon]} />
-                <div><h3 class="ce-h3">{f.title}</h3><p>{f.text}</p></div>
-              </div>
-            ))}
-          </div>
-        </div>
+        <ul class="ce-includes ce-rise">
+          {s.includes.map((item) => <li><span set:html={icons.guarantee} />{item}</li>)}
+        </ul>
       </div>
     </section>
 
-    <Steps data={site.steps} company={c} preselect={s.work} />
     <Faq data={{ label: sp.faqLabel, title: s.faqTitle, items: s.faq }} />
-    <Services id="altri-lavori" data={{ ...sp.others, more: site.services.more }} items={others} />
-    <Contact data={site.contact} company={c} />
+    <Steps data={site.steps} company={c} preselect={s.work} />
   </main>
   <Footer data={site.footer} company={c} services={services} homeHref="/" />
   <MobileBar phoneHref={c.phoneHref} whatsappNumber={c.whatsappNumber} />

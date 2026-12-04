@@ -1,38 +1,32 @@
 {
   "title": "Posa pavimenti interni ed esterni in Toscana · Cangu Edil",
-  "description": "Posa di pavimenti in gres, marmo, pietra, parquet e resine, in casa e all'aperto, in Toscana. Anche sostituzione di pavimenti. Preventivo gratuito.",
+  "description": "Posa di pavimenti in gres, marmo, pietra, parquet e resina, in casa e all'esterno, in Toscana. Anche sostituzione di pavimenti esistenti.",
   "serviceType": "Posa di pavimenti",
   "work": "stone",
-  "label": "Pavimenti · Toscana",
   "h1": "Posa di pavimenti interni ed esterni in Toscana",
-  "intro": "Posiamo pavimenti in gres, marmo, pietra, parquet e resine, in casa e all'aperto, e sostituiamo quelli vecchi. Prima veniamo a vedere, poi ti diamo un preventivo scritto voce per voce.",
+  "intro": "Posiamo pavimenti in gres, marmo, pietra, parquet e resina, in casa e all'esterno, e sostituiamo quelli esistenti.",
   "includesTitle": "Cosa posiamo",
   "includes": [
     "Gres",
     "Marmo",
     "Pietra",
     "Parquet",
-    "Resine",
-    "Pavimenti in casa e all'aperto",
+    "Resina",
     "Sostituzione di pavimenti esistenti"
   ],
   "faqTitle": "Domande sulla posa dei pavimenti",
   "faq": [
     {
-      "question": "Che pavimenti posate?",
-      "answer": "Gres, marmo, pietra, parquet e resine."
-    },
-    {
-      "question": "Fate anche pavimenti esterni?",
-      "answer": "Sì, posiamo pavimenti sia in casa sia all'aperto."
-    },
-    {
-      "question": "Sostituite anche un pavimento vecchio?",
-      "answer": "Sì, ci occupiamo anche della sostituzione di pavimenti esistenti."
-    },
-    {
       "question": "Quanto costa posare un pavimento?",
-      "answer": "Dipende dalla superficie, dal materiale scelto e dal fondo su cui si posa: per questo veniamo a vedere il lavoro. Sopralluogo e preventivo sono gratuiti, e nel preventivo trovi ogni voce con quantità, prezzo unitario e importo."
+      "answer": "Dipende da superficie, materiale e sottofondo. Veniamo a vedere il lavoro gratuitamente e ti prepariamo un preventivo scritto, voce per voce."
+    },
+    {
+      "question": "Posate anche pavimenti esterni?",
+      "answer": "Sì, sia in casa sia all'esterno."
+    },
+    {
+      "question": "Sostituite anche pavimenti vecchi?",
+      "answer": "Sì, ci occupiamo anche della sostituzione."
     }
   ]
 }

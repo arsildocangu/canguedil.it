@@ -1,7 +1,7 @@
 import { defineCollection, reference, z } from 'astro:content';
 
 const link = z.object({ label: z.string(), href: z.string() });
-const icon = z.enum(['roof', 'renovation', 'house', 'pool', 'stone', 'floor', 'guarantee', 'calendar', 'person', 'clipboard', 'other']);
+const icon = z.enum(['roof', 'renovation', 'house', 'pool', 'stone', 'floor', 'guarantee', 'calendar', 'person', 'other']);
 const faqItem = z.object({ question: z.string(), answer: z.string().max(400) });
 
 const site = defineCollection({
@@ -56,13 +56,7 @@ const site = defineCollection({
     servicePage: z.object({
       crumbs: z.object({ home: z.string(), services: z.string() }),
       includesLabel: z.string(),
-      quote: z.object({
-        label: z.string(),
-        title: z.string(),
-        features: z.array(z.object({ icon, title: z.string(), text: z.string().max(200) })).length(3)
-      }),
-      faqLabel: z.string(),
-      others: z.object({ label: z.string(), title: z.string() })
+      faqLabel: z.string()
     }),
 
     steps: z.object({
@@ -111,13 +105,12 @@ const servizi = defineCollection({
     serviceType: z.string(),
     // which choice of the "sopralluogo in 3 passi" starts selected
     work: icon,
-    label: z.string(),
     h1: z.string().max(70),
-    intro: z.string().max(240),
+    intro: z.string().max(160),
     includesTitle: z.string(),
     includes: z.array(z.string()).min(4).max(8),
     faqTitle: z.string(),
-    faq: z.array(faqItem).min(3).max(4)
+    faq: z.array(faqItem).length(3)
   })
 });
 

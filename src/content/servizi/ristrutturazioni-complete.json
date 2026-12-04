@@ -1,37 +1,30 @@
 {
-  "title": "Ristrutturazione casa chiavi in mano in Toscana · Cangu Edil",
-  "description": "Ristrutturazioni complete di appartamenti, case e locali in Toscana: murature, impianti, pavimenti, infissi e finiture. Chiavi in mano, preventivo gratuito.",
+  "title": "Ristrutturazioni chiavi in mano in Toscana · Cangu Edil",
+  "description": "Ristrutturazioni complete di appartamenti, case e locali in Toscana: murature, impianti, pavimenti, infissi e finiture. Chiavi in mano.",
   "serviceType": "Ristrutturazione edilizia chiavi in mano",
   "work": "renovation",
-  "label": "Ristrutturazioni · Toscana",
-  "h1": "Ristrutturazioni complete chiavi in mano in Toscana",
-  "intro": "Ristrutturiamo appartamenti, case e locali: murature, impianti, pavimenti, infissi e finiture. Un solo referente dal sopralluogo alla consegna e un preventivo scritto voce per voce.",
+  "h1": "Ristrutturazioni complete in Toscana",
+  "intro": "Ristrutturiamo appartamenti, case e locali chiavi in mano, dalle murature alle finiture, con un solo referente dal sopralluogo alla consegna.",
   "includesTitle": "Cosa comprende la ristrutturazione",
   "includes": [
-    "Appartamenti, case e locali",
     "Murature",
     "Impianti",
     "Pavimenti",
     "Infissi",
-    "Finiture",
-    "Lavoro chiavi in mano, fino alla consegna"
+    "Finiture"
   ],
   "faqTitle": "Domande sulla ristrutturazione",
   "faq": [
     {
-      "question": "Cosa vuol dire ristrutturazione chiavi in mano?",
-      "answer": "Che ci occupiamo noi del lavoro dall'inizio alla fine: murature, impianti, pavimenti, infissi e finiture. Tu parli con un solo referente, dal sopralluogo alla consegna."
+      "question": "Cosa significa chiavi in mano?",
+      "answer": "Che pensiamo noi a tutto il lavoro, dalle murature alle finiture, e ti riconsegniamo l'immobile finito. Per tutto il cantiere hai un solo referente."
     },
     {
       "question": "Quanto costa ristrutturare casa?",
-      "answer": "Dipende dalla superficie, dai materiali e da quanti lavori servono: per questo veniamo a vedere il lavoro. Sopralluogo e preventivo sono gratuiti, e nel preventivo trovi ogni voce con quantità, prezzo unitario e importo."
+      "answer": "Dipende da superficie, lavori da fare e materiali. Veniamo a vedere il lavoro gratuitamente e ti prepariamo un preventivo scritto, voce per voce."
     },
     {
-      "question": "Ristrutturate anche appartamenti e locali, non solo case?",
-      "answer": "Sì: ristrutturiamo appartamenti, case e locali."
-    },
-    {
-      "question": "Si sa prima quanto durano i lavori?",
+      "question": "Come vengono organizzati i tempi?",
       "answer": "Prima di iniziare concordiamo un programma dei lavori e durante il cantiere ti teniamo aggiornato."
     }
   ]

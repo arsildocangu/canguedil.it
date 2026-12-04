@@ -1,36 +1,30 @@
 {
   "title": "Muri e rivestimenti in pietra in Toscana · Cangu Edil",
-  "description": "Muri, facciate, rivestimenti e pavimentazioni in pietra naturale, nella tradizione toscana. Impresa edile dal 2001, sopralluogo e preventivo gratuiti.",
+  "description": "Muri, facciate, rivestimenti e pavimentazioni in pietra naturale, secondo la tradizione toscana. Impresa edile familiare dal 2001.",
   "serviceType": "Lavori in pietra naturale",
   "work": "stone",
-  "label": "Lavori in pietra · Toscana",
-  "h1": "Muri, facciate e rivestimenti in pietra in Toscana",
-  "intro": "Lavoriamo la pietra naturale nella tradizione toscana: muri, facciate, rivestimenti e pavimentazioni. Prima veniamo a vedere, poi ti diamo un preventivo scritto voce per voce.",
-  "includesTitle": "Cosa facciamo in pietra",
+  "h1": "Lavori in pietra naturale in Toscana",
+  "intro": "Muri, facciate, rivestimenti e pavimentazioni in pietra naturale, secondo la tradizione toscana.",
+  "includesTitle": "Cosa realizziamo in pietra",
   "includes": [
-    "Muri in pietra",
-    "Facciate in pietra",
-    "Rivestimenti in pietra",
-    "Pavimentazioni in pietra",
-    "Pietra naturale, nella tradizione toscana"
+    "Muri",
+    "Facciate",
+    "Rivestimenti",
+    "Pavimentazioni"
   ],
   "faqTitle": "Domande sui lavori in pietra",
   "faq": [
     {
-      "question": "Che lavori fate in pietra?",
-      "answer": "Muri, facciate, rivestimenti e pavimentazioni in pietra naturale, nella tradizione toscana."
-    },
-    {
       "question": "Quanto costa un muro in pietra?",
-      "answer": "Dipende da misure, tipo di pietra e lavorazione: per questo veniamo a vedere il lavoro. Sopralluogo e preventivo sono gratuiti, e nel preventivo trovi ogni voce con quantità, prezzo unitario e importo."
+      "answer": "Dipende da dimensioni, tipo di pietra e lavorazione. Veniamo a vedere il lavoro gratuitamente e ti prepariamo un preventivo scritto, voce per voce."
     },
     {
       "question": "Posate anche pavimenti in pietra?",
-      "answer": "Sì, posiamo pavimenti in pietra sia in casa sia all'aperto."
+      "answer": "Sì, sia in casa sia all'esterno."
     },
     {
       "question": "In quali zone lavorate?",
-      "answer": "Lavoriamo principalmente in tutta la Toscana. Per alcuni lavori ci spostiamo anche fuori regione: chiedici pure."
+      "answer": "In tutta la Toscana e, per alcuni lavori, anche fuori regione."
     }
   ]
 }
