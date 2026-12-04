@@ -69,13 +69,15 @@
 .ce-hero__facts div { display: grid; gap: var(--space-1); }
 .ce-hero__facts dt { order: 2; font-size: 15px; line-height: 22px; color: var(--on-notte-muted); }
 .ce-hero__facts dd { order: 1; margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 30px; line-height: 32px; color: var(--on-notte); font-variant-numeric: tabular-nums; }
-.ce-hero__mark { display: block; width: 100%; max-width: 460px; height: auto; justify-self: end; filter: brightness(0) invert(1); animation: ce-rise .9s cubic-bezier(.2,.7,.2,1) both; }
-.ce-hero__mark-wrap { display: grid; justify-items: end; gap: var(--space-4); }
-.ce-hero__mark-wrap::after { content: ""; width: 100%; max-width: 460px; height: 6px; background: var(--azzurro); transform-origin: left; animation: ce-draw 1.1s .25s cubic-bezier(.2,.7,.2,1) both; }
+/* The mark is up to 460px wide. Where the page margin is too thin for the intro scene (crane and worker on the right, ~22% of the mark), it steps in from the edge. */
+.ce-hero__mark-wrap { display: grid; justify-items: end; gap: var(--space-4); container-type: inline-size; }
+.ce-hero__mark-wrap > * { --mark-avail: max(24px, calc((100vw - 1200px) / 2 + 8px)); --mark-w: min(460px, 100cqw, calc((100cqw + var(--mark-avail)) / 1.22)); --mark-end: max(0px, calc(var(--mark-w) * .22 - var(--mark-avail))); }
+.ce-hero__mark { display: block; width: var(--mark-w); height: auto; aspect-ratio: 1193 / 737; margin-right: var(--mark-end); overflow: visible; color: var(--on-notte); animation: ce-rise .9s cubic-bezier(.2,.7,.2,1) both; }
+.ce-hero__mark-wrap::after { content: ""; --mark-avail: max(24px, calc((100vw - 1200px) / 2 + 8px)); --mark-w: min(460px, 100cqw, calc((100cqw + var(--mark-avail)) / 1.22)); --mark-end: max(0px, calc(var(--mark-w) * .22 - var(--mark-avail))); width: var(--mark-w); margin-right: var(--mark-end); height: 6px; background: var(--azzurro); transform-origin: left; animation: ce-draw 1.1s .25s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes ce-rise { from { transform: translateY(18px); } to { transform: none; } }
 @keyframes ce-draw { from { transform: scaleX(.15); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .ce-hero__mark, .ce-hero__mark-wrap::after { animation: none; } }
-@media (max-width: 760px) { .ce-hero { grid-template-columns: 1fr; } .ce-hero__mark-wrap { order: -1; justify-items: start; } .ce-hero__mark { justify-self: start; } .ce-hero__mark, .ce-hero__mark-wrap::after { max-width: 160px; } }
+@media (max-width: 760px) { .ce-hero { grid-template-columns: 1fr; } .ce-hero__mark-wrap { order: -1; justify-items: start; } .ce-hero__mark, .ce-hero__mark-wrap::after { --mark-w: min(160px, 100cqw); --mark-end: 0px; } }
 
 /* Photo (and its placeholder until real site photos arrive) */
 .ce-photo { position: relative; display: grid; place-items: end start; aspect-ratio: 4 / 3; max-width: 100%; margin: 0; padding: var(--space-3); overflow: hidden; background: var(--azzurro-chiaro); }

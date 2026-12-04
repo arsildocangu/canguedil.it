@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import HeroMark from './HeroMark.astro';
 type Site = CollectionEntry<'site'>['data'];
 interface Props {
   hero: Site['hero'];
@@ -12,6 +13,15 @@ const fill = (s: string) =>
 ---
 
 <section class="ce-notte ce-hero-band" id="top">
+  <script is:inline>
+    // Build the logo once per visit, unless the visitor prefers less motion. Runs before the mark is parsed, so no flash.
+    try {
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('ce-intro')) {
+        sessionStorage.setItem('ce-intro', '1');
+        document.getElementById('top').classList.add('is-building');
+      }
+    } catch (e) {}
+  </script>
   <div class="ce-hero">
     <div>
       <span class="ce-label">{hero.label}</span>
@@ -28,7 +38,7 @@ const fill = (s: string) =>
       </dl>
     </div>
     <div class="ce-hero__mark-wrap">
-      <img class="ce-hero__mark" src="/assets/logo.png" alt="" width="1193" height="737" fetchpriority="high" />
+      <HeroMark />
     </div>
   </div>
 </section>
