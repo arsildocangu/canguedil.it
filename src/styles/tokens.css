@@ -1,0 +1,59 @@
+/* Cangu Edil tokens, from the Claude Design system "Cangu Edil" (tokens.json). */
+:root {
+  --carta: #ffffff;
+  --azzurro-chiaro: #eef3fc;
+  --ink: #1b2030;
+  --ink-muted: #5f6678;
+  --line: #d9deea;
+  --field-border: #8a91a3;
+  --blu: #16216b;
+  --on-blu: #ffffff;
+  --notte: #141f5c;
+  --on-notte: #ffffff;
+  --on-notte-muted: #c9d4ef;
+  --azzurro: #9cb8ea;
+  --logo-ink: #141f5c;
+  --focus-ring: #16216b;
+  --whatsapp: #25d366;
+  --ok: #1f6b46;
+  --error: #b02a1a;
+  --shadow-float: 0 6px 20px rgba(20, 31, 92, 0.22);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+  --space-9: 112px;
+  --radius-0: 0px;
+  --radius-s: 4px;
+  --radius-pill: 999px;
+  --font-display: "Archivo", "Arial Black", system-ui, sans-serif;
+  --font-body: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+  --carta: #0d1230;
+  --azzurro-chiaro: #151c45;
+  --ink: #eef1f8;
+  --ink-muted: #a9b1c7;
+  --line: #2a3366;
+  --field-border: #6f7896;
+  --blu: #9cb8ea;
+  --on-blu: #0d1230;
+  --notte: #080c24;
+  --on-notte: #ffffff;
+  --on-notte-muted: #c9d4ef;
+  --azzurro: #9cb8ea;
+  --logo-ink: #141f5c;
+  --focus-ring: #9cb8ea;
+  --whatsapp: #25d366;
+  --ok: #7cc79c;
+  --error: #f08f7c;
+  --shadow-float: 0 6px 20px rgba(0, 0, 0, 0.5);
+    color-scheme: dark;
+  }
+}

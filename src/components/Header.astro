@@ -1,37 +1,28 @@
 ---
-interface Link {
-  label: string;
-  href: string;
-}
-
 interface Props {
-  links: Link[];
+  nav: { label: string; href: string }[];
+  name: string;
+  phoneHref: string;
 }
-
-const { links } = Astro.props;
+const { nav, name, phoneHref } = Astro.props;
 ---
 
-<header class="header">
-  <div class="container">
-    <nav class="navbar">
-      <div class="logo">
-        <img src="/assets/logo.png" alt="Cangu Edil Logo" class="logo-png" width="50" height="50" />
-      </div>
-      <ul class="nav-links" id="primary-navigation">
-        {links.map((link) => (
-          <li><a href={link.href}>{link.label}</a></li>
-        ))}
+<div class="ce-header-bar" data-header>
+  <header class="ce-header">
+    <a class="ce-lockup ce-lockup--compact" href="#top" aria-label={`${name}, torna all'inizio`}>
+      <img src="/assets/mark-512.png" alt="" width="72" height="44" />
+      <span class="ce-lockup__name">{name}</span>
+    </a>
+    <nav aria-label="Sezioni">
+      <ul class="ce-header__nav">
+        {nav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        <li>
+          <a class="ce-btn ce-btn--primary" href="#sopralluogo" data-short-href={`tel:${phoneHref}`}>
+            <span class="ce-btn__long">Chiedi un sopralluogo</span><span class="ce-btn__short">Chiama</span>
+          </a>
+        </li>
       </ul>
-      <button
-        class="menu-toggle"
-        type="button"
-        aria-label="Apri menu di navigazione"
-        aria-controls="primary-navigation"
-        aria-expanded="false"
-      >
-        <span class="line-1"></span>
-        <span class="line-2"></span>
-      </button>
     </nav>
-  </div>
-</header>
+  </header>
+  <hr class="ce-rule" />
+</div>

@@ -1,0 +1,29 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { icons } from '../lib/icons';
+type Site = CollectionEntry<'site'>['data'];
+interface Props { data: Site['reviews']; company: Site['company'] }
+const { data, company } = Astro.props;
+---
+
+<section class="ce-section" id="recensioni" aria-labelledby="recensioni-titolo">
+  <div class="ce-wrap">
+    <div class="ce-google ce-rise">
+      <div class="ce-google__score">
+        <span class="ce-label" id="recensioni-titolo">{data.label}</span>
+        <p class="ce-google__rating">
+          <b data-count={company.rating.value}>{company.rating.value}</b>
+          <span class="ce-stars" role="img" aria-label="5 stelle su 5"><Fragment set:html={icons.star.repeat(5)} /></span>
+        </p>
+        <p class="ce-google__count">{company.rating.count} recensioni su Google. {data.text}</p>
+        <a class="ce-btn ce-btn--primary" href={company.googleMapsUrl} target="_blank" rel="noopener">{data.cta}</a>
+      </div>
+      <a class="ce-google__panel" href={company.googleMapsUrl} target="_blank" rel="noopener">
+        <img src="/assets/mark-512.png" alt="" width="512" height="316" loading="lazy" />
+        <strong>{data.panelTitle}</strong>
+        <span>{data.panelText}</span>
+        <em>{data.panelCta}</em>
+      </a>
+    </div>
+  </div>
+</section>

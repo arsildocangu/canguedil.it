@@ -1,39 +1,28 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { featureIconMap, resolveIcon } from '../lib/icons';
-
-interface Props {
-  data: CollectionEntry<'site'>['data']['about'];
-}
-
+import { icons } from '../lib/icons';
+interface Props { data: CollectionEntry<'site'>['data']['about'] }
 const { data } = Astro.props;
 ---
 
-<section id="about" class="about section">
-  <div class="container">
-    <h2 class="section-title text-center reveal">{data.title}</h2>
-    <p class="section-subtitle text-center">{data.subtitle}</p>
-
-    <div class="about-container">
-      <div class="about-content reveal">
-        {data.paragraphs.map((p) => (
-          <p class="about-text" set:html={p.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')} />
-        ))}
-
-        <div class="about-features">
-          {data.features.map((f) => (
-            <div class="feature-item">
-              <div class="feature-icon">
-                <i class={resolveIcon(f.icon, featureIconMap)}></i>
-              </div>
-              <div class="feature-content">
-                <h4>{f.title}</h4>
-                <p>{f.text}</p>
-              </div>
-            </div>
-          ))}
-        </div>
+<section class="ce-section ce-band" id="chi-siamo" aria-labelledby="chi-siamo-titolo">
+  <div class="ce-wrap ce-about">
+    <div class="ce-rise">
+      <div class="ce-title-block">
+        <span class="ce-label">{data.label}</span>
+        <h2 class="ce-h2" id="chi-siamo-titolo">{data.title}</h2>
       </div>
+      <div style="margin-top: var(--space-5)">
+        {data.paragraphs.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+    <div class="ce-rise">
+      {data.features.map((f) => (
+        <div class="ce-feature">
+          <span class="ce-feature__icon" set:html={icons[f.icon]} />
+          <div><h3 class="ce-h3">{f.title}</h3><p>{f.text}</p></div>
+        </div>
+      ))}
     </div>
   </div>
 </section>

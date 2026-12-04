@@ -1,0 +1,78 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { icons } from '../lib/icons';
+type Site = CollectionEntry<'site'>['data'];
+interface Props { data: Site['steps']; company: Site['company'] }
+const { data, company } = Astro.props;
+---
+
+<section class="ce-section ce-band" id="sopralluogo" aria-labelledby="sopralluogo-titolo">
+  <div class="ce-wrap ce-steps">
+    <div class="ce-title-block ce-rise">
+      <span class="ce-label">{data.label}</span>
+      <h2 class="ce-h2" id="sopralluogo-titolo">{data.title}</h2>
+      <p class="ce-lead">{data.lead}</p>
+      <ul class="ce-steps__points">
+        {data.points.map((p) => <li><span set:html={icons.guarantee} />{p}</li>)}
+      </ul>
+    </div>
+
+    <form class="ce-wizard" data-wizard data-whatsapp={company.whatsappNumber} novalidate>
+      <ol class="ce-wizard__progress" aria-hidden="true"><li class="is-done"></li><li></li><li></li></ol>
+
+      <fieldset data-step="1" class="is-current">
+        <legend><span class="ce-caps">Passo 1 di 3</span>Che lavoro ti serve?</legend>
+        <div class="ce-choices">
+          {data.work.map((w, i) => (
+            <label class="ce-choice">
+              <input type="radio" name="lavoro" value={w.label} data-icon={w.icon} required={i === 0} />
+              <span><span set:html={icons[w.icon]} />{w.label}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset data-step="2">
+        <legend><span class="ce-caps">Passo 2 di 3</span>Quando vorresti iniziare?</legend>
+        <div class="ce-choices">
+          {data.when.map((w) => (
+            <label class="ce-choice">
+              <input type="radio" name="quando" value={w} />
+              <span>{w}</span>
+            </label>
+          ))}
+        </div>
+        <div class="ce-wizard__nav"><button type="button" class="ce-wizard__back" data-back>Indietro</button></div>
+      </fieldset>
+
+      <fieldset data-step="3">
+        <legend><span class="ce-caps">Passo 3 di 3</span>Dove si trova il lavoro?</legend>
+        <p class="ce-wizard__summary" data-summary aria-live="polite"></p>
+        <div class="ce-wizard__fields">
+          <div class="ce-field">
+            <label for="ce-comune">Comune</label>
+            <input id="ce-comune" name="comune" autocomplete="address-level2" placeholder="Es. Lucca" />
+          </div>
+          <div class="ce-field">
+            <label for="ce-nome">Il tuo nome <span class="ce-field__hint">(facoltativo)</span></label>
+            <input id="ce-nome" name="nome" autocomplete="given-name" />
+          </div>
+        </div>
+        <div class="ce-wizard__nav">
+          <button type="button" class="ce-wizard__back" data-back>Indietro</button>
+          <button type="submit" class="ce-btn ce-btn--primary ce-wizard__whatsapp"><span set:html={icons.whatsapp} />Invia su WhatsApp</button>
+        </div>
+      </fieldset>
+
+      <p class="ce-wizard__alt">Preferisci parlare? Chiama il <a class="ce-link" href={`tel:${company.phoneHref}`}>{company.phone}</a>.</p>
+      <noscript><p class="ce-wizard__noscript">Scrivici su <a class="ce-link" href={`https://wa.me/${company.whatsappNumber}`}>WhatsApp</a> o chiama il {company.phone}.</p></noscript>
+    </form>
+  </div>
+</section>
+
+<style>
+  .ce-steps__points { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; gap: var(--space-3); font-weight: 600; }
+  .ce-steps__points li { display: flex; align-items: center; gap: var(--space-3); }
+  .ce-steps__points span { display: inline-flex; width: 24px; height: 24px; color: var(--blu); flex: none; }
+  legend .ce-caps { margin-bottom: var(--space-2); }
+</style>

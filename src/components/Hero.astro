@@ -1,34 +1,34 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-
+type Site = CollectionEntry<'site'>['data'];
 interface Props {
-  data: CollectionEntry<'site'>['data']['hero'];
+  hero: Site['hero'];
+  company: Site['company'];
 }
-
-const { data } = Astro.props;
+const { hero, company } = Astro.props;
+const years = new Date().getFullYear() - company.foundingYear;
+const fill = (s: string) =>
+  s.replace('{anni}', String(years)).replace('{voto}', company.rating.value).replace('{recensioni}', String(company.rating.count));
 ---
 
-<section id="home" class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-shape"></div>
-  <div class="container relative-z">
-    <div class="hero-content">
-      <div class="hero-title-container">
-        <h1 class="hero-title">
-          <span class="hero-text-small">{data.eyebrow}</span><br />
-          <span class="hero-text-large">{data.title}</span><br />
-          <span class="hero-text-medium">{data.tagline}</span>
-        </h1>
+<section class="ce-notte ce-hero-band" id="top">
+  <div class="ce-hero">
+    <div>
+      <span class="ce-label">{hero.label}</span>
+      <h1 class="ce-display">{hero.title}</h1>
+      <p class="ce-hero__text">{hero.text}</p>
+      <div class="ce-hero__actions">
+        <a class="ce-btn ce-btn--primary" href={hero.primary.href}>{hero.primary.label}</a>
+        <a class="ce-btn ce-btn--secondary" href={`tel:${company.phoneHref}`}>{company.phone}</a>
       </div>
-      <p class="hero-subtitle">{data.subtitle}</p>
-      <div class="hero-buttons">
-        <a href={data.ctaPrimary.href} class="btn btn-accent">{data.ctaPrimary.label}</a>
-        <a href={data.ctaSecondary.href} class="btn btn-primary">{data.ctaSecondary.label}</a>
-      </div>
+      <dl class="ce-hero__facts">
+        {hero.facts.map((f) => (
+          <div><dt>{fill(f.label)}</dt><dd>{fill(f.value)}</dd></div>
+        ))}
+      </dl>
     </div>
-  </div>
-  <div class="scroll-indicator">
-    <div class="scroll-arrow"></div>
-    <div class="scroll-arrow"></div>
+    <div class="ce-hero__mark-wrap">
+      <img class="ce-hero__mark" src="/assets/logo.png" alt="" width="1193" height="737" fetchpriority="high" />
+    </div>
   </div>
 </section>

@@ -1,0 +1,11 @@
+---
+import { icons } from '../lib/icons';
+interface Props { phoneHref: string; whatsappNumber: string }
+const { phoneHref, whatsappNumber } = Astro.props;
+---
+
+<nav class="ce-mobilebar" aria-label="Contatti rapidi">
+  <a href={`tel:${phoneHref}`}><span set:html={icons.phone} />Chiama</a>
+  <a href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noopener"><span set:html={icons.whatsapp} />WhatsApp</a>
+  <a class="is-primary" href="#sopralluogo"><span set:html={icons.clipboard} />Sopralluogo</a>
+</nav>
