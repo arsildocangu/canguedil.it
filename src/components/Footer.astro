@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { icons } from '../lib/icons';
 type Site = CollectionEntry<'site'>['data'];
 interface Props { data: Site["footer"]; company: Site["company"]; services: string[] }
 const { data, company: c, services } = Astro.props;
@@ -12,10 +13,14 @@ const year = new Date().getFullYear();
     <div>
       <a class="ce-lockup ce-lockup--compact" href="#top"><img src="/assets/logo.svg" alt="" width="71" height="44" loading="lazy" /><span class="ce-lockup__name">{c.name}</span></a>
       <p style="margin-top: 16px; max-width: 36ch">{data.about}</p>
+      <div class="ce-footer__social">
+        <a class="ce-icon-btn" href={c.instagramUrl} target="_blank" rel="noopener" aria-label={`Instagram ${c.instagramHandle}`}><span set:html={icons.instagram} />Instagram</a>
+        <a class="ce-icon-btn" href={c.googleMapsUrl} target="_blank" rel="noopener" aria-label="Google Maps: recensioni e indicazioni"><span set:html={icons.pin} />Google Maps</a>
+      </div>
     </div>
     <div>
       <h2 class="ce-label">Contatti</h2>
-      <p><a href={`tel:${c.phoneHref}`}>{c.phone}</a><br /><a href={`mailto:${c.email}`}>{c.email}</a><br />{c.hours[0]}<br /><a href={c.instagramUrl} target="_blank" rel="noopener">Instagram</a> · <a href={c.googleMapsUrl} target="_blank" rel="noopener">Google Maps</a></p>
+      <p><a href={`tel:${c.phoneHref}`}>{c.phone}</a><br /><a href={`mailto:${c.email}`}>{c.email}</a><br />{c.hours[0]}</p>
     </div>
     <div>
       <h2 class="ce-label">Servizi</h2>

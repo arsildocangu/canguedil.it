@@ -1,6 +1,6 @@
 {
   "title": "Cangu Edil · Impresa edile in Toscana dal 2001",
-  "description": "Impresa edile familiare con ufficio a Capannori (LU): tetti e facciate, ristrutturazioni, nuove case, piscine e lavori in pietra in Toscana dal 2001.",
+  "description": "Impresa edile familiare con ufficio a Capannori (LU): tetti e facciate, ristrutturazioni, nuove costruzioni, piscine e lavori in pietra in Toscana dal 2001.",
   "canonical": "https://canguedil.it/",
   "ogImage": "/assets/og-cover.png",
   "locale": "it_IT",
@@ -23,6 +23,7 @@
     "openingHours": ["Mo-Sa 06:30-19:30"],
     "googleMapsUrl": "https://maps.app.goo.gl/1oNbQgrF24UNGzFN8",
     "instagramUrl": "https://www.instagram.com/canguedil",
+    "instagramHandle": "@canguedil",
     "rating": { "value": "5,0", "count": 20 }
   },
 
@@ -35,9 +36,8 @@
   ],
 
   "hero": {
-    "label": "Impresa edile · Capannori (LU)",
     "title": "Costruiamo e ristrutturiamo in Toscana dal 2001",
-    "text": "Tetti, facciate, ristrutturazioni complete, nuove case e piscine. Un preventivo scritto voce per voce e un solo referente fino alla consegna.",
+    "text": "Tetti e facciate, ristrutturazioni complete, nuove costruzioni e piscine. Dal sopralluogo alla consegna parli sempre con la stessa persona.",
     "primary": { "label": "Chiedi un sopralluogo", "href": "#sopralluogo" },
     "facts": [
       { "value": "{anni}", "label": "anni di lavori" },
@@ -47,8 +47,8 @@
   },
 
   "services": {
-    "label": "Cosa facciamo",
-    "title": "Lavori edili completi, dal tetto alle fondamenta",
+    "label": "Servizi",
+    "title": "Lavori edili completi",
     "lead": "Seguiamo ogni lavoro dal sopralluogo alla consegna, con la nostra squadra.",
     "items": [
       { "icon": "roof", "title": "Tetti e facciate", "text": "Rifacimento del manto, travetti, guaine, isolamento, comignoli, scossaline e linee vita. Ponteggi compresi." },
@@ -63,10 +63,9 @@
   "steps": {
     "label": "Sopralluogo",
     "title": "Raccontaci il lavoro in tre passi",
-    "lead": "Bastano pochi secondi. Alla fine si apre WhatsApp con il messaggio già scritto: devi solo premere invia.",
+    "lead": "Alla fine si apre WhatsApp con il messaggio già scritto: basta premere invia.",
     "points": [
       "Sopralluogo e preventivo gratuiti",
-      "Preventivo scritto voce per voce",
       "Ti rispondiamo noi, senza intermediari"
     ],
     "work": [
@@ -81,23 +80,28 @@
   },
 
   "reviews": {
-    "label": "Dicono di noi",
-    "text": "Leggi cosa dicono i clienti e guarda le foto dei nostri cantieri.",
+    "label": "Recensioni",
+    "text": "Leggi cosa dicono i clienti.",
     "cta": "Leggi le recensioni",
     "panelTitle": "Le foto dei nostri cantieri",
-    "panelText": "Ponteggi, tetti, fondazioni, piscine: i lavori fatti, foto per foto, sul nostro profilo Google.",
-    "panelCta": "Guarda le foto su Google Maps →"
+    "panelText": "Ponteggi, tetti, fondazioni e piscine: le foto dei lavori sul nostro profilo Google.",
+    "panelCta": "Guarda le foto su Google Maps →",
+    "instagram": {
+      "title": "Galleria progetti",
+      "text": "I nostri cantieri in Toscana, prima e dopo: tetti, lavori in pietra, piscine finite.",
+      "cta": "Segui su Instagram"
+    }
   },
 
   "about": {
     "label": "Chi siamo",
     "title": "Un'impresa di famiglia, dal 2001",
     "paragraphs": [
-      "Cangu Edil è un'impresa edile familiare: costruiamo e ristrutturiamo case in Toscana dal 2001. L'ufficio è a Capannori, in provincia di Lucca; lavoriamo soprattutto in Toscana e, quando serve, anche fuori.",
-      "Ogni lavoro parte da un sopralluogo e da un preventivo scritto voce per voce, con quantità e prezzi unitari. Gran parte dei nostri clienti arriva dal passaparola di chi ha già lavorato con noi."
+      "Cangu Edil è un'impresa edile familiare: costruiamo e ristrutturiamo case dal 2001. L'ufficio è a Capannori, in provincia di Lucca. Lavoriamo in tutta la Toscana e, quando serve, anche fuori regione.",
+      "Gran parte dei nostri clienti arriva dal passaparola di chi ha già lavorato con noi."
     ],
     "features": [
-      { "icon": "guarantee", "title": "Preventivi chiari", "text": "Ogni voce con quantità e prezzo, così sai cosa paghi e perché." },
+      { "icon": "guarantee", "title": "Sopralluogo gratuito", "text": "Veniamo a vedere il lavoro e ti prepariamo un preventivo scritto, senza impegno." },
       { "icon": "calendar", "title": "Tempi concordati", "text": "Un programma dei lavori prima di iniziare e aggiornamenti durante il cantiere." },
       { "icon": "person", "title": "Un solo referente", "text": "Dal sopralluogo alla consegna parli sempre con la stessa persona." }
     ]
@@ -108,18 +112,17 @@
     "title": "Le domande che ci fanno più spesso",
     "items": [
       { "question": "Il sopralluogo e il preventivo sono gratuiti?", "answer": "Sì. Veniamo a vedere il lavoro e ti prepariamo un preventivo scritto, senza impegno." },
-      { "question": "Come è fatto il preventivo?", "answer": "È diviso voce per voce: per ogni lavorazione trovi quantità, prezzo unitario e importo, con i totali per gruppo di lavori." },
-      { "question": "In quali zone lavorate?", "answer": "Lavoriamo principalmente in tutta la Toscana. Per alcuni lavori ci spostiamo anche fuori regione: chiedici pure." },
+      { "question": "In quali zone lavorate?", "answer": "Lavoriamo in tutta la Toscana e, quando serve, anche fuori regione: chiedici pure." },
       { "question": "Che lavori fate?", "answer": "Tetti e facciate, ristrutturazioni complete, nuove costruzioni, piscine, lavori in pietra e pavimenti interni ed esterni." },
       { "question": "Fate anche piccoli lavori e manutenzioni?", "answer": "Sì: riparazioni di tetti, intonaci, impermeabilizzazioni, sostituzione di pavimenti e altri interventi di manutenzione." },
-      { "question": "Da quanto tempo lavorate?", "answer": "Cangu Edil lavora dal 2001. È un'impresa familiare con ufficio a Capannori, in provincia di Lucca." }
+      { "question": "Da quanto tempo lavorate?", "answer": "Dal 2001. Cangu Edil è un'impresa edile familiare con ufficio a Capannori, in provincia di Lucca." }
     ]
   },
 
   "contact": {
     "label": "Contatti",
     "title": "Parliamo del tuo lavoro",
-    "lead": "Chiamaci o scrivici su WhatsApp: rispondiamo noi, di persona."
+    "lead": "Chiamaci o scrivici su WhatsApp: ti rispondiamo noi."
   },
 
   "footer": {

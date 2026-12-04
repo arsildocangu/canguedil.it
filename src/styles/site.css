@@ -36,6 +36,7 @@ img { max-width: 100%; }
 .ce-contact__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 
 /* Google card without photos: a notte panel that opens the profile */
+.ce-reviews { display: grid; gap: var(--space-4); }
 .ce-google__panel { display: grid; align-content: end; gap: var(--space-3); min-height: 260px; padding: var(--space-6); background: var(--notte); color: var(--on-notte); text-decoration: none; position: relative; overflow: hidden; }
 .ce-google__panel img { position: absolute; right: -40px; top: -20px; width: 260px; opacity: .12; filter: brightness(0) invert(1); }
 .ce-google__panel strong { font-family: var(--font-display); font-weight: 800; font-size: 26px; line-height: 30px; position: relative; }

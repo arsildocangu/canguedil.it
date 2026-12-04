@@ -100,6 +100,16 @@
 .ce-google__more { display: grid; place-items: center; aspect-ratio: 1; padding: var(--space-2); background: var(--notte); color: var(--on-notte); text-align: center; font-weight: 600; font-size: 15px; line-height: 20px; }
 .ce-google__photos:hover .ce-google__more { background: var(--blu); color: var(--on-blu); }
 @media (max-width: 760px) { .ce-google { grid-template-columns: 1fr; padding: var(--space-5); } }
+/* Instagram card: icon tile, handle, title, short text, CTA. The whole card is the link. */
+.ce-instagram { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-5); align-items: center; padding: var(--space-5) var(--space-6); background: var(--carta); border: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: border-color .2s ease; }
+.ce-instagram:hover { border-color: var(--blu); }
+.ce-instagram:hover .ce-instagram__cta { background: var(--azzurro-chiaro); }
+.ce-instagram__icon { display: grid; place-items: center; width: 56px; height: 56px; background: var(--azzurro-chiaro); color: var(--blu); }
+.ce-instagram__icon svg { width: 28px; height: 28px; }
+.ce-instagram__body { display: grid; gap: var(--space-1); min-width: 0; }
+.ce-instagram__title { font-family: var(--font-display); font-weight: 800; font-size: 22px; line-height: 28px; color: var(--blu); }
+.ce-instagram__text { color: var(--ink-muted); max-width: 60ch; }
+@media (max-width: 760px) { .ce-instagram { grid-template-columns: auto minmax(0, 1fr); align-items: start; padding: var(--space-5); gap: var(--space-4); } .ce-instagram__cta { grid-column: 1 / -1; justify-self: start; } }
 
 /* Feature (Chi siamo) */
 .ce-feature { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: var(--space-4); padding-block: var(--space-5); border-top: 1px solid var(--line); }
@@ -157,6 +167,12 @@ a.ce-contact__value:hover { text-decoration: underline; text-decoration-color: v
 .ce-footer p { margin: 0; color: var(--on-notte-muted); }
 .ce-footer__legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); padding-top: var(--space-5); border-top: 1px solid rgba(156, 184, 234, 0.3); color: var(--on-notte-muted); }
 .ce-footer__legal b { color: var(--on-notte); font-family: var(--font-display); font-stretch: 112%; font-weight: 900; }
+/* Square icon + label buttons for the footer's social links */
+.ce-footer__social { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-5); }
+.ce-icon-btn { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-4); border: 1px solid rgba(156, 184, 234, 0.45); color: var(--on-notte); font-weight: 600; font-size: 15px; text-decoration: none; transition: background-color .15s ease, border-color .15s ease; }
+.ce-footer a.ce-icon-btn { text-decoration: none; }
+.ce-icon-btn svg { width: 20px; height: 20px; flex: none; }
+.ce-icon-btn:hover { background: rgba(255, 255, 255, 0.08); border-color: var(--azzurro); }
 @media (max-width: 760px) { .ce-footer__body { grid-template-columns: 1fr; } }
 
 /* WhatsApp */

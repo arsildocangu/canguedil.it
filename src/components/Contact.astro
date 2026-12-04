@@ -22,7 +22,7 @@ const { data, company: c } = Astro.props;
       <div class="ce-contact__row"><span class="ce-caps">Email</span><a class="ce-contact__value" href={`mailto:${c.email}`}>{c.email}</a></div>
       <div class="ce-contact__row"><span class="ce-caps">Orari</span><span>{c.hours.join(' · ')}</span></div>
       <div class="ce-contact__row"><span class="ce-caps">Ufficio</span><span>{c.office.city} ({c.office.province}) · <a class="ce-link" href={c.googleMapsUrl} target="_blank" rel="noopener">Indicazioni su Google Maps</a></span></div>
-      <div class="ce-contact__row"><span class="ce-caps">Dove lavoriamo</span><span>In tutta la {c.area}, e fuori regione quando serve</span></div>
+      <div class="ce-contact__row"><span class="ce-caps">Dove lavoriamo</span><span>In tutta la {c.area} e, quando serve, anche fuori regione</span></div>
     </div>
   </div>
 </section>

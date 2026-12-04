@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { icons } from '../lib/icons';
+import InstagramCard from './InstagramCard.astro';
 type Site = CollectionEntry<'site'>['data'];
 interface Props { data: Site['reviews']; company: Site['company'] }
 const { data, company } = Astro.props;
@@ -8,6 +9,7 @@ const { data, company } = Astro.props;
 
 <section class="ce-section" id="recensioni" aria-labelledby="recensioni-titolo">
   <div class="ce-wrap">
+    <div class="ce-reviews">
     <div class="ce-google ce-rise">
       <div class="ce-google__score">
         <span class="ce-label" id="recensioni-titolo">{data.label}</span>
@@ -24,6 +26,8 @@ const { data, company } = Astro.props;
         <span>{data.panelText}</span>
         <em>{data.panelCta}</em>
       </a>
+    </div>
+    <InstagramCard url={company.instagramUrl} handle={company.instagramHandle} title={data.instagram.title} text={data.instagram.text} cta={data.instagram.cta} />
     </div>
   </div>
 </section>

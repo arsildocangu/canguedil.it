@@ -30,13 +30,14 @@ const site = defineCollection({
       openingHours: z.array(z.string()),
       googleMapsUrl: z.string().url(),
       instagramUrl: z.string().url(),
+      instagramHandle: z.string().regex(/^@\w[\w.]*$/),
       rating: z.object({ value: z.string(), count: z.number().int() })
     }),
 
     nav: z.array(link),
 
     hero: z.object({
-      label: z.string(),
+      label: z.string().optional(),
       title: z.string().max(70),
       text: z.string().max(220),
       primary: link,
@@ -65,7 +66,8 @@ const site = defineCollection({
       cta: z.string(),
       panelTitle: z.string(),
       panelText: z.string(),
-      panelCta: z.string()
+      panelCta: z.string(),
+      instagram: z.object({ title: z.string(), text: z.string().max(200), cta: z.string() })
     }),
 
     about: z.object({

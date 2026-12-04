@@ -1,0 +1,16 @@
+---
+// Instagram card (ce-instagram): the whole card links to the profile. No embeds, no external scripts.
+import { icons } from '../lib/icons';
+interface Props { url: string; handle: string; title: string; text: string; cta: string }
+const { url, handle, title, text, cta } = Astro.props;
+---
+
+<a class="ce-instagram ce-rise" href={url} target="_blank" rel="noopener" aria-label={`${title}: ${cta} (${handle})`}>
+  <span class="ce-instagram__icon" set:html={icons.instagram} />
+  <span class="ce-instagram__body">
+    <span class="ce-caps">Instagram · {handle}</span>
+    <strong class="ce-instagram__title">{title}</strong>
+    <span class="ce-instagram__text">{text}</span>
+  </span>
+  <span class="ce-btn ce-btn--secondary ce-instagram__cta">{cta}</span>
+</a>
