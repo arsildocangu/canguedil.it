@@ -19,11 +19,10 @@ img { max-width: 100%; }
 .ce-header-bar .ce-rule { max-width: 100%; }
 /* While the hero's big logo is on screen the header shows only the name; the small mark slides in after.
    Transforms only, so nothing in the header moves in the layout. */
-.ce-header-bar .ce-lockup img, .ce-header-bar .ce-lockup__name { transition: opacity .3s ease, transform .3s ease; }
+.ce-header-bar .ce-lockup img, .ce-header-bar .ce-lockup__word { transition: opacity .3s ease, transform .3s ease; }
 .ce-header-bar.is-over-hero .ce-lockup img { opacity: 0; transform: scale(.85); }
-.ce-header-bar.is-over-hero .ce-lockup__name { transform: translateX(calc(-71px - var(--space-4))); }
-@media (max-width: 520px) { .ce-header-bar.is-over-hero .ce-lockup__name { transform: translateX(calc(-58px - var(--space-4))); } }
-@media (prefers-reduced-motion: reduce) { .ce-header-bar .ce-lockup img, .ce-header-bar .ce-lockup__name { transition: none; } }
+.ce-header-bar.is-over-hero .ce-lockup__word { transform: translateX(calc(var(--lockup-h) * -1.835)); }
+@media (prefers-reduced-motion: reduce) { .ce-header-bar .ce-lockup img, .ce-header-bar .ce-lockup__word { transition: none; } }
 
 /* Hero inside the wrap */
 .ce-hero-band .ce-hero { max-width: 1200px; margin-inline: auto; padding-left: max(var(--space-5), env(safe-area-inset-left, 0px)); padding-right: max(var(--space-5), env(safe-area-inset-right, 0px)); }
