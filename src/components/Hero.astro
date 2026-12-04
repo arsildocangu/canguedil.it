@@ -15,10 +15,11 @@ const fill = (s: string) =>
 <section class="ce-notte ce-hero-band" id="top">
   <script is:inline>
     // Build the logo once per visit, unless the visitor prefers less motion. Runs before the mark is parsed, so no flash.
+    // It waits (paused on the first frame) until the mark is on screen, e.g. a phone held sideways.
     try {
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('ce-intro')) {
         sessionStorage.setItem('ce-intro', '1');
-        document.getElementById('top').classList.add('is-building');
+        document.getElementById('top').classList.add('is-building', 'is-waiting');
       }
     } catch (e) {}
   </script>
@@ -39,6 +40,40 @@ const fill = (s: string) =>
     </div>
     <div class="ce-hero__mark-wrap">
       <HeroMark />
+      <script is:inline>
+        // Start once most of the mark is on screen; if it leaves the screen before the build ends, rewind
+        // and wait again. This also covers iOS Safari, which first lays a sideways page out narrower
+        // (phone layout, mark on screen) and widens it a moment later.
+        (function () {
+          var top = document.getElementById('top');
+          if (!top.classList.contains('is-waiting')) return;
+          var mark = top.querySelector('.ce-hero__mark');
+          var started = 0;
+          function onScreen() {
+            var r = mark.getBoundingClientRect();
+            return Math.min(r.bottom, innerHeight) - Math.max(r.top, 0) >= r.height * 0.75;
+          }
+          function check() {
+            if (started && performance.now() - started > 3700) return done();
+            if (!started && onScreen()) {
+              top.classList.remove('is-waiting');
+              started = performance.now();
+            } else if (started && !onScreen()) {
+              top.classList.remove('is-building');
+              void top.offsetWidth;
+              top.classList.add('is-building', 'is-waiting');
+              started = 0;
+            }
+          }
+          function done() {
+            removeEventListener('scroll', check);
+            removeEventListener('resize', check);
+          }
+          addEventListener('scroll', check, { passive: true });
+          addEventListener('resize', check, { passive: true });
+          check();
+        })();
+      </script>
     </div>
   </div>
 </section>

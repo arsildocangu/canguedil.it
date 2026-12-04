@@ -56,7 +56,7 @@
 .ce-header__nav a:not(.ce-btn) { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; padding-block: var(--space-2); border-bottom: 2px solid transparent; }
 .ce-header__nav a:not(.ce-btn):hover, .ce-header__nav a[aria-current] { border-bottom-color: var(--azzurro); }
 .ce-header__phone { font-variant-numeric: tabular-nums; }
-@media (max-width: 860px) { .ce-header__nav li:not(:last-child) { display: none; } }
+@media (max-width: 960px) { .ce-header__nav li:not(:last-child) { display: none; } }
 .ce-btn__short { display: none; }
 @media (max-width: 520px) { .ce-header { padding: var(--space-3) var(--space-4); } .ce-header .ce-btn__long { display: none; } .ce-header .ce-btn__short { display: inline; } .ce-header .ce-lockup--compact img { height: 36px; } .ce-header .ce-lockup--compact .ce-lockup__name { font-size: 19px; } }
 
