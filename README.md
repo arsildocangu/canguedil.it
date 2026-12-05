@@ -46,7 +46,7 @@ GitHub Pages serve `docs/` su `https://canguedil.it`.
 - `public/llms.txt` is the short summary for AI assistants: keep it in line with the JSON. `/llms-full.txt` (`src/pages/llms-full.txt.ts`) is built from the JSON at build time.
 - `public/robots.txt` allows every crawler and names the AI ones (GPTBot, ClaudeBot, PerplexityBot, Google-Extended…) on purpose.
 - `company.googleMapsCid` is the Google Business Profile id: it gives the stable Maps link used in the structured data and in the llms files.
-- Address policy: the site names the town only (Capannori, LU). The Capannori premises are a storehouse, not open to the public, so no street address anywhere. The legal seat (Montecarlo) appears only in the footer legal line with the VAT number.
+- Address policy: visible texts say "in provincia di Lucca"; only the structured data keeps the town (Capannori, as on the Google profile). The Capannori premises are a storehouse, not open to the public, so no street address anywhere. The legal seat (Montecarlo) appears only in the footer legal line with the VAT number.
 - Update `company.rating` when the Google rating or review count changes.
 
 ## Design
