@@ -205,7 +205,7 @@ a.ce-service:hover { transform: translateY(-3px); }
 .ce-pick__n--icon { border-style: dashed; }
 .ce-pick__n--icon svg { width: 16px; height: 16px; }
 /* same height for every card, one-line and two-line titles alike */
-.ce-pick { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 2px var(--space-3); align-items: center; min-height: 68px; padding: var(--space-3); background: var(--carta); border: 1px solid var(--line); border-top: 3px solid var(--azzurro); transition: border-color .2s ease, background-color .2s ease; }
+.ce-pick { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 2px var(--space-3); align-items: center; min-height: 70px; padding: var(--space-3); background: var(--carta); border: 1px solid var(--line); border-top: 3px solid var(--azzurro); transition: border-color .2s ease, background-color .2s ease; }
 .ce-pick:hover { border-color: var(--field-border); border-top-color: var(--blu); }
 .ce-pick.is-on { border-color: var(--blu); background: var(--azzurro-chiaro); }
 .ce-pick:focus-within { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
@@ -242,6 +242,11 @@ a.ce-service:hover { transform: translateY(-3px); }
   .ce-house__pin { width: 22px; height: 22px; font-size: 12px; }
   .ce-house__facts { grid-template-columns: 1fr; gap: var(--space-3); }
 }
+/* 641–760px: the side columns a little wider, so the longest word ("Ristrutturazioni") stays inside its card
+   and every card keeps two lines at most */
+@media (min-width: 641px) and (max-width: 760px) {
+  .ce-house { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr); }
+}
 /* phones: the house on top, the six jobs in a two-column grid, the button under them */
 @media (max-width: 640px) {
   .ce-house { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "stage stage" "left right" "cta cta"; gap: var(--space-2); align-items: start; }
@@ -251,6 +256,12 @@ a.ce-service:hover { transform: translateY(-3px); }
   .ce-house__picks { align-self: stretch; grid-auto-rows: 1fr; }
   html:not(.js) .ce-pick { align-content: start; }   /* with their texts, the cards read from the top */
   .ce-house__cta { margin-top: var(--space-3); }
+/* 320px phones: the number above the title, so the longest word ("Ristrutturazioni") has the card's whole width */
+@media (max-width: 360px) {
+  .ce-pick { grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: start; gap: var(--space-1); padding: var(--space-2); }
+  .ce-pick__n { width: 22px; height: 22px; font-size: 11px; }
+  .ce-pick__title { font-size: 15px; line-height: 20px; }
+}
 }
 /* the caption changes while the house builds (hint, phase names, job names): where some of them take two lines,
    keep room for two, so the page below does not jump while the visitor scrolls */
