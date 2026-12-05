@@ -92,10 +92,18 @@ if (request) {
     link.addEventListener('click', (event) => {
       if (link.getAttribute('href') !== '#sopralluogo') return;   // the header button calls on phones
       event.preventDefault();
+      // A problem chip ("Infiltrazioni dal tetto") starts the description for the visitor, unless they already wrote one
+      const message = request.querySelector<HTMLTextAreaElement>('textarea');
+      const problem = link.dataset.problem;
+      if (problem && message) {
+        const mine = message.dataset.problem;
+        if (!message.value.trim() || (mine && message.value.trim() === `${mine}:`)) message.value = `${problem}: `;
+        message.dataset.problem = problem;
+      }
       request.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
       history.replaceState(null, '', '#sopralluogo');
       if (window.matchMedia('(pointer: fine)').matches) {
-        window.setTimeout(() => request.querySelector<HTMLTextAreaElement>('textarea')?.focus({ preventScroll: true }), reduced ? 0 : 700);
+        window.setTimeout(() => { message?.focus({ preventScroll: true }); message?.setSelectionRange(message.value.length, message.value.length); }, reduced ? 0 : 700);
       }
     })
   );

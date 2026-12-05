@@ -74,6 +74,21 @@
       "Gli impianti li coordiniamo noi, con i tuoi installatori o con i nostri partner: scegli tu.",
       "Se servono progetto e pratiche, lavoriamo con geometri di fiducia."
     ],
+    "index": {
+      "title": "Tutti i lavori",
+      "groups": [
+        { "title": "Tetto e facciata", "items": ["Rifacimento e riparazione del tetto", "Isolamento", "Grondaie e lattoneria", "Linee vita", "Cappotto termico", "Intonaci"] },
+        { "title": "Dentro casa", "items": ["Ristrutturazioni complete", "Bagni", "Massetti", "Pavimenti", "Tramezzi e cartongesso"] },
+        { "title": "Fuori casa", "items": ["Piscine", "Pavimentazioni esterne e vialetti", "Muri di contenimento", "Recinzioni"] },
+        { "title": "Pietra e casali", "items": ["Muri in pietra e a secco", "Recupero di casali e rustici", "Cotto"] },
+        { "title": "Scavi e costruzioni", "items": ["Nuove costruzioni e ampliamenti", "Scavi", "Fognature e allacci", "Drenaggi", "Demolizioni"] }
+      ],
+      "problems": {
+        "title": "Hai un problema?",
+        "text": "Tocca quello che ti succede: lo trovi già scritto nella richiesta.",
+        "items": ["Infiltrazioni dal tetto", "Terrazzo che perde", "Umidità e muffa", "Crepe nei muri"]
+      }
+    },
     "who": {
       "text": "Lavoriamo per privati, condomini, attività commerciali e aziende.",
       "buildings": [

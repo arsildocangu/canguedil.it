@@ -70,6 +70,8 @@ const business = {
     return { '@type': 'OpeningHoursSpecification', dayOfWeek: dayRange(days), opens, closes };
   }),
   knowsLanguage: 'it',
+  // Every job of the "Tutti i lavori" list under the house
+  knowsAbout: site.services.index.groups.flatMap((g) => g.items),
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Lavori edili',
