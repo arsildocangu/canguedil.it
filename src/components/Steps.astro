@@ -56,7 +56,7 @@ const f = data.form;
       </div>
       <div class="ce-request__call">
         <span class="ce-request__or">oppure</span>
-        <a class="ce-btn ce-btn--secondary" href={`tel:${company.phoneHref}`} aria-label={`Chiama il ${company.phone}`}><span set:html={icons.phone} />Chiama</a>
+        <a class="ce-btn ce-btn--secondary" href={`tel:${company.phoneHref}`}><span set:html={icons.phone} />Chiama</a>
       </div>
       <noscript><p class="ce-request__noscript">Scrivici su <a class="ce-link" href={`https://wa.me/${company.whatsappNumber}`}>WhatsApp</a> o a <a class="ce-link" href={`mailto:${company.email}`}>{company.email}</a>, oppure chiama il {company.phone}.</p></noscript>
     </form>
