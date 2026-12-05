@@ -54,7 +54,19 @@ const site = defineCollection({
       lead: z.string(),
       items: z.array(z.object({ icon, title: z.string(), text: z.string().max(200) })).length(6),
       // One call to action under the cards (the cards themselves are links)
-      ask: z.object({ text: z.string().max(140), cta: z.string() })
+      ask: z.object({ text: z.string().max(140), cta: z.string() }),
+      // "Dalla A alla Z": the house that builds itself, one phase per step
+      az: z.object({
+        label: z.string(),
+        alt: z.string(),
+        phases: z.array(z.object({ title: z.string(), text: z.string().max(180) })).length(6),
+        foot: z.string()
+      }),
+      // Who we work for, with small drawings of the buildings (same order: condominio, negozio e uffici, capannone)
+      who: z.object({
+        text: z.string(),
+        buildings: z.array(z.object({ title: z.string(), text: z.string().optional() })).length(3)
+      })
     }),
 
     steps: z.object({

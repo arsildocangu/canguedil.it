@@ -45,17 +45,38 @@
 
   "services": {
     "label": "Servizi",
-    "title": "Lavori edili completi",
+    "title": "Lavori edili dalla A alla Z",
     "lead": "Seguiamo ogni lavoro dal sopralluogo alla consegna, con la nostra squadra.",
     "items": [
-      { "icon": "roof", "title": "Tetti e facciate", "text": "Rifacimento del manto, travetti, guaine, isolamento, comignoli, scossaline e linee vita. Ponteggi compresi." },
+      { "icon": "roof", "title": "Tetti e facciate", "text": "Rifacimento del manto, travetti, guaine, isolamento, comignoli, scossaline e linee vita. Il ponteggio è nostro." },
       { "icon": "renovation", "title": "Ristrutturazioni complete", "text": "Appartamenti, case e locali: murature, impianti, pavimenti, infissi e finiture. Chiavi in mano." },
       { "icon": "house", "title": "Nuove costruzioni", "text": "Case unifamiliari e piccoli edifici, dallo scavo e dalle fondamenta fino alla consegna." },
       { "icon": "pool", "title": "Piscine", "text": "Piscine interrate e fuori terra: scavo, struttura, impermeabilizzazione, rivestimento e impianto di filtrazione." },
       { "icon": "stone", "title": "Lavori in pietra", "text": "Muri, facciate, rivestimenti e pavimentazioni in pietra naturale, nella tradizione toscana." },
       { "icon": "floor", "title": "Pavimenti interni ed esterni", "text": "Posa di gres, marmo, pietra, parquet e resine, in casa e all'aperto." }
     ],
-    "ask": { "text": "Non trovi il tuo lavoro? Facciamo anche riparazioni e manutenzioni: chiedi pure.", "cta": "Chiedi un sopralluogo" }
+    "ask": { "text": "Non trovi il tuo lavoro? Facciamo anche riparazioni e manutenzioni: chiedi pure.", "cta": "Chiedi un sopralluogo" },
+    "az": {
+      "label": "Dallo scavo alle chiavi",
+      "alt": "Disegno di una casa che si costruisce: scavo e fondamenta, muri e ponteggio, tetto, impianti e finiture, pavimenti, esterni con muro in pietra e piscina",
+      "phases": [
+        { "title": "Scavo e fondamenta", "text": "Lo scavo e le fondamenta, con la nostra squadra." },
+        { "title": "Muri e ponteggio", "text": "Murature e struttura. Il ponteggio è nostro: lo montiamo noi, senza aspettare il noleggio." },
+        { "title": "Tetto", "text": "Manto, travetti, guaine, isolamento, comignoli, scossaline e linee vita." },
+        { "title": "Impianti e finiture", "text": "Gli impianti li coordiniamo noi, con i tuoi installatori o con i nostri partner: scegli tu. Poi intonaci, infissi e finiture." },
+        { "title": "Pavimenti", "text": "Gres, marmo, pietra, parquet e resine, in casa e all'aperto." },
+        { "title": "Esterni", "text": "Muri e rivestimenti in pietra naturale, piscine interrate e fuori terra." }
+      ],
+      "foot": "Se servono progetto e pratiche, lavoriamo con geometri di fiducia."
+    },
+    "who": {
+      "text": "Lavoriamo per privati, condomini, attività commerciali e aziende.",
+      "buildings": [
+        { "title": "Condomini" },
+        { "title": "Negozi e uffici" },
+        { "title": "Capannoni e fabbriche", "text": "Pavimenti e murature." }
+      ]
+    }
   },
 
   "steps": {
@@ -114,7 +135,9 @@
       { "question": "Che lavori fate?", "answer": "Tetti e facciate, ristrutturazioni complete, nuove costruzioni, piscine, lavori in pietra e pavimenti interni ed esterni." },
       { "question": "Fate anche piccoli lavori e manutenzioni?", "answer": "Sì: riparazioni di tetti, intonaci, impermeabilizzazioni, sostituzione di pavimenti e altri interventi di manutenzione." },
       { "question": "Da quanto tempo lavorate?", "answer": "Dal 2001. Cangu Edil è un'impresa edile familiare di Capannori, in provincia di Lucca." },
-      { "question": "In quanto tempo rispondete?", "answer": "In giornata, al telefono o su WhatsApp." }
+      { "question": "In quanto tempo rispondete?", "answer": "In giornata, al telefono o su WhatsApp." },
+      { "question": "Lavorate anche per condomini e aziende?", "answer": "Sì: lavoriamo per privati, condomini, attività commerciali e aziende. Nei capannoni e nelle fabbriche facciamo pavimenti e murature." },
+      { "question": "Il ponteggio è compreso?", "answer": "Sì. Il ponteggio è nostro e lo montiamo noi, senza aspettare il noleggio." }
     ]
   },
 

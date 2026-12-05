@@ -45,6 +45,50 @@ if (!reduced && 'IntersectionObserver' in window) {
   risers.forEach((el) => el.classList.add('is-in'));
 }
 
+// "Dalla A alla Z": the house builds itself one phase at a time while its section scrolls.
+// The CSS pins the drawing only with motion allowed; otherwise the finished house stays as it is.
+const az = document.querySelector<HTMLElement>('[data-az]');
+const azSticky = az?.querySelector<HTMLElement>('.ce-az__sticky');
+if (az && azSticky && getComputedStyle(azSticky).position === 'sticky') {
+  const layers = Array.from(az.querySelectorAll<SVGGElement>('[data-from]')).map((g) => ({
+    g,
+    from: Number(g.dataset.from),
+    to: Number(g.dataset.to ?? 99)
+  }));
+  const items = Array.from(az.querySelectorAll<HTMLLIElement>('[data-phase]'));
+  const bars = Array.from(az.querySelectorAll<HTMLLIElement>('.ce-az__bar li'));
+  const count = items.length;
+  let shown = -1;
+  const show = (phase: number) => {
+    if (phase === shown) return;
+    shown = phase;
+    layers.forEach((l) => l.g.classList.toggle('is-in', phase >= l.from && phase < l.to));
+    items.forEach((li, i) => {
+      li.classList.toggle('is-on', i + 1 === phase);
+      li.classList.toggle('is-done', i + 1 < phase);
+      li.querySelector('button')?.setAttribute('aria-current', i + 1 === phase ? 'step' : 'false');
+    });
+    bars.forEach((b, i) => b.classList.toggle('is-on', i < phase));
+  };
+  // How far the pinned drawing has travelled through its section, 0 → 1
+  const travel = () => {
+    const top = parseFloat(getComputedStyle(azSticky).top) || 0;
+    const span = az.offsetHeight - azSticky.offsetHeight;
+    return { top, span, progress: span > 0 ? Math.min(1, Math.max(0, (top - az.getBoundingClientRect().top) / span)) : 1 };
+  };
+  const update = () => show(Math.min(count, 1 + Math.floor(travel().progress * count)));
+  // A number in the list scrolls to its phase
+  items.forEach((li, i) =>
+    li.querySelector('button')?.addEventListener('click', () => {
+      const { top, span } = travel();
+      window.scrollTo({ top: window.scrollY + az.getBoundingClientRect().top - top + span * (i / count + 0.02), behavior: 'smooth' });
+    })
+  );
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+}
+
 // Rating count-up when it comes into view (the final value is in the HTML)
 const rating = document.querySelector<HTMLElement>('[data-count]');
 if (rating && !reduced && 'IntersectionObserver' in window) {
