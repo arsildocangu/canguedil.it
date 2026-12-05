@@ -272,7 +272,9 @@ a.ce-service:hover { transform: translateY(-3px); }
 .ce-who { display: grid; gap: var(--space-4); margin-top: var(--space-8); }
 .ce-who__lead { margin: 0; font-size: 20px; line-height: 30px; font-weight: 600; max-width: 52ch; }
 .ce-who__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
-@media (max-width: 760px) { .ce-who__list { grid-template-columns: 1fr; } }
+/* one column only on phones, like the other grids; from 621px the three drawings stay side by side */
+@media (max-width: 620px) { .ce-who__list { grid-template-columns: 1fr; } }
+@media (min-width: 621px) and (max-width: 760px) { .ce-who__list { gap: var(--space-4); } }
 .ce-who__item { display: grid; gap: var(--space-2); align-content: start; }
 .ce-who__draw { aspect-ratio: 4 / 3; max-width: 100%; display: grid; place-items: center; padding: var(--space-3); background: var(--azzurro-chiaro); border: 1px solid var(--line); border-top: 3px solid var(--azzurro); }
 .ce-who__draw svg { height: 100%; }
