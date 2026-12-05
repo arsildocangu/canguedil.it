@@ -54,7 +54,10 @@ const f = data.form;
         <button type="submit" name="via" value="whatsapp" class="ce-btn ce-btn--primary"><span set:html={icons.whatsapp} />Invia su WhatsApp</button>
         <button type="submit" name="via" value="email" class="ce-btn ce-btn--secondary"><span set:html={icons.mail} />Invia per email</button>
       </div>
-      <p class="ce-request__alt">Preferisci parlare? Chiama il <a class="ce-link" href={`tel:${company.phoneHref}`}>{company.phone}</a>.</p>
+      <div class="ce-request__call">
+        <span class="ce-request__or">oppure</span>
+        <a class="ce-btn ce-btn--secondary" href={`tel:${company.phoneHref}`} aria-label={`Chiama il ${company.phone}`}><span set:html={icons.phone} />Chiama</a>
+      </div>
       <noscript><p class="ce-request__noscript">Scrivici su <a class="ce-link" href={`https://wa.me/${company.whatsappNumber}`}>WhatsApp</a> o a <a class="ce-link" href={`mailto:${company.email}`}>{company.email}</a>, oppure chiama il {company.phone}.</p></noscript>
     </form>
   </div>
