@@ -1,4 +1,4 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection, reference, z } from 'astro:content';
 
 const link = z.object({ label: z.string(), href: z.string() });
 const icon = z.enum(['roof', 'renovation', 'house', 'pool', 'stone', 'floor', 'guarantee', 'calendar', 'person', 'other']);
@@ -52,11 +52,14 @@ const site = defineCollection({
       label: z.string(),
       title: z.string(),
       lead: z.string(),
-      items: z.array(z.object({ icon, title: z.string(), text: z.string().max(200) })).length(6),
+      // page: the card's own page (src/content/servizi/<page>.json, at /<page>/)
+      items: z.array(z.object({ icon, page: reference('servizi'), title: z.string(), text: z.string().max(200) })).length(6),
       // "Altro lavoro": the seventh choice on the house, for everything else
-      other: z.object({ title: z.string(), text: z.string().max(160) }),
+      // "cta": how the button under the house names it ("Chiedi un sopralluogo per un altro lavoro")
+      other: z.object({ title: z.string(), text: z.string().max(160), cta: z.string() }),
       // The one button under the house
-      ask: z.object({ cta: z.string() }),
+      // The buttons under the house: the request, and the chosen job's own page
+      ask: z.object({ cta: z.string(), page: z.string() }),
       // The house: its six build phases ("dalla A alla Z") and the hint shown before a job is chosen
       az: z.object({
         alt: z.string(),
@@ -65,13 +68,12 @@ const site = defineCollection({
       pick: z.object({ hint: z.string() }),
       // How we work, under the house
       facts: z.array(z.string().max(120)).min(1).max(4),
-      // Every job, in a few groups by part of the house, plus the problems people search for in their own words
+      // Every job, under the same six headings as the cards around the house, in the same order
       index: z.object({
         title: z.string(),
-        groups: z.array(z.object({ title: z.string(), items: z.array(z.string()).min(2) })).min(3).max(8),
-        problems: z.object({ title: z.string(), text: z.string().max(120), items: z.array(z.string()).min(2).max(6) })
+        groups: z.array(z.object({ title: z.string(), items: z.array(z.string()).min(2) })).length(6)
       }),
-      // Who we work for, with small drawings of the buildings (same order: condominio, negozio e uffici, capannone)
+      // Who we work for, with small drawings of the buildings (same order: condominio, negozio e uffici, edificio industriale)
       who: z.object({
         text: z.string(),
         buildings: z.array(z.object({ title: z.string(), text: z.string().optional() })).length(3)
@@ -95,7 +97,9 @@ const site = defineCollection({
         name: z.string(),
         optional: z.string()
       }),
-      when: z.array(z.string()).min(2)
+      when: z.array(z.string()).min(2),
+      // In the form, between the job and the description: problems in people's own words; one tap writes it in
+      problems: z.object({ title: z.string(), items: z.array(z.string()).min(2).max(8) })
     }),
 
     // Two cards, no numbers: Google (reviews and job photos) and Instagram
@@ -120,8 +124,33 @@ const site = defineCollection({
 
     contact: z.object({ label: z.string(), title: z.string(), lead: z.string() }),
 
+    // Shared texts of the service pages
+    servicePage: z.object({
+      crumbs: z.object({ home: z.string(), services: z.string() }),
+      includesLabel: z.string(),
+      faqLabel: z.string()
+    }),
+
     footer: z.object({ about: z.string().max(220) })
   })
 });
 
-export const collections = { site };
+// One file per service page: the file name is the address (tetti-e-facciate.json → /tetti-e-facciate/).
+// The job in the form starts chosen: the card that points to the page gives it.
+const faqItem = z.object({ question: z.string(), answer: z.string().max(400) });
+const servizi = defineCollection({
+  type: 'data',
+  schema: z.object({
+    title: z.string().max(60),
+    description: z.string().min(120).max(160),
+    serviceType: z.string(),
+    h1: z.string().max(70),
+    intro: z.string().max(160),
+    includesTitle: z.string(),
+    includes: z.array(z.string()).min(4).max(8),
+    faqTitle: z.string(),
+    faq: z.array(faqItem).length(3)
+  })
+});
+
+export const collections = { site, servizi };

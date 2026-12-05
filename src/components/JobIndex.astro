@@ -1,61 +1,49 @@
 ---
-// Every job, under the house: a few groups by part of the house, text only, so people (and Google and AI assistants)
-// read it in a few seconds. Below, the problems in people's own words: each one opens the request with it already written.
+// Every job, under the house: the same six areas as the cards around the house (same order, same numbers), each
+// with its jobs, text only, so people (and Google and AI assistants) read it in a few seconds.
+// The problems in people's own words are in the request form (Steps.astro).
 import type { CollectionEntry } from 'astro:content';
 type Index = CollectionEntry<'site'>['data']['services']['index'];
-interface Props { data: Index }
-const { data } = Astro.props;
+interface Props {
+  data: Index;
+  /** The address of each area's page, in the same order as the groups */
+  pages: string[];
+}
+const { data, pages } = Astro.props;
 ---
 
 <div class="ce-jobs">
   <h3 class="ce-jobs__title">{data.title}</h3>
   <div class="ce-jobs__grid">
-    {data.groups.map((g) => (
+    {data.groups.map((g, i) => (
       <div class="ce-jobs__group">
-        <h4>{g.title}</h4>
+        <h4><a href={pages[i]}><span class="ce-jobs__n" aria-hidden="true">{i + 1}</span><span class="ce-jobs__name">{g.title}</span></a></h4>
         <ul>{g.items.map((item) => <li>{item}</li>)}</ul>
       </div>
     ))}
-  </div>
-  <div class="ce-jobs__problems">
-    <div class="ce-jobs__ask">
-      <h4>{data.problems.title}</h4>
-      <p>{data.problems.text}</p>
-    </div>
-    <ul>
-      {data.problems.items.map((p) => <li><a class="ce-jobs__chip" href="#sopralluogo" data-problem={p}>{p}</a></li>)}
-    </ul>
   </div>
 </div>
 
 <style>
   .ce-jobs { margin-top: var(--space-8); display: grid; gap: var(--space-5); }
   .ce-jobs__title { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 24px; line-height: 30px; }
-  .ce-jobs__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-5) var(--space-5); }
+  .ce-jobs__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6) var(--space-6); }
   .ce-jobs__group { border-top: 3px solid var(--azzurro); padding-top: var(--space-3); }
-  .ce-jobs h4 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 17px; line-height: 24px; }
+  .ce-jobs h4 { display: flex; align-items: center; gap: var(--space-2); margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 17px; line-height: 24px; }
+  .ce-jobs h4 a { display: inline-flex; align-items: inherit; gap: inherit; min-width: 0; color: inherit; text-decoration: none; }
+  .ce-jobs__name { min-width: 0; }
+  .ce-jobs h4 a:hover { text-decoration: underline; text-decoration-color: var(--azzurro); text-underline-offset: 4px; }
+  .ce-jobs__n { display: inline-grid; place-items: center; width: 24px; height: 24px; flex: none; border-radius: var(--radius-pill); border: 2px solid var(--blu); color: var(--blu); font-size: 12px; line-height: 1; font-variant-numeric: tabular-nums; }
   .ce-jobs__group ul { list-style: none; margin: var(--space-2) 0 0; padding: 0; }
   .ce-jobs__group li { padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 21px; }
   .ce-jobs__group li:last-child { border-bottom: 0; }
 
-  .ce-jobs__problems { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-4) var(--space-6); align-items: center;
-    padding: var(--space-5); background: var(--azzurro-chiaro); border: 1px solid var(--line); border-top: 3px solid var(--azzurro); }
-  .ce-jobs__ask p { margin: var(--space-1) 0 0; font-size: 15px; line-height: 22px; color: var(--ink-muted); }
-  .ce-jobs__problems ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); }
-  .ce-jobs__chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-4); border: 1.5px solid var(--blu); border-radius: var(--radius-pill);
-    color: var(--blu); background: var(--carta); font-weight: 600; font-size: 15px; text-decoration: none; transition: background-color .15s, color .15s; }
-  .ce-jobs__chip:hover { background: var(--blu); color: var(--on-blu); }
-  .ce-jobs__chip:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
-
-  @media (max-width: 1080px) {
-    .ce-jobs__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .ce-jobs__problems { grid-template-columns: 1fr; }
-  }
   @media (max-width: 640px) {
     .ce-jobs { margin-top: var(--space-7); }
     .ce-jobs__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); }
+    .ce-jobs h4 { font-size: 16px; line-height: 21px; align-items: flex-start; min-height: 42px; }   /* two lines: the lists of a row start level */
     .ce-jobs__group li { font-size: 14px; line-height: 20px; }
-    .ce-jobs__problems { padding: var(--space-4); }
   }
-  @media (prefers-reduced-motion: reduce) { .ce-jobs__chip { transition: none; } }
+  /* 320px: "Ristrutturazioni" next to its number is wider than half the screen: it breaks inside the word */
+  @media (max-width: 360px) { .ce-jobs h4 { font-size: 15px; } .ce-jobs__name { hyphens: auto; overflow-wrap: anywhere; } }
 </style>

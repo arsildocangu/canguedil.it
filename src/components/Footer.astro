@@ -3,8 +3,15 @@ import type { CollectionEntry } from 'astro:content';
 import { icons } from '../lib/icons';
 import Wordmark from './Wordmark.astro';
 type Site = CollectionEntry<'site'>['data'];
-interface Props { data: Site["footer"]; company: Site["company"]; services: string[] }
-const { data, company: c, services } = Astro.props;
+interface Props {
+  data: Site['footer'];
+  company: Site['company'];
+  /** The service pages, linked under "Servizi" */
+  services: { title: string; href: string }[];
+  /** Where the logo leads: the top of the home page, or the home page from a service page */
+  homeHref?: string;
+}
+const { data, company: c, services, homeHref = '#top' } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
@@ -12,7 +19,7 @@ const year = new Date().getFullYear();
   <svg class="ce-wave" data-cantiere-target viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true"><path class="ce-wave__line" d="M0 44 C 420 42 820 30 1200 0 L1200 12 C 820 40 420 50 0 50 Z"/><path class="ce-wave__band" d="M0 52 C 420 52 820 44 1200 18 L1200 56 L0 56 Z"/></svg>
   <div class="ce-footer__body ce-wrap">
     <div>
-      <a class="ce-lockup ce-lockup--footer" href="#top" aria-label={`${c.legalName}, torna all'inizio`}><img src="/assets/logo.svg" alt="" width="97" height="60" loading="lazy" /><Wordmark /></a>
+      <a class="ce-lockup ce-lockup--footer" href={homeHref} aria-label={homeHref === '#top' ? `${c.legalName}, torna all'inizio` : `${c.legalName}, vai alla pagina iniziale`}><img src="/assets/logo.svg" alt="" width="97" height="60" loading="lazy" /><Wordmark /></a>
       <p style="margin-top: 16px; max-width: 36ch">{data.about}</p>
       <div class="ce-footer__social">
         <a class="ce-icon-btn" href={c.instagramUrl} target="_blank" rel="noopener" aria-label={`Instagram ${c.instagramHandle}`}><span set:html={icons.instagram} />Instagram</a>
@@ -21,11 +28,16 @@ const year = new Date().getFullYear();
     </div>
     <div>
       <h2 class="ce-label">Contatti</h2>
-      <p><a href={`tel:${c.phoneHref}`}>{c.phone}</a><br /><a href={`mailto:${c.email}`}>{c.email}</a><br />{c.hours[0]}</p>
+      <ul class="ce-footer__contact">
+        <li><span set:html={icons.phone} /><a href={`tel:${c.phoneHref}`}>{c.phone}</a></li>
+        <li><span set:html={icons.mail} /><a href={`mailto:${c.email}`}>{c.email}</a></li>
+      </ul>
+      <h2 class="ce-label ce-footer__sub">Orari</h2>
+      <p>{c.hours.map((h) => <>{h}<br /></>)}</p>
     </div>
     <div>
       <h2 class="ce-label">Servizi</h2>
-      <p>{services.map((s) => <>{s}<br /></>)}</p>
+      <ul class="ce-footer__links">{services.map((s) => <li><a href={s.href}>{s.title}</a></li>)}</ul>
     </div>
     <div class="ce-footer__legal">
       <span><b>{c.legalName.toUpperCase().replace('S.A.S.', 'S.a.s.')}</b> · {c.tagline}</span>
@@ -41,6 +53,17 @@ const year = new Date().getFullYear();
 </footer>
 <style>
   .ce-footer h2 { margin: 0 0 var(--space-3); }
+  /* service pages: each link a comfortable target (24px+), no gaps between them */
+  .ce-footer__links { list-style: none; margin: 0; padding: 0; }
+  .ce-footer__links a { display: inline-block; padding-block: 3px; color: var(--on-notte-muted); text-decoration: none; }
+  .ce-footer__links a:hover { color: var(--on-notte); text-decoration: underline; text-underline-offset: 4px; }
+  /* Contatti: phone and email on their own rows, each with its icon; the hours below, under their own label */
+  .ce-footer__contact { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+  .ce-footer__contact li { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+  .ce-footer__contact span { display: inline-flex; width: 18px; height: 18px; flex: none; color: var(--azzurro); }
+  .ce-footer__contact :global(svg) { width: 100%; height: 100%; }
+  .ce-footer__contact a { overflow-wrap: anywhere; }
+  .ce-footer h2.ce-footer__sub { margin-top: var(--space-5); }
   /* the section above the footer (Contatti) is a band */
   .ce-footer .ce-wave { background: var(--azzurro-chiaro); }
   .ce-footer__body.ce-wrap { padding-top: var(--space-7); padding-bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px)); }
