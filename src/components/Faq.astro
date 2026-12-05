@@ -4,7 +4,7 @@ interface Props { data: CollectionEntry<'site'>['data']['faq'] }
 const { data } = Astro.props;
 ---
 
-<section class="ce-section" id="domande" aria-labelledby="domande-titolo">
+<section class="ce-section" id="domande" aria-labelledby="domande-titolo" data-cantiere="ruspa">
   <div class="ce-wrap">
     <div class="ce-title-block ce-rise">
       <span class="ce-label">{data.label}</span>

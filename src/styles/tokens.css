@@ -83,10 +83,46 @@
   --radius-pill: 999px;
   --font-display: "Archivo", "Archivo Fallback", "Arial Black", system-ui, sans-serif;
   --font-body: "Public Sans", "Public Sans Fallback", "Segoe UI", system-ui, sans-serif;
+  /* line drawings (iso.ts, cantiere.ts): lines, the three faces, ground and glass */
+  --draw-line: #141f5c;
+  --draw-top: #ffffff;
+  --draw-r: #e6ecf8;
+  --draw-l: #cfdaf1;
+  --draw-ground: #f4f7fd;
+  --draw-glass: #bcd0f2;
   color-scheme: light;
 }
+/* Evening theme ("Sera"): follows the device setting; a data-theme attribute on <html> can force either theme. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
+    --carta: #0d1230;
+    --azzurro-chiaro: #151c45;
+    --ink: #eef1f8;
+    --ink-muted: #a9b1c7;
+    --line: #2a3366;
+    --field-border: #6f7896;
+    --blu: #9cb8ea;
+    --on-blu: #0d1230;
+    --notte: #080c24;
+    --on-notte: #ffffff;
+    --on-notte-muted: #c9d4ef;
+    --azzurro: #9cb8ea;
+    --logo-ink: #141f5c;
+    --focus-ring: #9cb8ea;
+    --whatsapp: #25d366;
+    --ok: #7cc79c;
+    --error: #f08f7c;
+    --shadow-float: 0 6px 20px rgba(0, 0, 0, 0.5);
+    --draw-line: #c9d4ef;
+    --draw-top: #18205a;
+    --draw-r: #121a4b;
+    --draw-l: #0f163f;
+    --draw-ground: #10173f;
+    --draw-glass: #2b3d86;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
   --carta: #0d1230;
   --azzurro-chiaro: #151c45;
   --ink: #eef1f8;
@@ -105,6 +141,11 @@
   --ok: #7cc79c;
   --error: #f08f7c;
   --shadow-float: 0 6px 20px rgba(0, 0, 0, 0.5);
-    color-scheme: dark;
-  }
+  --draw-line: #c9d4ef;
+  --draw-top: #18205a;
+  --draw-r: #121a4b;
+  --draw-l: #0f163f;
+  --draw-ground: #10173f;
+  --draw-glass: #2b3d86;
+  color-scheme: dark;
 }

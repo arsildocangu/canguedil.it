@@ -6,11 +6,12 @@ interface Props { data: Site['steps']; company: Site['company'] }
 const { data, company } = Astro.props;
 ---
 
-<section class="ce-section ce-band" id="sopralluogo" aria-labelledby="sopralluogo-titolo">
+<section class="ce-section ce-band" id="sopralluogo" aria-labelledby="sopralluogo-titolo" data-cantiere="carriola">
   <div class="ce-wrap ce-steps">
     <div class="ce-title-block ce-rise">
       <span class="ce-label">{data.label}</span>
       <h2 class="ce-h2" id="sopralluogo-titolo">{data.title}</h2>
+      <span class="ce-bricks" aria-hidden="true"></span>
       <p class="ce-lead">{data.lead}</p>
       <ul class="ce-steps__points">
         {data.points.map((p) => <li><span set:html={icons.guarantee} />{p}</li>)}

@@ -187,17 +187,16 @@ img { max-width: 100%; }
   .ce-hero__mark .x { display: none; }
 }
 
-/* Line drawings (src/lib/iso.ts): faces in paper and azzurro tints, lines in blu notte */
-.ce-iso { --iso-line: var(--notte); --iso-top: var(--carta); --iso-r: #e6ecf8; --iso-l: #cfdaf1; --iso-ground: #f4f7fd; --iso-glass: #bcd0f2; display: block; width: 100%; height: auto; }
-@media (prefers-color-scheme: dark) { .ce-iso { --iso-line: var(--on-notte-muted); --iso-r: #121a4b; --iso-l: #0f163f; --iso-ground: #10173f; --iso-glass: #2b3d86; --iso-top: #18205a; } }
-.ce-iso .ln { stroke: var(--iso-line); stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; }
+/* Line drawings (src/lib/iso.ts): colours from the --draw-* tokens, so both themes follow tokens.css */
+.ce-iso { display: block; width: 100%; height: auto; }
+.ce-iso .ln { stroke: var(--draw-line); stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; }
 .ce-iso .thin { stroke-width: .8; fill: none; }
 .ce-iso .dash { fill: none; stroke-dasharray: 5 4; }
-.ce-iso .f-top, .ce-iso .tree { fill: var(--iso-top); }
-.ce-iso .f-r { fill: var(--iso-r); }
-.ce-iso .f-l { fill: var(--iso-l); }
-.ce-iso .f-ground { fill: var(--iso-ground); }
-.ce-iso .f-glass, .ce-iso .f-water { fill: var(--iso-glass); }
+.ce-iso .f-top, .ce-iso .tree { fill: var(--draw-top); }
+.ce-iso .f-r { fill: var(--draw-r); }
+.ce-iso .f-l { fill: var(--draw-l); }
+.ce-iso .f-ground { fill: var(--draw-ground); }
+.ce-iso .f-glass, .ce-iso .f-water { fill: var(--draw-glass); }
 
 /* Servizi: "Dalla A alla Z". At rest (no JavaScript, reduced motion) the house is finished and every phase is listed. */
 .ce-az { position: relative; margin-top: var(--space-7); }
@@ -251,3 +250,30 @@ img { max-width: 100%; }
 .ce-who__item b { font-family: var(--font-display); font-weight: 800; font-size: 18px; line-height: 24px; }
 .ce-who__item span { font-size: 15px; line-height: 22px; color: var(--ink-muted); }
 .ce-services__cards { margin-top: var(--space-8); }
+
+/* "Cantiere sui titoli" (cantiere.ts): figures in the drawings' line, over the section for a few seconds */
+[data-cantiere] { position: relative; }
+[data-cantiere].is-cantiere { overflow: hidden; }
+.ce-fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; overflow: visible; }
+.ce-fx .ln { stroke: var(--draw-line); stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ce-fx .thin { stroke-width: 1; }
+.ce-fx .solid { fill: var(--draw-line); stroke: none; }
+.ce-fx .paper { fill: var(--carta); }
+.ce-fx .brick { fill: var(--blu); }
+.ce-fx__walk .ce-fx__leg { transform-box: fill-box; transform-origin: 50% 0%; animation: ce-swing .5s ease-in-out infinite alternate; }
+.ce-fx__walk .ce-fx__leg--b { animation-direction: alternate-reverse; }
+@keyframes ce-swing { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+.ce-fx__tread { stroke-dasharray: 4 4; animation: ce-tread .4s linear infinite; }
+.ce-fx__tread.is-stopped { animation: none; }
+@keyframes ce-tread { to { stroke-dashoffset: -8; } }
+/* The row of bricks under the "Sopralluogo" title, like the bricks of the logo; the wheelbarrow lays it */
+.ce-bricks { display: block; height: 9px; width: min(100%, 420px); margin: var(--space-5) 0 var(--space-2); background: repeating-linear-gradient(90deg, var(--blu) 0 22px, transparent 22px 26px); }
+
+/* Theme switch in the footer's legal line */
+.ce-theme { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); }
+.ce-theme[hidden] { display: none; }
+.ce-theme span { margin-right: var(--space-1); }
+.ce-theme button { min-height: 32px; padding: 0 var(--space-3); border: 1px solid rgba(156, 184, 234, 0.45); border-radius: var(--radius-s); background: transparent; color: var(--on-notte-muted); font: 600 14px/20px var(--font-body); cursor: pointer; }
+.ce-theme button:hover { border-color: var(--azzurro); color: var(--on-notte); }
+.ce-theme button[aria-pressed="true"] { background: var(--on-notte); border-color: var(--on-notte); color: var(--notte); }
+.ce-theme button:focus-visible { outline: 2px solid var(--azzurro); outline-offset: 2px; }

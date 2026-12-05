@@ -168,3 +168,43 @@ if (form) {
 
   show(0, false);
 }
+
+// Theme switch in the footer: Automatico follows the device, Chiaro and Scuro are remembered on this device
+const themeSwitch = document.querySelector<HTMLElement>('[data-theme-switch]');
+if (themeSwitch) {
+  const root = document.documentElement;
+  const buttons = Array.from(themeSwitch.querySelectorAll<HTMLButtonElement>('[data-set]'));
+  const sync = () => {
+    const current = root.dataset.theme ?? 'auto';
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.set === current)));
+  };
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const choice = b.dataset.set;
+      try {
+        if (choice === 'light' || choice === 'dark') localStorage.setItem('ce-theme', choice);
+        else localStorage.removeItem('ce-theme');
+      } catch { /* storage blocked: the choice lasts until the page closes */ }
+      if (choice === 'light' || choice === 'dark') root.dataset.theme = choice;
+      else delete root.dataset.theme;
+      sync();
+    })
+  );
+  themeSwitch.hidden = false;
+  sync();
+}
+
+// Crane, wheelbarrow and bulldozer on three section titles (once per visit).
+// Their code loads only when one of those sections comes near the screen, so the first view stays light.
+const cantiereSections = document.querySelectorAll('[data-cantiere]');
+if (cantiereSections.length && !reduced && 'IntersectionObserver' in window) {
+  const near = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      near.disconnect();
+      void import('./cantiere').then((m) => m.cantiere());
+    },
+    { rootMargin: '600px 0px' }
+  );
+  cantiereSections.forEach((section) => near.observe(section));
+}

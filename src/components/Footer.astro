@@ -30,6 +30,12 @@ const year = new Date().getFullYear();
     <div class="ce-footer__legal">
       <span><b>{c.legalName.toUpperCase().replace('S.A.S.', 'S.a.s.')}</b> · {c.tagline}</span>
       <span>Sede legale: {c.legalSeat} · C.F. e P.IVA {c.vat} · © {year}</span>
+      <div class="ce-theme" role="group" aria-label="Tema del sito" data-theme-switch hidden>
+        <span>Tema</span>
+        <button type="button" data-set="auto">Automatico</button>
+        <button type="button" data-set="light">Chiaro</button>
+        <button type="button" data-set="dark">Scuro</button>
+      </div>
     </div>
   </div>
 </footer>
