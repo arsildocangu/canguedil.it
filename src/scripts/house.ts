@@ -92,22 +92,27 @@ export function house() {
   if (built || !draw || !caption) { showPhase(6); return; }
   const header = document.querySelector<HTMLElement>('[data-header]');
   const bar = document.querySelector<HTMLElement>('.ce-mobilebar');
-  const inView = () => {
+  // 'build' when the drawing and its caption are whole in the clear part of the screen; 'skip' once they have
+  // gone up past the header without that happening (a fast fling, a jump from a link): then the house shows finished
+  const state = (): 'wait' | 'build' | 'skip' => {
     const top = header?.getBoundingClientRect().bottom ?? 0;
     const bottom = bar && getComputedStyle(bar).display !== 'none' ? bar.getBoundingClientRect().top : window.innerHeight;
     const d = draw.getBoundingClientRect(), c = caption.getBoundingClientRect();
-    // a screen too short for both (an old phone held sideways): the caption whole is enough
-    const fits = c.bottom - d.top <= bottom - top;
-    return c.top >= top - 1 && c.bottom <= bottom + 1 && (!fits || d.top >= top - 1);
+    if (c.bottom < top) return 'skip';
+    // when the two only just fit (or do not), the caption whole is enough: the moment to start is never a few pixels wide
+    const roomy = c.bottom - d.top <= bottom - top - 24;
+    return c.top >= top - 1 && c.bottom <= bottom + 1 && (!roomy || d.top >= top - 1) ? 'build' : 'wait';
   };
   let frame = 0;
   const check = () => {
     frame = 0;
-    if (!inView()) return;
+    const now = state();
+    if (now === 'wait') return;
     window.removeEventListener('scroll', onScroll);
     window.removeEventListener('resize', onScroll);
     try { sessionStorage.setItem('ce-house', '1'); } catch { /* ignore */ }
-    void build((p) => `${p} · ${phases[p - 1] ?? ''}`);
+    if (now === 'skip') showPhase(6);
+    else void build((p) => `${p} · ${phases[p - 1] ?? ''}`);
   };
   const onScroll = () => { if (!frame) frame = window.requestAnimationFrame(check); };
   window.addEventListener('scroll', onScroll, { passive: true });

@@ -252,6 +252,14 @@ a.ce-service:hover { transform: translateY(-3px); }
 /* the caption changes while the house builds (hint, phase names, job names): where some of them take two lines,
    keep room for two, so the page below does not jump while the visitor scrolls */
 @media (max-width: 1023px) { .ce-house__caption { min-height: 48px; } }
+/* short screens (a phone held sideways): the house (3:2) and its caption fit together under the header,
+   and above the action bar where there is one; the pins sit in % of the drawing, so they follow */
+@media (max-height: 560px) and (orientation: landscape) {
+  .ce-house__canvas { max-width: min(620px, calc((100svh - 190px) * 1.5)); }
+}
+@media (max-height: 560px) and (orientation: landscape) and (max-width: 760px) {
+  .ce-house__canvas { max-width: min(620px, max(160px, calc((100svh - 282px - env(safe-area-inset-bottom, 0px)) * 1.5))); }
+}
 /* the build: with JavaScript and motion allowed, house.ts shows the layers phase by phase */
 @media (prefers-reduced-motion: no-preference) {
   .js .ce-house__ph { opacity: 0; transform: translateY(-16px); transition: opacity .45s ease, transform .45s cubic-bezier(.3, .7, .3, 1); }
