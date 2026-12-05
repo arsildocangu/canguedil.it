@@ -1,7 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { icons } from '../lib/icons';
-import BuildAZ from './BuildAZ.astro';
+import HouseServices from './HouseServices.astro';
 import Buildings from './Buildings.astro';
 interface Props { data: CollectionEntry<'site'>['data']['services'] }
 const { data } = Astro.props;
@@ -14,20 +13,7 @@ const { data } = Astro.props;
       <h2 class="ce-h2" id="servizi-titolo">{data.title}</h2>
       <p class="ce-lead">{data.lead}</p>
     </div>
-    <BuildAZ data={data.az} />
-    <div class="ce-grid-3 ce-services__cards">
-      {data.items.map((s) => (
-        <article class="ce-service ce-rise">
-          <span class="ce-service__icon" set:html={icons[s.icon]} />
-          <h3 class="ce-h3">{s.title}</h3>
-          <p>{s.text}</p>
-        </article>
-      ))}
-    </div>
+    <HouseServices data={data} />
     <Buildings data={data.who} />
-    <div class="ce-services__ask ce-rise">
-      <p>{data.ask.text}</p>
-      <a class="ce-btn ce-btn--primary" href="#sopralluogo">{data.ask.cta}</a>
-    </div>
   </div>
 </section>

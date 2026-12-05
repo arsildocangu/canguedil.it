@@ -40,7 +40,7 @@ export const GET: APIRoute = async () => {
     '',
     ...site.services.az.phases.map((p, i) => `${i + 1}. ${p.title}: ${p.text}`),
     '',
-    site.services.az.foot,
+    ...site.services.facts.map((f) => `- ${f}`),
     '',
     '## Per chi lavoriamo',
     '',

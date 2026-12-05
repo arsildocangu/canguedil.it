@@ -192,46 +192,63 @@ a.ce-service:hover { transform: translateY(-3px); }
 .ce-iso .f-ground { fill: var(--draw-ground); }
 .ce-iso .f-glass, .ce-iso .f-water { fill: var(--draw-glass); }
 
-/* Servizi: "Dalla A alla Z". At rest (no JavaScript, reduced motion) the house is finished and every phase is listed. */
-.ce-az { position: relative; margin-top: var(--space-7); }
-.ce-az__sticky { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--space-6); align-items: center; }
-.ce-az__draw { min-width: 0; display: grid; align-items: center; background: var(--azzurro-chiaro); border: 1px solid var(--line); border-top: 3px solid var(--azzurro); padding: var(--space-3); }
-.ce-az__steps { display: grid; gap: var(--space-3); min-width: 0; }
-.ce-az__bar { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.ce-az__bar li { flex: 1; height: 4px; background: var(--blu); transition: background-color .3s ease; }
-.ce-az__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
-.ce-az__item { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 2px var(--space-3); width: 100%; padding: var(--space-2) var(--space-3); border: 0; border-left: 3px solid transparent; background: none; color: var(--ink); text-align: left; font: inherit; cursor: pointer; }
-.ce-az__item:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-.ce-az__n { grid-row: span 2; font-family: var(--font-display); font-weight: 800; font-size: 22px; line-height: 26px; color: var(--blu); font-variant-numeric: tabular-nums; }
-.ce-az__title { font-family: var(--font-display); font-weight: 800; font-size: 18px; line-height: 26px; }
-.ce-az__text { font-size: 15px; line-height: 22px; color: var(--ink-muted); }
-.ce-az__foot { margin: 0; font-size: 14px; line-height: 21px; color: var(--ink-muted); }
-@media (max-width: 760px) { .ce-az__sticky { grid-template-columns: 1fr; gap: var(--space-4); } }
-
-/* With JavaScript and motion allowed: the drawing stays on screen and builds itself while the section scrolls */
-@media (prefers-reduced-motion: no-preference) {
-  .js .ce-az { --az-top: 92px; height: 330vh; }
-  .js .ce-az__sticky { position: sticky; top: var(--az-top); height: calc(100svh - var(--az-top)); padding-bottom: var(--space-5); }
-  .js .ce-az__draw svg { max-height: calc(100svh - var(--az-top) - 64px); }
-  .js .ce-az__ph { opacity: 0; transform: translateY(-16px); transition: opacity .5s ease, transform .5s cubic-bezier(.3, .7, .3, 1); }
-  .js .ce-az__ph.is-in { opacity: 1; transform: none; }
-  .js .ce-az__bar li { background: var(--line); }
-  .js .ce-az__bar li.is-on { background: var(--blu); }
-  .js .ce-az__item { color: var(--ink-muted); }
-  .js .ce-az__n { color: var(--azzurro); }
-  .js .ce-az__text { display: none; }
-  .js .ce-az__list li.is-done .ce-az__n { color: var(--blu); }
-  .js .ce-az__list li.is-on .ce-az__item { border-left-color: var(--blu); background: var(--azzurro-chiaro); color: var(--ink); }
-  .js .ce-az__list li.is-on .ce-az__n { color: var(--blu); }
-  .js .ce-az__list li.is-on .ce-az__text { display: block; }
-  @media (max-width: 760px) {
-    /* phone: header above, action bar below; only the current phase under the drawing */
-    .js .ce-az { --az-top: 72px; height: 360vh; }
-    .js .ce-az__sticky { height: calc(100svh - var(--az-top) - 88px - env(safe-area-inset-bottom, 0px)); align-content: center; gap: var(--space-3); padding-bottom: 0; }
-    .js .ce-az__draw svg { max-height: calc(100svh - var(--az-top) - 300px); }
-    .js .ce-az__list li:not(.is-on), .js .ce-az__foot { display: none; }
-  }
+/* Servizi: the house in the middle, the six jobs around it, one button under it (house.ts) */
+.ce-house { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, 1fr); grid-template-areas: "left stage right" ". cta ."; gap: var(--space-5) var(--space-6); align-items: center; }
+.ce-house__picks { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.ce-house__picks--left { grid-area: left; }
+.ce-house__picks--right { grid-area: right; }
+.ce-house__stage { grid-area: stage; display: grid; gap: var(--space-3); min-width: 0; }
+.ce-house__draw { background: var(--azzurro-chiaro); border: 1px solid var(--line); border-top: 3px solid var(--azzurro); padding: var(--space-3); }
+.ce-house__caption { margin: 0; min-height: 26px; text-align: center; font-weight: 600; color: var(--ink); }
+.ce-house__detail { display: none; margin: 0; text-align: center; font-size: 15px; line-height: 22px; color: var(--ink-muted); }
+.ce-house__cta { grid-area: cta; display: grid; justify-items: center; gap: var(--space-2); text-align: center; }
+.ce-house__cta p { margin: 0; font-size: 15px; line-height: 22px; color: var(--ink-muted); }
+.ce-pick { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 2px var(--space-3); padding: var(--space-3) var(--space-4); background: var(--carta); border: 1px solid var(--line); border-top: 3px solid var(--azzurro); transition: border-color .2s ease, background-color .2s ease; }
+.ce-pick:hover { border-color: var(--field-border); border-top-color: var(--blu); }
+.ce-pick.is-on { border-color: var(--blu); background: var(--azzurro-chiaro); }
+.ce-pick:focus-within { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.ce-pick__icon { grid-row: span 2; width: 30px; height: 30px; color: var(--blu); }
+.ce-pick__icon svg { width: 100%; height: 100%; }
+.ce-pick__title { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 17px; line-height: 22px; color: var(--ink); }
+.ce-pick__title button { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.ce-pick__title button::after { content: ""; position: absolute; inset: 0; }   /* the whole card is the button */
+.ce-pick__title button:focus-visible { outline: none; }
+.ce-pick__text { margin: 0; font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+.ce-house__facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4) var(--space-6); }
+.ce-house__facts li { display: flex; gap: var(--space-3); font-size: 15px; line-height: 22px; }
+.ce-house__facts span { display: inline-flex; width: 22px; height: 22px; flex: none; color: var(--blu); }
+.ce-house__facts svg { width: 100%; height: 100%; }
+/* the part of the house that belongs to the chosen job */
+.ce-house [data-part].is-on .f-top { fill: var(--draw-hl-top); }
+.ce-house [data-part].is-on .f-r { fill: var(--draw-hl-r); }
+.ce-house [data-part].is-on .f-l { fill: var(--draw-hl-l); }
+.ce-house [data-part].is-on .f-water, .ce-house [data-part].is-on .f-glass { fill: var(--draw-hl-glass); }
+.ce-house [data-part].is-on .dash { stroke: var(--blu); stroke-width: 2; }
+.ce-house .ce-iso path { transition: fill .3s ease; }
+/* tablets: the house on top, the jobs in two columns under it */
+@media (max-width: 1080px) {
+  .ce-house { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "stage stage" "left right" "cta cta"; }
 }
+/* phones: one column; the jobs show their title only, the chosen one's text appears under the house */
+@media (max-width: 620px) {
+  .ce-house { grid-template-columns: minmax(0, 1fr); grid-template-areas: "stage" "left" "right" "cta"; gap: var(--space-3); }
+  .ce-house__picks { gap: var(--space-2); }
+  .ce-pick { align-items: center; padding: var(--space-2) var(--space-3); }
+  .ce-pick__icon { grid-row: auto; width: 26px; height: 26px; }
+  .js .ce-pick__text { display: none; }
+  .js .ce-house__detail { display: block; }
+  .ce-house__cta { margin-top: var(--space-3); }
+  .ce-house__facts { grid-template-columns: 1fr; }
+}
+@media (max-width: 960px) and (min-width: 621px) { .ce-house__facts { grid-template-columns: 1fr; } }
+/* the build: with JavaScript and motion allowed, house.ts shows the layers phase by phase */
+.ce-house__caption { visibility: hidden; }
+.js .ce-house__caption { visibility: visible; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .ce-house__ph { opacity: 0; transform: translateY(-16px); transition: opacity .45s ease, transform .45s cubic-bezier(.3, .7, .3, 1); }
+  .js .ce-house__ph.is-in { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ce-pick, .ce-house .ce-iso path { transition: none; } }
 
 /* Who we work for */
 .ce-who { display: grid; gap: var(--space-4); margin-top: var(--space-8); }
@@ -243,7 +260,6 @@ a.ce-service:hover { transform: translateY(-3px); }
 .ce-who__draw svg { height: 100%; }
 .ce-who__item b { font-family: var(--font-display); font-weight: 800; font-size: 18px; line-height: 24px; }
 .ce-who__item span { font-size: 15px; line-height: 22px; color: var(--ink-muted); }
-.ce-services__cards { margin-top: var(--space-8); }
 
 /* "Cantiere sui titoli" (cantiere.ts): figures in the drawings' line, over the section for a few seconds */
 [data-cantiere] { position: relative; }

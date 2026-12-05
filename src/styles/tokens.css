@@ -102,6 +102,10 @@
   --draw-l: #cfdaf1;
   --draw-ground: #f4f7fd;
   --draw-glass: #bcd0f2;
+  --draw-hl-top: #b9cdf3;
+  --draw-hl-r: #9cb8ea;
+  --draw-hl-l: #7f9fdc;
+  --draw-hl-glass: #7f9fdc;
   color-scheme: light;
 }
 /* Evening theme ("Sera"): follows the device setting; a data-theme attribute on <html> can force either theme. */
@@ -131,6 +135,10 @@
     --draw-l: #0f163f;
     --draw-ground: #10173f;
     --draw-glass: #2b3d86;
+    --draw-hl-top: #4a62bd;
+    --draw-hl-r: #3e55a8;
+    --draw-hl-l: #334893;
+    --draw-hl-glass: #5d7fd6;
     --hero-bg: #080c24;
     --hero-ink: #ffffff;
     --hero-muted: #c9d4ef;
@@ -170,6 +178,10 @@
   --draw-l: #0f163f;
   --draw-ground: #10173f;
   --draw-glass: #2b3d86;
+  --draw-hl-top: #4a62bd;
+  --draw-hl-r: #3e55a8;
+  --draw-hl-l: #334893;
+  --draw-hl-glass: #5d7fd6;
   --hero-bg: #080c24;
   --hero-ink: #ffffff;
   --hero-muted: #c9d4ef;

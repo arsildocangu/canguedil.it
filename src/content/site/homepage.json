@@ -55,9 +55,8 @@
       { "icon": "stone", "title": "Lavori in pietra", "text": "Muri, facciate, rivestimenti e pavimentazioni in pietra naturale, nella tradizione toscana." },
       { "icon": "floor", "title": "Pavimenti interni ed esterni", "text": "Posa di gres, marmo, pietra, parquet e resine, in casa e all'aperto." }
     ],
-    "ask": { "text": "Non trovi il tuo lavoro? Facciamo anche riparazioni e manutenzioni: chiedi pure.", "cta": "Chiedi un sopralluogo" },
+    "ask": { "text": "Facciamo anche riparazioni e manutenzioni: chiedi pure.", "cta": "Chiedi un sopralluogo" },
     "az": {
-      "label": "Dallo scavo alle chiavi",
       "alt": "Disegno di una casa che si costruisce: scavo e fondamenta, muri e ponteggio, tetto, impianti e finiture, pavimenti, esterni con muro in pietra e piscina",
       "phases": [
         { "title": "Scavo e fondamenta", "text": "Lo scavo e le fondamenta, con la nostra squadra." },
@@ -66,9 +65,14 @@
         { "title": "Impianti e finiture", "text": "Gli impianti li coordiniamo noi, con i tuoi installatori o con i nostri partner: scegli tu. Poi intonaci, infissi e finiture." },
         { "title": "Pavimenti", "text": "Gres, marmo, pietra, parquet e resine, in casa e all'aperto." },
         { "title": "Esterni", "text": "Muri e rivestimenti in pietra naturale, piscine interrate e fuori terra." }
-      ],
-      "foot": "Se servono progetto e pratiche, lavoriamo con geometri di fiducia."
+      ]
     },
+    "pick": { "hint": "Tocca un lavoro: lo costruiamo sulla casa." },
+    "facts": [
+      "Il ponteggio è nostro: lo montiamo noi, senza aspettare il noleggio.",
+      "Gli impianti li coordiniamo noi, con i tuoi installatori o con i nostri partner: scegli tu.",
+      "Se servono progetto e pratiche, lavoriamo con geometri di fiducia."
+    ],
     "who": {
       "text": "Lavoriamo per privati, condomini, attività commerciali e aziende.",
       "buildings": [

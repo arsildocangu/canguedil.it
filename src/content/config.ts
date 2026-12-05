@@ -53,15 +53,16 @@ const site = defineCollection({
       title: z.string(),
       lead: z.string(),
       items: z.array(z.object({ icon, title: z.string(), text: z.string().max(200) })).length(6),
-      // One call to action under the cards (the cards themselves are links)
+      // The one button under the house, with the line next to it
       ask: z.object({ text: z.string().max(140), cta: z.string() }),
-      // "Dalla A alla Z": the house that builds itself, one phase per step
+      // The house: its six build phases ("dalla A alla Z") and the hint shown before a job is chosen
       az: z.object({
-        label: z.string(),
         alt: z.string(),
-        phases: z.array(z.object({ title: z.string(), text: z.string().max(180) })).length(6),
-        foot: z.string()
+        phases: z.array(z.object({ title: z.string(), text: z.string().max(180) })).length(6)
       }),
+      pick: z.object({ hint: z.string() }),
+      // How we work, under the house
+      facts: z.array(z.string().max(120)).min(1).max(4),
       // Who we work for, with small drawings of the buildings (same order: condominio, negozio e uffici, capannone)
       who: z.object({
         text: z.string(),
