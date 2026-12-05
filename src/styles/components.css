@@ -176,8 +176,5 @@ a.ce-contact__value:hover { text-decoration: underline; text-decoration-color: v
 @media (max-width: 760px) { .ce-footer__body { grid-template-columns: 1fr; } }
 
 /* WhatsApp */
-.ce-whatsapp { display: inline-grid; place-items: center; width: 56px; height: 56px; border-radius: var(--radius-pill); background: var(--whatsapp); color: #ffffff; box-shadow: var(--shadow-float); }
-.ce-whatsapp svg { width: 30px; height: 30px; }
-.ce-whatsapp--fixed { position: fixed; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 20; }
 
 @media (prefers-reduced-motion: reduce) { .ce * { transition: none !important; } }

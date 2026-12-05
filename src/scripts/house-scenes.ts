@@ -125,7 +125,8 @@ const WIN_X: [number, number, number, number][] = [[6, 7.4, 4.2, 5.9], [11.6, 13
 
 // ---------------------------------------------------------------- scenes
 type Anim = { sel: string; frames: Keyframe[]; at: number; dur: number; stagger?: number; ease?: string };
-type Scene = { markup: string; ms: number; anims: Anim[]; hide?: string[]; scaffold?: boolean; dim?: boolean };
+/** markup is drawn over the house; back (optional) right above the ground, so the house and the trees cover it. */
+type Scene = { markup: string; back?: string; ms: number; anims: Anim[]; hide?: string[]; scaffold?: boolean; dim?: boolean };
 const ease = 'cubic-bezier(.45,.05,.25,1)';
 const popIn: Keyframe[] = [{ opacity: 0, translate: '0 -10px' }, { opacity: 1, translate: '0 0' }];
 const fadeIn: Keyframe[] = [{ opacity: 0 }, { opacity: 1 }];
@@ -144,7 +145,9 @@ function tetti(): Scene {
     markup: `<g class="is-lit">${rows}</g>`
       + crane(32, 9, 13, 10, 38, 'ce-crane')
       + `<g class="ce-hook-move">${hook(14, 9, 13, 1.9, pallet(14, 9, 11.4))}</g>`
-      + man('lay', [9, 12.2, 8.6], 'm1', false, 0) + man('lay', [17, 12.2, 8.6], 'm2', true, 0.25),
+      + man('lay', [9, 12.2, 8.6], 'm1', false, 0) + man('lay', [17, 12.2, 8.6], 'm2', true, 0.25)
+      // on the scaffolding, the facades: two roll the long wall, one plasters the side
+      + man('roll', [6, 15.1, 2.4], 'mf mf1', false, 0.1) + man('roll', [14, 15.1, 4.8], 'mf mf2', true, 0.3) + man('trowel', [21.1, 6, 2.4], 'mf mf3', false, 0.2),
     anims: [
       { sel: '.ce-crane', frames: [{ opacity: 0, transform: 'translateY(-24px)' }, { opacity: 1, transform: 'none' }], at: 0, dur: 450, ease },
       { sel: '.ce-hook-move', frames: [{ opacity: 0, transform: by([14, 9, 13], [29, 9, 13]) }, { opacity: 1, transform: by([14, 9, 13], [29, 9, 13]), offset: 0.15 }, { opacity: 1, transform: 'none' }], at: 250, dur: 1000, ease },
@@ -153,6 +156,10 @@ function tetti(): Scene {
       { sel: '.ce-man', frames: popIn, at: 1200, dur: 300, stagger: 120 },
       { sel: '.m1', frames: [{ transform: to(6, 12.2, 8.6) }, { transform: to(11, 12.2, 8.6) }], at: 1500, dur: 1400, ease: 'linear' },
       { sel: '.m2', frames: [{ transform: to(19, 12.2, 8.6) }, { transform: to(14, 12.2, 8.6) }], at: 1500, dur: 1400, ease: 'linear' },
+      { sel: '.mf', frames: popIn, at: 500, dur: 300, stagger: 120 },
+      walk('.mf1', [5, 15.1, 2.4], [12, 15.1, 2.4], 700, 2200),
+      walk('.mf2', [18.5, 15.1, 4.8], [11, 15.1, 4.8], 700, 2200),
+      walk('.mf3', [21.1, 5, 2.4], [21.1, 12.5, 2.4], 700, 2200),
       { sel: '.ce-row', frames: [{ opacity: 0, transform: 'translateY(-4px)' }, { opacity: 1, transform: 'none' }], at: 1550, dur: 160, stagger: 62 },
       { sel: '.ce-crane, .ce-hook-move', frames: fadeOut, at: 2800, dur: 400 }
     ]
@@ -227,49 +234,84 @@ function nuove(phases: number): Scene {
   return { ms: BUILD.start + phases * BUILD.step + 200, markup, anims, dim: false };
 }
 
-/** Piscine: an excavator digs the hole, a worker sets the coping, the water rises. */
+/** Piscine: the excavator digs while a worker wheels the earth away; three workers set the coping on every side;
+ *  then a hose fills it and the water rises. */
 function piscine(): Scene {
   const a = 24, b = 36, c = 15, e = 23, w = 0.7;
   const pit = I.face([[a + w, c + w, -0.5], [b - w, c + w, -0.5], [b - w, e - w, -0.5], [a + w, e - w, -0.5]], 'f-earth')
     + I.face([[a + w, c + w, -0.5], [b - w, c + w, -0.5], [b - w, c + w, 0.1], [a + w, c + w, 0.1]], 'f-l')
     + I.face([[a + w, c + w, -0.5], [a + w, e - w, -0.5], [a + w, e - w, 0.1], [a + w, c + w, 0.1]], 'f-r');
-  const coping = [[[a, c, 0.1], [b, c, 0.1], [b, c + w, 0.1], [a, c + w, 0.1]], [[b - w, c, 0.1], [b, c, 0.1], [b, e, 0.1], [b - w, e, 0.1]],
-    [[a, e - w, 0.1], [b, e - w, 0.1], [b, e, 0.1], [a, e, 0.1]], [[a, c, 0.1], [a + w, c, 0.1], [a + w, e, 0.1], [a, e, 0.1]]] as Pt[][];
+  // the coping in pieces of about 2 m, side by side, in the order the workers lay them
+  const pieces: Pt[][] = [];
+  for (let x = a; x < b; x += 2) pieces.push([[x, c, 0.1], [Math.min(b, x + 2), c, 0.1], [Math.min(b, x + 2), c + w, 0.1], [x, c + w, 0.1]]);
+  for (let y = c + w; y < e; y += 2) pieces.push([[b - w, y, 0.1], [b, y, 0.1], [b, Math.min(e, y + 2), 0.1], [b - w, Math.min(e, y + 2), 0.1]]);
+  for (let x = b - w; x > a; x -= 2) pieces.push([[Math.max(a, x - 2), e - w, 0.1], [x, e - w, 0.1], [x, e, 0.1], [Math.max(a, x - 2), e, 0.1]]);
+  for (let y = e - w; y > c + w; y -= 2) pieces.push([[a, Math.max(c + w, y - 2), 0.1], [a + w, Math.max(c + w, y - 2), 0.1], [a + w, y, 0.1], [a, y, 0.1]]);
   const water = I.face([[a + w, c + w, 0], [b - w, c + w, 0], [b - w, e - w, 0], [a + w, e - w, 0]], 'f-water');
+  const [hx, hy] = P(37.4, 24.4, 1.1), [wx, wy] = P(34.6, 21.6, 0);
+  const hose = `<path class="ce-hose" d="M${f(hx)} ${f(hy)}C${f(hx - 10)} ${f(hy + 12)} ${f(wx + 6)} ${f(wy + 4)} ${f(wx)} ${f(wy)}"/>`;
   return {
     hide: ['piscine'],
-    ms: 3400,
-    markup: `<g class="ce-pit">${pit}</g>${mound(21.6, 21.8)}<g class="ce-digger">${excavator(38.2, 19)}</g>`
-      + `<g class="is-lit"><g class="ce-water">${water}</g>${coping.map((pts) => I.face(pts, 'f-top ce-coping')).join('')}</g>`
-      + man('lay', [35.4, 24.2, 0], 'm1', true),
+    ms: 3600,
+    markup: `<g class="ce-pit">${pit}</g>${mound(21.4, 21.6)}<g class="ce-digger">${excavator(38.2, 19)}</g>`
+      + man('push', [25, 24.4, 0], 'm-barrow', true)
+      + `<g class="is-lit"><g class="ce-water">${water}</g>${pieces.map((pts) => I.face(pts, 'f-top ce-coping')).join('')}</g>`
+      + man('lay', [27, 14.2, 0], 'm1 ce-crew-in', false, 0) + man('lay', [36.9, 18, 0], 'm2 ce-crew-in', true, 0.2) + man('trowel', [31, 23.9, 0], 'm3 ce-crew-in', true, 0.1)
+      + `<g class="ce-hosing">${man('stand', [37.4, 24.6, 0], '', true)}${hose}</g>`,
     anims: [
       { sel: '.ce-digger', frames: [{ opacity: 0, transform: by([38.2, 19, 0], [38.2, 26, 0]) }, { opacity: 1, transform: 'none' }], at: 0, dur: 450, ease },
       { sel: '.ce-arm', frames: [{ transform: 'rotate(0)' }, { transform: 'rotate(-16deg)' }, { transform: 'rotate(6deg)' }, { transform: 'rotate(-16deg)' }, { transform: 'rotate(6deg)' }, { transform: 'rotate(-16deg)' }, { transform: 'rotate(0)' }], at: 350, dur: 1300, ease: 'ease-in-out' },
       { sel: '.ce-pit', frames: [{ opacity: 0 }, { opacity: 1 }], at: 400, dur: 1200, ease: 'steps(4, end)' },
       { sel: '.ce-mound', frames: [{ transform: 'scale(0)' }, { transform: 'none' }], at: 450, dur: 1200, ease: 'steps(4, end)' },
+      { sel: '.m-barrow', frames: [{ opacity: 0, transform: to(25, 24.4, 0) }, { opacity: 1, transform: to(25, 24.4, 0), offset: 0.1 }, { opacity: 1, transform: to(21.8, 23.4, 0), offset: 0.5 }, { opacity: 1, transform: to(25, 24.4, 0), offset: 0.9 }, { opacity: 0, transform: to(25, 24.4, 0) }], at: 300, dur: 1700, ease: 'linear' },
       { sel: '.ce-digger', frames: [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: by([38.2, 19, 0], [38.2, 12, 0]) }], at: 1650, dur: 450, ease },
-      { sel: '.m1', frames: popIn, at: 1600, dur: 300 },
-      walk('.m1', [35.4, 24.2, 0], [25, 24.2, 0], 1750, 900),
-      { sel: '.ce-coping', frames: [{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], at: 1750, dur: 220, stagger: 200 },
-      { sel: '.ce-water', frames: [{ opacity: 0.3, transform: `translateY(${f(0.5 * K)}px)` }, { opacity: 1, transform: 'none' }], at: 2400, dur: 700, ease: 'ease-out' },
-      { sel: '.ce-mound', frames: fadeOut, at: 2800, dur: 400 }
+      { sel: '.ce-crew-in', frames: popIn, at: 1500, dur: 300, stagger: 90 },
+      { sel: '.m1', frames: [{ transform: to(25, 14.2, 0) }, { transform: to(35, 14.2, 0) }], at: 1700, dur: 900, ease: 'linear' },
+      { sel: '.m2', frames: [{ transform: to(36.9, 16, 0) }, { transform: to(36.9, 22, 0) }], at: 1700, dur: 900, ease: 'linear' },
+      { sel: '.m3', frames: [{ transform: to(34, 23.9, 0) }, { transform: to(25, 23.9, 0) }], at: 1700, dur: 900, ease: 'linear' },
+      { sel: '.ce-coping', frames: [{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], at: 1700, dur: 180, stagger: 950 / pieces.length },
+      { sel: '.ce-hosing', frames: fadeIn, at: 2350, dur: 250 },
+      { sel: '.ce-water', frames: [{ opacity: 0.3, transform: `translateY(${f(0.5 * K)}px)` }, { opacity: 1, transform: 'none' }], at: 2500, dur: 750, ease: 'ease-out' },
+      { sel: '.ce-mound', frames: fadeOut, at: 2900, dur: 400 }
     ]
   };
 }
 
-/** Lavori in pietra: a worker sets the stones of the front wall one by one, with his hammer. */
+/** Lavori in pietra: the stone walls go up on every side at once, stone by stone, each side with its own worker. */
 function pietra(): Scene {
-  let stones = '';
-  for (let x = 11; x < 20.5; x += 1.6) stones += `<g class="ce-stone">${I.box(x, 29.5, 0, x + 1.55, 30, 0.48)}</g>`;
-  for (let x = 11.8; x < 20; x += 1.6) stones += `<g class="ce-stone">${I.box(x, 29.5, 0.5, x + 1.55, 30, 0.98)}</g>`;
+  // Stones of about 2.5 m in courses; a side is [axis, fixed coordinate range, from, to, height, courses]
+  const side = (cls: string, along: 'x' | 'y', a: number, b: number, from: number, to: number, h: number, courses: number) => {
+    let out = '';
+    const ch = h / courses;
+    for (let c = 0; c < courses; c++) {
+      const off = c % 2 ? 1.25 : 0;
+      const z0 = c * ch, z1 = z0 + ch - 0.04;
+      for (let t = from - off; t < to; t += 2.5) {
+        const t0 = Math.max(from, t), t1 = Math.min(to, t + 2.46);
+        if (t1 - t0 < 0.3) continue;
+        out += `<g class="${cls}">${along === 'x' ? I.box(t0, a, z0, t1, b, z1) : I.box(a, t0, z0, b, t1, z1)}</g>`;
+      }
+    }
+    return out;
+  };
+  const back = side('st-b', 'x', 0, 0.5, 0, 40, 1.4, 2) + side('st-l', 'y', 0, 0.5, 0.5, 30, 1.4, 2);
+  const front = side('st-f', 'x', 29.5, 30, 0.5, 8, 1, 2) + side('st-f', 'x', 29.5, 30, 11, 40, 1, 2) + side('st-r', 'y', 39.5, 40, 0.5, 29.5, 1, 2);
+  const posts = I.box(7.4, 29.4, 0, 8, 30, 1.6) + I.box(11, 29.4, 0, 11.6, 30, 1.6);
+  const stone = (sel: string, n: number): Anim => ({ sel, frames: [{ opacity: 0, transform: 'translateY(-12px)' }, { opacity: 1, transform: 'translateY(1px)', offset: 0.8 }, { opacity: 1, transform: 'none' }], at: 250, dur: 200, stagger: 2200 / n });
   return {
-    hide: ['pietra:last'],
-    ms: 3200,
-    markup: man('hammer', [11.5, 28.8, 0], 'm1') + `<g class="is-lit">${stones}</g>`,
+    hide: ['pietra'],
+    ms: 3300,
+    back: man('hammer', [2, 1.2, 0], 'm-b', false, 0) + man('lay', [1.3, 4, 0], 'm-l', true, 0.15) + `<g class="is-lit">${back}</g>`,
+    markup: man('trowel', [1.5, 28.6, 0], 'm-f', false, 0.1) + man('hammer', [38.6, 2, 0], 'm-r', true, 0.25)
+      + `<g class="is-lit">${front}<g class="st-p">${posts}</g></g>`,
     anims: [
-      { sel: '.m1', frames: popIn, at: 0, dur: 300 },
-      walk('.m1', [11.5, 28.8, 0], [20.5, 28.8, 0], 250, 2300),
-      { sel: '.ce-stone', frames: [{ opacity: 0, transform: 'translateY(-12px)' }, { opacity: 1, transform: 'translateY(1px)', offset: 0.8 }, { opacity: 1, transform: 'none' }], at: 300, dur: 220, stagger: 205 }
+      { sel: '.ce-man', frames: popIn, at: 0, dur: 300, stagger: 60 },
+      walk('.m-b', [2, 1.2, 0], [38, 1.2, 0], 250, 2300),
+      walk('.m-l', [1.3, 4, 0], [1.3, 28, 0], 250, 2300),
+      walk('.m-f', [1.5, 28.6, 0], [37, 28.6, 0], 250, 2300),
+      walk('.m-r', [38.6, 2, 0], [38.6, 27.5, 0], 250, 2300),
+      stone('.st-b', 32), stone('.st-l', 24), stone('.st-f', 30), stone('.st-r', 24),
+      { sel: '.st-p', frames: popIn, at: 900, dur: 300 }
     ]
   };
 }
@@ -338,6 +380,7 @@ const CSS = `
 .ce-scene { pointer-events: none; }
 .ce-scene .f-old { fill: var(--old); } .ce-scene .f-old2 { fill: var(--old2); }
 .ce-scene .f-patch { fill: var(--old-patch); } .ce-scene .f-oldglass { fill: var(--old-glass); } .ce-scene .f-earth { fill: var(--earth); }
+.ce-scene .ce-hose { fill: none; stroke: var(--crew-3); stroke-width: 2.2; stroke-linecap: round; }
 .ce-scene .ce-crack { fill: none; stroke: var(--crack); stroke-width: 1.4; stroke-linejoin: round; }
 .cc1 { fill: var(--crew-1); } .cc2 { fill: var(--crew-2); } .cc3 { fill: var(--crew-3); }
 .cs1 { stroke: var(--crew-1); fill: none; } .cs3 { stroke: var(--crew-3); fill: none; }
@@ -375,12 +418,12 @@ export function scenes(svg: SVGSVGElement, root: HTMLElement, layers: Layer[], p
   svg.insertAdjacentHTML('afterbegin', crewDefs());
   const SCENES: Record<string, () => Scene> = { tetti, ristr, nuove: () => nuove(phases), piscine, pietra, pavim, altro };
 
-  let current: { g: SVGGElement; anims: Animation[]; timer: number; restore: () => void } | null = null;
+  let current: { g: SVGGElement; gs: SVGGElement[]; anims: Animation[]; timer: number; restore: () => void } | null = null;
   const stop = () => {
     if (!current) return;
     window.clearTimeout(current.timer);
     current.anims.forEach((a) => a.cancel());
-    current.g.remove();
+    current.gs.forEach((x) => x.remove());
     current.restore();
     current = null;
     root.classList.remove('is-scene');
@@ -401,15 +444,25 @@ export function scenes(svg: SVGSVGElement, root: HTMLElement, layers: Layer[], p
     scaffold.forEach((l) => l.g.classList.add('is-in', 'is-keep'));
     if (scene.dim !== false) root.classList.add('is-scene');
 
-    const g = document.createElementNS(NS, 'g') as SVGGElement;
-    g.setAttribute('class', 'ce-scene');
-    g.innerHTML = scene.markup;
+    const group = (markup: string) => {
+      const x = document.createElementNS(NS, 'g') as SVGGElement;
+      x.setAttribute('class', 'ce-scene');
+      x.innerHTML = markup;
+      return x;
+    };
+    const g = group(scene.markup);
     svg.appendChild(g);
+    const gs = [g];
+    if (scene.back) {
+      const b = group(scene.back);
+      svg.insertBefore(b, svg.querySelector('.ce-house__ph'));
+      gs.unshift(b);
+    }
     const anims: Animation[] = [];
     // An element's first animation also holds its first frame before it starts; later ones take over when they start
     const seen = new WeakSet<Element>();
     for (const a of scene.anims) {
-      g.querySelectorAll(a.sel).forEach((node, i) => {
+      gs.flatMap((x) => Array.from(x.querySelectorAll(a.sel))).forEach((node, i) => {
         anims.push(node.animate(a.frames, { duration: a.dur, delay: a.at + i * (a.stagger ?? 0), easing: a.ease ?? 'ease-out', fill: seen.has(node) ? 'forwards' : 'both' }));
         seen.add(node);
       });
@@ -422,11 +475,11 @@ export function scenes(svg: SVGSVGElement, root: HTMLElement, layers: Layer[], p
     const timer = window.setTimeout(() => {
       restore();
       root.classList.remove('is-scene');
-      const out = g.animate(fadeOut, { duration: 350, fill: 'both' });
-      out.onfinish = () => { if (current?.g === g) { current = null; } g.remove(); };
+      gs.forEach((x) => { x.animate(fadeOut, { duration: 350, fill: 'both' }); });
+      window.setTimeout(() => { if (current?.g === g) current = null; gs.forEach((x) => x.remove()); }, 360);
       if (current) current.restore = () => {};
     }, scene.ms - 350);
-    current = { g, anims, timer, restore };
+    current = { g, gs, anims, timer, restore };
   };
 
   return { play, stop };

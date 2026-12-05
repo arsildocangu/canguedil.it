@@ -1,7 +1,6 @@
 /* Page-level layout for canguedil.it. Components live in components.css (ce- classes, from the design system). */
 html { scroll-behavior: smooth; scroll-padding-top: calc(88px + env(safe-area-inset-top, 0px)); -webkit-text-size-adjust: 100%; }
-/* the sticky header is 84px tall, 78px up to 760px, 62px up to 520px: what a link scrolls to stops 4px under it at every width */
-@media (max-width: 760px) { html { scroll-padding-top: calc(82px + env(safe-area-inset-top, 0px)); } }
+/* the sticky header is 84px tall (with its button), 62px up to 520px: what a link scrolls to stops 4px under it at every width */
 @media (max-width: 520px) { html { scroll-padding-top: calc(66px + env(safe-area-inset-top, 0px)); } }
 body { margin: 0; overflow-x: hidden; }
 img { max-width: 100%; }
@@ -74,17 +73,17 @@ a.ce-service:hover { transform: translateY(-3px); }
   .ce-request .ce-field select { padding-right: 36px; }
 }
 
-/* Mobile action bar */
+/* Phone action bar: "Chiama" apart, one wide "Chiedi un sopralluogo" */
 .ce-mobilebar { display: none; }
-@media (max-width: 760px) {
-  .ce-mobilebar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--notte); padding: var(--space-2) max(var(--space-2), env(safe-area-inset-right, 0px)) calc(var(--space-2) + env(safe-area-inset-bottom, 0px)) max(var(--space-2), env(safe-area-inset-left, 0px)); gap: var(--space-2); box-shadow: 0 -4px 16px rgba(0, 0, 0, .18); }
-  .ce-mobilebar a { display: grid; justify-items: center; gap: 2px; padding: var(--space-2) var(--space-1); color: var(--on-notte); text-decoration: none; font-size: 13px; font-weight: 600; border-radius: var(--radius-s); }
-  .ce-mobilebar a svg { width: 22px; height: 22px; }
-  .ce-mobilebar a.is-primary { background: var(--on-notte); color: var(--notte); }
-  /* room for the whole bar (92px: 8 + 76 + 8), so the end of the footer is not hidden under it */
-  body { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
-  .ce-whatsapp--fixed { display: none; }
+@media (max-width: 520px) {
+  .ce-mobilebar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-template-columns: auto minmax(0, 1fr); background: var(--notte); padding: var(--space-2) max(var(--space-2), env(safe-area-inset-right, 0px)) calc(var(--space-2) + env(safe-area-inset-bottom, 0px)) max(var(--space-2), env(safe-area-inset-left, 0px)); gap: var(--space-2); box-shadow: 0 -4px 16px rgba(0, 0, 0, .18); }
+  .ce-mobilebar a { display: flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 52px; padding: 0 var(--space-4); color: var(--on-notte); text-decoration: none; font-size: 16px; font-weight: 600; border-radius: var(--radius-s); }
+  .ce-mobilebar a svg { width: 22px; height: 22px; flex: none; }
+  .ce-mobilebar a.is-primary { background: var(--on-notte); color: var(--notte); white-space: nowrap; }
+  /* room for the whole bar (68px: 8 + 52 + 8), so the end of the footer is not hidden under it */
+  body { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
 }
+@media (max-width: 360px) { .ce-mobilebar a { padding: 0 var(--space-3); font-size: 15px; gap: 6px; } }
 
 /* Gentle entrance: elements stay visible, they only rise into place once */
 .js .ce-rise { transform: translateY(16px); transition: transform .7s cubic-bezier(.2,.7,.2,1); }
@@ -95,8 +94,9 @@ a.ce-service:hover { transform: translateY(-3px); }
   .ce-service { transition: none; }
 }
 
-/* On phones the bottom bar carries the actions: the header keeps only the lockup */
-@media (max-width: 760px) { .ce-header-bar .ce-header nav { display: none; } }
+/* On phones the bottom bar carries the actions: the header keeps only the lockup. From 521px up the header has
+   "Chiedi un sopralluogo" at the top right, shown once the hero's own button has scrolled away */
+@media (max-width: 520px) { .ce-header-bar .ce-header nav { display: none; } }
 
 /* Hero intro: two workers lay the bricks, the posts rise, a crane lowers the roof, the monogram arrives.
    Plays once per visit when Hero.astro sets .is-building; otherwise the finished logo shows as is. */
