@@ -8,7 +8,7 @@ interface Props { phoneHref: string }
 const { phoneHref } = Astro.props;
 ---
 
-<noscript><style>.ce-mobilebar.is-cta-hidden .is-primary { display: flex; }</style></noscript>
+<noscript><style>.ce-mobilebar.is-cta-hidden { grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); column-gap: 8px; } .ce-mobilebar.is-cta-hidden .is-primary { opacity: 1; visibility: visible; padding-inline: 16px; }</style></noscript>
 <nav class="ce-mobilebar is-cta-hidden" aria-label="Contatti rapidi" data-mobilebar>
   <a href={`tel:${phoneHref}`}><span set:html={icons.phone} />Chiama</a>
   <a class="is-primary" href="#sopralluogo"><span set:html={icons.clipboard} />Chiedi un sopralluogo</a>

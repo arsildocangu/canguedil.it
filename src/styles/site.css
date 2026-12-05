@@ -26,7 +26,7 @@ img { max-width: 100%; }
 .ce-header-bar.is-over-hero .ce-lockup__word { transform: translateX(calc(var(--lockup-h) * -1.835)); }
 .ce-header__cta { transition: background-color .15s ease, color .15s ease, opacity .3s ease, transform .3s ease, visibility 0s; }
 .ce-header-bar.is-cta-hidden .ce-header__cta { opacity: 0; transform: translateY(12px); visibility: hidden; transition: opacity .3s ease, transform .3s ease, visibility 0s .3s; }
-@media (prefers-reduced-motion: reduce) { .ce-header-bar .ce-lockup img, .ce-header-bar .ce-lockup__word, .ce-header__cta, .ce-header-bar.is-cta-hidden .ce-header__cta, .ce-mobilebar .is-primary { transition: none; animation: none; } }
+@media (prefers-reduced-motion: reduce) { .ce-header-bar .ce-lockup img, .ce-header-bar .ce-lockup__word, .ce-header__cta, .ce-header-bar.is-cta-hidden .ce-header__cta, .ce-mobilebar, .ce-mobilebar .is-primary, .ce-mobilebar.is-cta-hidden .is-primary { transition: none; } }
 
 /* Hero inside the wrap */
 .ce-hero-band .ce-hero { max-width: 1200px; margin-inline: auto; padding-left: max(var(--space-5), env(safe-area-inset-left, 0px)); padding-right: max(var(--space-5), env(safe-area-inset-right, 0px)); }
@@ -80,15 +80,18 @@ a.ce-service:hover { transform: translateY(-3px); }
 /* Phone action bar: "Chiama" apart, one wide "Chiedi un sopralluogo" */
 .ce-mobilebar { display: none; }
 @media (max-width: 520px) {
-  .ce-mobilebar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-template-columns: auto minmax(0, 1fr); background: var(--notte); padding: var(--space-2) max(var(--space-2), env(safe-area-inset-right, 0px)) calc(var(--space-2) + env(safe-area-inset-bottom, 0px)) max(var(--space-2), env(safe-area-inset-left, 0px)); gap: var(--space-2); box-shadow: 0 -4px 16px rgba(0, 0, 0, .18); }
+  .ce-mobilebar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; background: var(--bar-bg); border-top: 1px solid var(--bar-line); padding: var(--space-2) max(var(--space-2), env(safe-area-inset-right, 0px)) calc(var(--space-2) + env(safe-area-inset-bottom, 0px)) max(var(--space-2), env(safe-area-inset-left, 0px)); gap: var(--space-2); box-shadow: 0 -6px 18px rgba(0, 0, 0, .28); }
   .ce-mobilebar a { display: flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 52px; padding: 0 var(--space-4); color: var(--on-notte); text-decoration: none; font-size: 16px; font-weight: 600; border-radius: var(--radius-s); }
   .ce-mobilebar a svg { width: 22px; height: 22px; flex: none; }
-  .ce-mobilebar a.is-primary { background: var(--on-notte); color: var(--notte); white-space: nowrap; }
-  /* while the opening's "Chiedi un sopralluogo" is on screen the bar has only "Chiama", across the whole width */
-  .ce-mobilebar.is-cta-hidden { grid-template-columns: 1fr; }
-  .ce-mobilebar.is-cta-hidden .is-primary { display: none; }
-  .ce-mobilebar .is-primary { animation: ce-bar-in .3s ease; }
-  @keyframes ce-bar-in { from { opacity: 0; transform: translateX(16px); } }
+  /* "Chiama" is a real button too: an outline, so it reads as one even alone */
+  .ce-mobilebar a:not(.is-primary) { border: 1.5px solid var(--bar-line); }
+  .ce-mobilebar a.is-primary { background: #ffffff; color: #0d1230; white-space: nowrap; }
+  /* While the opening's "Chiedi un sopralluogo" is on screen the bar has only "Chiama", across the whole width;
+     then the second column grows from nothing and the button fades in (no jump) */
+  .ce-mobilebar { grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); transition: grid-template-columns .4s cubic-bezier(.3, .7, .3, 1), column-gap .4s cubic-bezier(.3, .7, .3, 1); }
+  .ce-mobilebar .is-primary { overflow: hidden; transition: opacity .25s ease .15s, visibility 0s; }
+  .ce-mobilebar.is-cta-hidden { grid-template-columns: minmax(0, 1fr) minmax(0, 0fr); column-gap: 0; }
+  .ce-mobilebar.is-cta-hidden .is-primary { opacity: 0; visibility: hidden; padding-inline: 0; transition: opacity .15s ease, visibility 0s .4s, padding 0s .4s; }
   /* room for the whole bar (68px: 8 + 52 + 8), so the end of the footer is not hidden under it */
   body { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
 }

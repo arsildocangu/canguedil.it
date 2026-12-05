@@ -85,6 +85,8 @@
   --font-body: "Public Sans", "Public Sans Fallback", "Segoe UI", system-ui, sans-serif;
   /* opening section: white paper in the light theme, blu notte in the evening theme */
   --hero-bg: #ffffff;
+  --bar-bg: #141f5c;
+  --bar-line: rgba(201, 212, 239, 0.35);
   --hero-ink: #1b2030;
   --hero-muted: #5f6678;
   --hero-mark: #141f5c;
@@ -140,6 +142,8 @@
     --draw-hl-l: #334893;
     --draw-hl-glass: #5d7fd6;
     --hero-bg: #080c24;
+    --bar-bg: #18205a;
+    --bar-line: rgba(156, 184, 234, 0.45);
     --hero-ink: #ffffff;
     --hero-muted: #c9d4ef;
     --hero-mark: #ffffff;
@@ -183,6 +187,8 @@
   --draw-hl-l: #334893;
   --draw-hl-glass: #5d7fd6;
   --hero-bg: #080c24;
+  --bar-bg: #18205a;
+  --bar-line: rgba(156, 184, 234, 0.45);
   --hero-ink: #ffffff;
   --hero-muted: #c9d4ef;
   --hero-mark: #ffffff;
