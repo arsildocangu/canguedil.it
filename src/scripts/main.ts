@@ -46,10 +46,12 @@ if (!reduced && 'IntersectionObserver' in window) {
 }
 
 // "Dalla A alla Z": the house builds itself one phase at a time while its section scrolls.
-// The CSS pins the drawing only with motion allowed; otherwise the finished house stays as it is.
+// The CSS pins the drawing only with motion allowed and on screens at least 360px high; otherwise the finished
+// house stays as it is. It listens in both cases, so turning the phone from one to the other never leaves an empty drawing.
 const az = document.querySelector<HTMLElement>('[data-az]');
 const azSticky = az?.querySelector<HTMLElement>('.ce-az__sticky');
-if (az && azSticky && getComputedStyle(azSticky).position === 'sticky') {
+const azPinned = () => !!azSticky && getComputedStyle(azSticky).position === 'sticky';
+if (az && azSticky && !reduced) {
   const layers = Array.from(az.querySelectorAll<SVGGElement>('[data-from]')).map((g) => ({
     g,
     from: Number(g.dataset.from),
@@ -76,10 +78,16 @@ if (az && azSticky && getComputedStyle(azSticky).position === 'sticky') {
     const span = az.offsetHeight - azSticky.offsetHeight;
     return { top, span, progress: span > 0 ? Math.min(1, Math.max(0, (top - az.getBoundingClientRect().top) / span)) : 1 };
   };
-  const update = () => show(Math.min(count, 1 + Math.floor(travel().progress * count)));
+  const update = () => {
+    if (azPinned()) return show(Math.min(count, 1 + Math.floor(travel().progress * count)));
+    // not pinned (a very short screen): no phase is "current"
+    if (shown !== -1) items.forEach((li) => li.querySelector('button')?.removeAttribute('aria-current'));
+    shown = -1;
+  };
   // A number in the list scrolls to its phase
   items.forEach((li, i) =>
     li.querySelector('button')?.addEventListener('click', () => {
+      if (!azPinned()) return;
       const { top, span } = travel();
       window.scrollTo({ top: window.scrollY + az.getBoundingClientRect().top - top + span * (i / count + 0.02), behavior: 'smooth' });
     })

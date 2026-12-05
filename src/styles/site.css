@@ -72,6 +72,7 @@ a.ce-service:hover { transform: translateY(-3px); }
 .ce-wizard__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
 @media (max-width: 520px) { .ce-wizard__fields { grid-template-columns: 1fr; } }
 .ce-wizard__alt { margin: 0; color: var(--ink-muted); font-size: 15px; }
+.ce-wizard__alt a { white-space: nowrap; }
 .js .ce-wizard fieldset[data-step]:not(.is-current) { display: none; }
 .ce-wizard__noscript { margin: 0; }
 .js .ce-wizard__noscript { display: none; }
@@ -116,6 +117,12 @@ a.ce-service:hover { transform: translateY(-3px); }
 .is-waiting .ce-hero__mark *, .is-waiting .ce-hero__mark-wrap::after { animation-play-state: paused !important; }
 .is-building .ce-hero__mark-wrap::after { animation: ce-b-uline .5s cubic-bezier(.2,.7,.2,1) 3.15s both; }
 @keyframes ce-b-uline { from { transform: scaleX(0); } to { transform: none; } }
+/* The crane rises above the logo by about a quarter of the logo's width. During the first view (.is-building is set
+   before the first paint and stays until the page is left) the opening keeps that much room above the logo,
+   so the sticky header never cuts the crane's jib and hook. Later views keep the usual spacing. */
+.is-building .ce-hero { padding-top: calc(340px * .26 + var(--space-2)); }
+@media (max-width: 760px) { .is-building .ce-hero { padding-top: calc(220px * .26 + var(--space-2)); } }
+@media (max-height: 520px) and (orientation: landscape) { .is-building .ce-hero { padding-top: calc(220px * .26 + var(--space-2)); } }
 @keyframes ce-b-hide { from { opacity: 1; } to { opacity: 0; } }
 .ce-hero__mark .wl { transform: translate(-100px, 725px); }
 .ce-hero__mark .wr { transform: translate(1415px, 725px); }
@@ -194,7 +201,7 @@ a.ce-service:hover { transform: translateY(-3px); }
 
 /* Servizi: "Dalla A alla Z". At rest (no JavaScript, reduced motion) the house is finished and every phase is listed. */
 .ce-az { position: relative; margin-top: var(--space-7); }
-.ce-az__sticky { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--space-6); align-items: center; }
+.ce-az__sticky { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--space-6); align-items: start; }
 .ce-az__draw { min-width: 0; display: grid; align-items: center; background: var(--azzurro-chiaro); border: 1px solid var(--line); border-top: 3px solid var(--azzurro); padding: var(--space-3); }
 .ce-az__steps { display: grid; gap: var(--space-3); min-width: 0; }
 .ce-az__bar { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
@@ -208,10 +215,11 @@ a.ce-service:hover { transform: translateY(-3px); }
 .ce-az__foot { margin: 0; font-size: 14px; line-height: 21px; color: var(--ink-muted); }
 @media (max-width: 760px) { .ce-az__sticky { grid-template-columns: 1fr; gap: var(--space-4); } }
 
-/* With JavaScript and motion allowed: the drawing stays on screen and builds itself while the section scrolls */
-@media (prefers-reduced-motion: no-preference) {
+/* With JavaScript and motion allowed: the drawing stays on screen and builds itself while the section scrolls.
+   Not on screens under 360px high (an old phone held sideways): there the finished house and the whole list stay. */
+@media (prefers-reduced-motion: no-preference) and (min-height: 360px) {
   .js .ce-az { --az-top: 92px; height: 330vh; }
-  .js .ce-az__sticky { position: sticky; top: var(--az-top); height: calc(100svh - var(--az-top)); padding-bottom: var(--space-5); }
+  .js .ce-az__sticky { position: sticky; top: var(--az-top); height: calc(100svh - var(--az-top)); padding-bottom: var(--space-5); align-items: center; }
   .js .ce-az__draw svg { max-height: calc(100svh - var(--az-top) - 64px); }
   .js .ce-az__ph { opacity: 0; transform: translateY(-16px); transition: opacity .5s ease, transform .5s cubic-bezier(.3, .7, .3, 1); }
   .js .ce-az__ph.is-in { opacity: 1; transform: none; }
@@ -230,6 +238,19 @@ a.ce-service:hover { transform: translateY(-3px); }
     .js .ce-az__sticky { height: calc(100svh - var(--az-top) - 88px - env(safe-area-inset-bottom, 0px)); align-content: center; gap: var(--space-3); padding-bottom: 0; }
     .js .ce-az__draw svg { max-height: calc(100svh - var(--az-top) - 300px); }
     .js .ce-az__list li:not(.is-on), .js .ce-az__foot { display: none; }
+  }
+  /* from 521px the phone header is 78px high, not 62px */
+  @media (min-width: 521px) and (max-width: 760px) { .js .ce-az { --az-top: 88px; } }
+  /* short screens (a phone held sideways, a small laptop window): the drawing beside the current phase only,
+     so the six phases never run below the screen or under the action bar */
+  @media (max-height: 560px) and (orientation: landscape) {
+    .js .ce-az__sticky { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--space-5); }
+    .js .ce-az__list li:not(.is-on), .js .ce-az__foot { display: none; }
+    @media (max-width: 760px) {
+      /* the drawing is held small by the height: give the spare width to the phase text */
+      .js .ce-az__sticky { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .js .ce-az__draw svg { max-height: calc(100svh - var(--az-top) - 88px - env(safe-area-inset-bottom, 0px) - 44px); }
+    }
   }
 }
 
@@ -261,7 +282,8 @@ a.ce-service:hover { transform: translateY(-3px); }
 .ce-fx__tread.is-stopped { animation: none; }
 @keyframes ce-tread { to { stroke-dashoffset: -8; } }
 /* The row of bricks under the "Sopralluogo" title, like the bricks of the logo; the wheelbarrow lays it */
-.ce-bricks { display: block; height: 9px; width: min(100%, 420px); margin: var(--space-5) 0 var(--space-2); background: repeating-linear-gradient(90deg, var(--blu) 0 22px, transparent 22px 26px); }
+.ce-bricks { display: block; height: 9px; width: min(100%, 420px); margin: var(--space-5) 0 var(--space-2); background: linear-gradient(90deg, var(--blu) 0 22px, transparent 22px) 0 0 / 26px 100% round; }
+/* "round" fits a whole number of bricks in the row's width, so it never ends on a sliver of brick */
 
 /* Theme switch in the footer's legal line */
 .ce-theme { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); }
@@ -271,6 +293,8 @@ a.ce-service:hover { transform: translateY(-3px); }
 .ce-theme button:hover { border-color: var(--azzurro); color: var(--on-notte); }
 .ce-theme button[aria-pressed="true"] { background: var(--on-notte); border-color: var(--on-notte); color: var(--notte); }
 .ce-theme button:focus-visible { outline: 2px solid var(--azzurro); outline-offset: 2px; }
+/* on 320px phones the three buttons stay on one line beside "Tema" */
+@media (max-width: 360px) { .ce-theme button { padding: 0 var(--space-2); } }
 
 /* Recensioni: two cards of the same weight, Google (reviews and job photos) and Instagram. No numbers. */
 .ce-social-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
