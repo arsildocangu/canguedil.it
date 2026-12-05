@@ -46,7 +46,7 @@ export const GET: APIRoute = async () => {
     '',
     ...site.services.index.groups.map((g) => `- ${g.title}: ${g.items.join(', ')}`),
     '',
-    `${site.services.index.problems.title} ${site.services.index.problems.items.join(', ')}: si chiede un sopralluogo.`,
+    `Problemi frequenti, da segnalare nella richiesta: ${site.steps.problems.items.join(', ').toLowerCase()}.`,
     '',
     '## Per chi lavoriamo',
     '',

@@ -82,12 +82,7 @@
         { "title": "Fuori casa", "items": ["Piscine", "Pavimentazioni esterne e vialetti", "Muri di contenimento", "Recinzioni"] },
         { "title": "Pietra e casali", "items": ["Muri in pietra e a secco", "Recupero di casali e rustici", "Cotto"] },
         { "title": "Scavi e costruzioni", "items": ["Nuove costruzioni e ampliamenti", "Scavi", "Fognature e allacci", "Drenaggi", "Demolizioni"] }
-      ],
-      "problems": {
-        "title": "Hai un problema?",
-        "text": "Tocca quello che ti succede: lo trovi già scritto nella richiesta.",
-        "items": ["Infiltrazioni dal tetto", "Terrazzo che perde", "Umidità e muffa", "Crepe nei muri"]
-      }
+      ]
     },
     "who": {
       "text": "Lavoriamo per privati, condomini, attività commerciali e aziende.",
@@ -118,7 +113,11 @@
       "name": "Il tuo nome",
       "optional": "facoltativo"
     },
-    "when": ["Il prima possibile", "Entro 3 mesi", "Sto valutando"]
+    "when": ["Il prima possibile", "Entro 3 mesi", "Sto valutando"],
+    "problems": {
+      "title": "Hai un problema?",
+      "items": ["Infiltrazioni dal tetto", "Terrazzo che perde", "Umidità e muffa", "Crepe nei muri", "Intonaco che si stacca", "Grondaie che perdono"]
+    }
   },
 
   "reviews": {

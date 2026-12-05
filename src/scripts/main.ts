@@ -87,19 +87,27 @@ if (request) {
     workSelect.classList.add('is-preset');
   });
 
+  // A problem ("Infiltrazioni dal tetto") starts the description, unless the visitor already wrote their own;
+  // the cursor waits after it for the details
+  const chips = Array.from(request.querySelectorAll<HTMLButtonElement>('[data-problem]'));
+  const text = request.querySelector<HTMLTextAreaElement>('textarea');
+  chips.forEach((chip) => chip.addEventListener('click', () => {
+    if (!text) return;
+    const problem = chip.dataset.problem ?? '';
+    const mine = text.dataset.problem;
+    if (!text.value.trim() || (mine && text.value.trim() === `${mine}:`)) text.value = `${problem}: `;
+    text.dataset.problem = problem;
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+    text.focus({ preventScroll: true });
+    text.setSelectionRange(text.value.length, text.value.length);
+  }));
+
   // Every "Chiedi un sopralluogo" goes straight to the form; on a computer the cursor waits in the description
   document.querySelectorAll<HTMLAnchorElement>('a[href="#sopralluogo"]').forEach((link) =>
     link.addEventListener('click', (event) => {
       if (link.getAttribute('href') !== '#sopralluogo') return;   // the header button calls on phones
       event.preventDefault();
-      // A problem chip ("Infiltrazioni dal tetto") starts the description for the visitor, unless they already wrote one
       const message = request.querySelector<HTMLTextAreaElement>('textarea');
-      const problem = link.dataset.problem;
-      if (problem && message) {
-        const mine = message.dataset.problem;
-        if (!message.value.trim() || (mine && message.value.trim() === `${mine}:`)) message.value = `${problem}: `;
-        message.dataset.problem = problem;
-      }
       request.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
       history.replaceState(null, '', '#sopralluogo');
       if (window.matchMedia('(pointer: fine)').matches) {

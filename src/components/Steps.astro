@@ -30,6 +30,12 @@ const f = data.form;
         </select>
       </div>
       <div class="ce-field">
+        <span class="ce-request__label" id="ce-problemi">{data.problems.title}</span>
+        <div class="ce-chips" role="group" aria-labelledby="ce-problemi">
+          {data.problems.items.map((p) => <button type="button" class="ce-chip" data-problem={p} aria-controls="ce-messaggio" aria-pressed="false">{p}</button>)}
+        </div>
+      </div>
+      <div class="ce-field">
         <label for="ce-messaggio">{f.message}</label>
         <textarea id="ce-messaggio" name="messaggio" rows="5" aria-describedby="ce-messaggio-hint"></textarea>
         <span class="ce-field__hint" id="ce-messaggio-hint">{f.messageHint}</span>
@@ -51,12 +57,12 @@ const f = data.form;
         <input id="ce-nome" name="nome" autocomplete="name" />
       </div>
       <div class="ce-request__send">
-        <button type="submit" name="via" value="whatsapp" class="ce-btn ce-btn--primary"><span set:html={icons.whatsapp} />Invia su WhatsApp</button>
-        <button type="submit" name="via" value="email" class="ce-btn ce-btn--secondary"><span set:html={icons.mail} />Invia per email</button>
+        <button type="submit" name="via" value="whatsapp" class="ce-btn ce-btn--whatsapp"><span set:html={icons.whatsapp} />Invia su WhatsApp</button>
+        <button type="submit" name="via" value="email" class="ce-btn ce-btn--primary"><span set:html={icons.mail} />Invia per email</button>
       </div>
       <div class="ce-request__call">
         <span class="ce-request__or">oppure</span>
-        <a class="ce-btn ce-btn--secondary" href={`tel:${company.phoneHref}`}><span set:html={icons.phone} />Chiama</a>
+        <a class="ce-btn ce-btn--neutral" href={`tel:${company.phoneHref}`}><span set:html={icons.phone} />Chiama</a>
       </div>
       <noscript><p class="ce-request__noscript">Scrivici su <a class="ce-link" href={`https://wa.me/${company.whatsappNumber}`}>WhatsApp</a> o a <a class="ce-link" href={`mailto:${company.email}`}>{company.email}</a>, oppure chiama il {company.phone}.</p></noscript>
     </form>
@@ -64,6 +70,17 @@ const f = data.form;
 </section>
 
 <style>
+  /* Problems: one tap writes it at the start of the description (main.ts) */
+  .ce-request__label { font-weight: 600; font-size: 15px; }
+  .ce-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .ce-chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-4); border: 1.5px solid var(--blu); border-radius: var(--radius-pill);
+    background: var(--carta); color: var(--blu); font: 600 15px/1.2 var(--font-body); cursor: pointer; transition: background-color .15s, color .15s; }
+  .ce-chip:hover { background: var(--azzurro-chiaro); }
+  .ce-chip[aria-pressed="true"] { background: var(--blu); color: var(--on-blu); }
+  .ce-chip:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .ce-chip { transition: none; } }
+  /* phones: smaller chips, so the six take three rows and the description stays near */
+  @media (max-width: 520px) { .ce-chips { gap: 6px; } .ce-chip { min-height: 40px; padding: 0 var(--space-3); font-size: 14px; } }
   .ce-steps__points { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; gap: var(--space-3); font-weight: 600; }
   .ce-steps__points li { display: flex; align-items: center; gap: var(--space-3); }
   .ce-steps__points span { display: inline-flex; width: 24px; height: 24px; color: var(--blu); flex: none; }

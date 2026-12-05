@@ -1,6 +1,6 @@
 ---
 // Every job, under the house: a few groups by part of the house, text only, so people (and Google and AI assistants)
-// read it in a few seconds. Below, the problems in people's own words: each one opens the request with it already written.
+// read it in a few seconds. The problems in people's own words are in the request form (Steps.astro).
 import type { CollectionEntry } from 'astro:content';
 type Index = CollectionEntry<'site'>['data']['services']['index'];
 interface Props { data: Index }
@@ -17,15 +17,6 @@ const { data } = Astro.props;
       </div>
     ))}
   </div>
-  <div class="ce-jobs__problems">
-    <div class="ce-jobs__ask">
-      <h4>{data.problems.title}</h4>
-      <p>{data.problems.text}</p>
-    </div>
-    <ul>
-      {data.problems.items.map((p) => <li><a class="ce-jobs__chip" href="#sopralluogo" data-problem={p}>{p}</a></li>)}
-    </ul>
-  </div>
 </div>
 
 <style>
@@ -38,24 +29,12 @@ const { data } = Astro.props;
   .ce-jobs__group li { padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 21px; }
   .ce-jobs__group li:last-child { border-bottom: 0; }
 
-  .ce-jobs__problems { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-4) var(--space-6); align-items: center;
-    padding: var(--space-5); background: var(--azzurro-chiaro); border: 1px solid var(--line); border-top: 3px solid var(--azzurro); }
-  .ce-jobs__ask p { margin: var(--space-1) 0 0; font-size: 15px; line-height: 22px; color: var(--ink-muted); }
-  .ce-jobs__problems ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); }
-  .ce-jobs__chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-4); border: 1.5px solid var(--blu); border-radius: var(--radius-pill);
-    color: var(--blu); background: var(--carta); font-weight: 600; font-size: 15px; text-decoration: none; transition: background-color .15s, color .15s; }
-  .ce-jobs__chip:hover { background: var(--blu); color: var(--on-blu); }
-  .ce-jobs__chip:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
-
   @media (max-width: 1080px) {
     .ce-jobs__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .ce-jobs__problems { grid-template-columns: 1fr; }
   }
   @media (max-width: 640px) {
     .ce-jobs { margin-top: var(--space-7); }
     .ce-jobs__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); }
     .ce-jobs__group li { font-size: 14px; line-height: 20px; }
-    .ce-jobs__problems { padding: var(--space-4); }
   }
-  @media (prefers-reduced-motion: reduce) { .ce-jobs__chip { transition: none; } }
 </style>

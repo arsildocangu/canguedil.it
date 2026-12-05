@@ -66,11 +66,10 @@ const site = defineCollection({
       pick: z.object({ hint: z.string() }),
       // How we work, under the house
       facts: z.array(z.string().max(120)).min(1).max(4),
-      // Every job, in a few groups by part of the house, plus the problems people search for in their own words
+      // Every job, in a few groups by part of the house
       index: z.object({
         title: z.string(),
-        groups: z.array(z.object({ title: z.string(), items: z.array(z.string()).min(2) })).min(3).max(8),
-        problems: z.object({ title: z.string(), text: z.string().max(120), items: z.array(z.string()).min(2).max(6) })
+        groups: z.array(z.object({ title: z.string(), items: z.array(z.string()).min(2) })).min(3).max(8)
       }),
       // Who we work for, with small drawings of the buildings (same order: condominio, negozio e uffici, capannone)
       who: z.object({
@@ -96,7 +95,9 @@ const site = defineCollection({
         name: z.string(),
         optional: z.string()
       }),
-      when: z.array(z.string()).min(2)
+      when: z.array(z.string()).min(2),
+      // In the form, between the job and the description: problems in people's own words; one tap writes it in
+      problems: z.object({ title: z.string(), items: z.array(z.string()).min(2).max(8) })
     }),
 
     // Two cards, no numbers: Google (reviews and job photos) and Instagram

@@ -36,6 +36,12 @@
 .ce-btn--primary:hover { background: var(--notte); color: var(--on-notte); }
 .ce-btn--secondary { background: transparent; color: var(--blu); border-color: var(--blu); }
 .ce-btn--secondary:hover { background: var(--azzurro-chiaro); }
+/* WhatsApp's own green, with dark text (white on this green is too faint to read); the same in both themes */
+.ce-btn--whatsapp { background: var(--whatsapp); color: #0d1230; }
+.ce-btn--whatsapp:hover { background: #1fb956; color: #0d1230; }
+/* Neutral: a grey outline that sits quietly in both themes */
+.ce-btn--neutral { background: transparent; color: var(--ink); border-color: var(--field-border); }
+.ce-btn--neutral:hover { background: var(--azzurro-chiaro); }
 .ce-notte .ce-btn--primary { background: var(--on-notte); color: var(--notte); }
 .ce-notte .ce-btn--primary:hover { background: var(--azzurro); color: var(--notte); }
 .ce-notte .ce-btn--secondary { color: var(--on-notte); border-color: var(--on-notte); }
