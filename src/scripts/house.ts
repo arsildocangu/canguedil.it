@@ -60,9 +60,11 @@ export function house() {
     });
     layers.forEach((l) => l.g.classList.toggle('is-on', l.part === part));
     if (caption) caption.textContent = button.textContent ?? '';
+    // with a job chosen, the button lands on the form itself (open at step 2), not on the section's intro
+    if (cta) cta.hash = '#richiesta';
     if (detail) detail.textContent = button.closest('.ce-pick')?.querySelector('.ce-pick__text')?.textContent ?? '';
-    // on phones the jobs are under the house: bring the house back into view
-    if (stage && window.matchMedia('(max-width: 620px)').matches) stage.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
+    // on phones and tablets the jobs are under the house: bring the house back into view
+    if (stage && window.matchMedia('(max-width: 1080px)').matches) stage.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
     if (reduced) return;
     if (part === 'nuove') void build((p) => `${p} · ${phases[p - 1] ?? ''}`);
     else void rebuild(part);
@@ -74,17 +76,34 @@ export function house() {
     if (chosen) document.dispatchEvent(new CustomEvent('ce:preselect', { detail: chosen.dataset.work ?? '' }));
   });
 
-  // First build: once per visit, when most of the drawing is on screen
+  // First build: once per visit, when the drawing and its caption are whole on screen, clear of the sticky header
+  // and, on phones, of the action bar, so every phase name is seen as it changes
   if (reduced) return;
   let built = false;
   try { built = sessionStorage.getItem('ce-house') === '1'; } catch { /* storage blocked: build anyway */ }
-  if (built || !('IntersectionObserver' in window)) { showPhase(6); return; }
-  const draw = root.querySelector('.ce-house__draw') ?? root;
-  const io = new IntersectionObserver((entries) => {
-    if (!entries.some((e) => e.intersectionRatio >= 0.6)) return;
-    io.disconnect();
+  const draw = root.querySelector<HTMLElement>('.ce-house__draw');
+  if (built || !draw || !caption) { showPhase(6); return; }
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const bar = document.querySelector<HTMLElement>('.ce-mobilebar');
+  const inView = () => {
+    const top = header?.getBoundingClientRect().bottom ?? 0;
+    const bottom = bar && getComputedStyle(bar).display !== 'none' ? bar.getBoundingClientRect().top : window.innerHeight;
+    const d = draw.getBoundingClientRect(), c = caption.getBoundingClientRect();
+    // a screen too short for both (an old phone held sideways): the caption whole is enough
+    const fits = c.bottom - d.top <= bottom - top;
+    return c.top >= top - 1 && c.bottom <= bottom + 1 && (!fits || d.top >= top - 1);
+  };
+  let frame = 0;
+  const check = () => {
+    frame = 0;
+    if (!inView()) return;
+    window.removeEventListener('scroll', onScroll);
+    window.removeEventListener('resize', onScroll);
     try { sessionStorage.setItem('ce-house', '1'); } catch { /* ignore */ }
     void build((p) => `${p} · ${phases[p - 1] ?? ''}`);
-  }, { threshold: [0, 0.6] });
-  io.observe(draw);
+  };
+  const onScroll = () => { if (!frame) frame = window.requestAnimationFrame(check); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  onScroll();
 }

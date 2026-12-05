@@ -72,6 +72,7 @@ a.ce-service:hover { transform: translateY(-3px); }
 .ce-wizard__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
 @media (max-width: 520px) { .ce-wizard__fields { grid-template-columns: 1fr; } }
 .ce-wizard__alt { margin: 0; color: var(--ink-muted); font-size: 15px; }
+.ce-wizard__alt a { white-space: nowrap; }
 .js .ce-wizard fieldset[data-step]:not(.is-current) { display: none; }
 .ce-wizard__noscript { margin: 0; }
 .js .ce-wizard__noscript { display: none; }
@@ -85,7 +86,8 @@ a.ce-service:hover { transform: translateY(-3px); }
   .ce-mobilebar a { display: grid; justify-items: center; gap: 2px; padding: var(--space-2) var(--space-1); color: var(--on-notte); text-decoration: none; font-size: 13px; font-weight: 600; border-radius: var(--radius-s); }
   .ce-mobilebar a svg { width: 22px; height: 22px; }
   .ce-mobilebar a.is-primary { background: var(--on-notte); color: var(--notte); }
-  body { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+  /* room for the whole bar (92px: 8 + 76 + 8), so the end of the footer is not hidden under it */
+  body { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
   .ce-whatsapp--fixed { display: none; }
 }
 
@@ -197,6 +199,14 @@ a.ce-service:hover { transform: translateY(-3px); }
 .ce-house__picks { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
 .ce-house__picks--left { grid-area: left; }
 .ce-house__picks--right { grid-area: right; }
+/* the two lists start on the same line (they are not the same height) */
+.ce-house__picks { align-self: start; }
+/* two columns (beside the house, or side by side under it): the two lists as tall as each other, three cards
+   of the same height in each, so the cards line up across */
+@media (min-width: 621px) {
+  .ce-house__picks { align-self: stretch; grid-auto-rows: 1fr; }
+  .ce-pick { align-content: start; }
+}
 .ce-house__stage { grid-area: stage; display: grid; gap: var(--space-3); min-width: 0; }
 .ce-house__draw { background: var(--azzurro-chiaro); border: 1px solid var(--line); border-top: 3px solid var(--azzurro); padding: var(--space-3); }
 .ce-house__caption { margin: 0; min-height: 26px; text-align: center; font-weight: 600; color: var(--ink); }
@@ -213,7 +223,7 @@ a.ce-service:hover { transform: translateY(-3px); }
 .ce-pick__title button { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
 .ce-pick__title button::after { content: ""; position: absolute; inset: 0; }   /* the whole card is the button */
 .ce-pick__title button:focus-visible { outline: none; }
-.ce-pick__text { margin: 0; font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+.ce-pick__text { grid-column: 2; margin: 0; font-size: 14px; line-height: 20px; color: var(--ink-muted); }   /* beside the icon, under the title, also on phones */
 .ce-house__facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4) var(--space-6); }
 .ce-house__facts li { display: flex; gap: var(--space-3); font-size: 15px; line-height: 22px; }
 .ce-house__facts span { display: inline-flex; width: 22px; height: 22px; flex: none; color: var(--blu); }
@@ -229,18 +239,26 @@ a.ce-service:hover { transform: translateY(-3px); }
 @media (max-width: 1080px) {
   .ce-house { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "stage stage" "left right" "cta cta"; }
 }
-/* phones: one column; the jobs show their title only, the chosen one's text appears under the house */
+/* phones: one column, the jobs in a compact list (see below for their texts) */
 @media (max-width: 620px) {
   .ce-house { grid-template-columns: minmax(0, 1fr); grid-template-areas: "stage" "left" "right" "cta"; gap: var(--space-3); }
   .ce-house__picks { gap: var(--space-2); }
   .ce-pick { align-items: center; padding: var(--space-2) var(--space-3); }
   .ce-pick__icon { grid-row: auto; width: 26px; height: 26px; }
-  .js .ce-pick__text { display: none; }
-  .js .ce-house__detail { display: block; }
   .ce-house__cta { margin-top: var(--space-3); }
   .ce-house__facts { grid-template-columns: 1fr; }
 }
+/* phones with motion allowed: the jobs show their title only, the chosen one's text appears under the house.
+   Without JavaScript or with reduced motion every job keeps its text. */
+@media (max-width: 620px) and (prefers-reduced-motion: no-preference) {
+  .js .ce-pick__text { display: none; }
+  .js .ce-house__detail { display: block; }
+}
 @media (max-width: 960px) and (min-width: 621px) { .ce-house__facts { grid-template-columns: 1fr; } }
+/* when the house sits above the jobs (tablets, phones, phones held sideways), the whole house and its caption
+   fit on the screen under the header, and above the action bar where there is one */
+@media (max-width: 1080px) { .ce-house__draw svg { max-height: max(140px, calc(100svh - 170px)); } }
+@media (max-width: 760px) { .ce-house__draw svg { max-height: max(120px, calc(100svh - 260px - env(safe-area-inset-bottom, 0px))); } }
 /* the build: with JavaScript and motion allowed, house.ts shows the layers phase by phase */
 .ce-house__caption { visibility: hidden; }
 .js .ce-house__caption { visibility: visible; }
@@ -282,7 +300,8 @@ a.ce-service:hover { transform: translateY(-3px); }
 /* the footer scene stands on the wave and reaches up over the section above */
 .ce-fx--footer { inset: auto 0 auto 0; width: 100%; overflow: hidden; }
 /* The row of bricks under the "Sopralluogo" title, like the bricks of the logo; the wheelbarrow lays it */
-.ce-bricks { display: block; height: 9px; width: min(100%, 420px); margin: var(--space-5) 0 var(--space-2); background: repeating-linear-gradient(90deg, var(--blu) 0 22px, transparent 22px 26px); }
+.ce-bricks { display: block; height: 9px; width: min(100%, 420px); margin: var(--space-5) 0 var(--space-2); background: linear-gradient(90deg, var(--blu) 0 22px, transparent 22px) 0 0 / 26px 100% round; }
+/* "round" fits a whole number of bricks in the row's width, so it never ends on a sliver of brick */
 
 /* Theme switch in the footer's legal line */
 .ce-theme { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); }
@@ -292,6 +311,8 @@ a.ce-service:hover { transform: translateY(-3px); }
 .ce-theme button:hover { border-color: var(--azzurro); color: var(--on-notte); }
 .ce-theme button[aria-pressed="true"] { background: var(--on-notte); border-color: var(--on-notte); color: var(--notte); }
 .ce-theme button:focus-visible { outline: 2px solid var(--azzurro); outline-offset: 2px; }
+/* on 320px phones the three buttons stay on one line beside "Tema" */
+@media (max-width: 360px) { .ce-theme button { padding: 0 var(--space-2); } }
 
 /* Recensioni: two cards of the same weight, Google (reviews and job photos) and Instagram. No numbers. */
 .ce-social-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }

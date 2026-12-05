@@ -18,7 +18,7 @@ const { data, company } = Astro.props;
       </ul>
     </div>
 
-    <form class="ce-wizard" data-wizard data-whatsapp={company.whatsappNumber} data-email={company.email} novalidate>
+    <form class="ce-wizard" id="richiesta" data-wizard data-whatsapp={company.whatsappNumber} data-email={company.email} novalidate>
       <ol class="ce-wizard__progress" aria-hidden="true"><li class="is-done"></li><li></li><li></li></ol>
 
       <fieldset data-step="1" class="is-current">
