@@ -19,7 +19,8 @@ const site = defineCollection({
       tagline: z.string(),
       vat: z.string().regex(/^\d{11}$/),
       foundingYear: z.number().int(),
-      office: z.object({ street: z.string(), city: z.string(), postalCode: z.string(), province: z.string(), lat: z.number(), lng: z.number() }),
+      // Where the company is based: town only (the Capannori premises are a storehouse, not open to the public)
+      office: z.object({ city: z.string(), postalCode: z.string(), province: z.string() }),
       legalSeat: z.string(),
       area: z.string(),
       phone: z.string(),

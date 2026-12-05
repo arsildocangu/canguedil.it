@@ -1,6 +1,6 @@
 {
   "title": "Cangu Edil · Impresa edile a Capannori (Lucca) dal 2001",
-  "description": "Impresa edile familiare con ufficio a Capannori (Lucca): tetti e facciate, ristrutturazioni, nuove costruzioni, piscine e lavori in pietra in Toscana dal 2001.",
+  "description": "Impresa edile familiare di Capannori (Lucca): tetti e facciate, ristrutturazioni, nuove costruzioni, piscine e lavori in pietra in Toscana dal 2001.",
   "canonical": "https://canguedil.it/",
   "ogImage": "/assets/og-cover.png",
   "locale": "it_IT",
@@ -12,7 +12,7 @@
     "tagline": "Costruzioni e ristrutturazioni",
     "vat": "02645760469",
     "foundingYear": 2001,
-    "office": { "street": "Via dei Baccioni, 107E", "city": "Capannori", "postalCode": "55012", "province": "LU", "lat": 43.8354932, "lng": 10.5768272 },
+    "office": { "city": "Capannori", "postalCode": "55012", "province": "LU" },
     "legalSeat": "Montecarlo (LU)",
     "area": "Toscana",
     "phone": "338 751 8041",
@@ -66,7 +66,7 @@
     "lead": "Alla fine si apre WhatsApp con il messaggio già scritto: basta premere invia.",
     "points": [
       "Sopralluogo e preventivo gratuiti",
-      "Ti rispondiamo noi, senza intermediari"
+      "Rispondiamo in giornata"
     ],
     "work": [
       { "icon": "roof", "label": "Tetto o facciata" },
@@ -97,7 +97,7 @@
     "label": "Chi siamo",
     "title": "Un'impresa di famiglia, dal 2001",
     "paragraphs": [
-      "Cangu Edil è un'impresa edile familiare: costruiamo e ristrutturiamo case dal 2001. L'ufficio è a Capannori, in provincia di Lucca. Lavoriamo in tutta la Toscana e, quando serve, anche fuori regione.",
+      "Cangu Edil è un'impresa edile familiare: costruiamo e ristrutturiamo case dal 2001. Siamo a Capannori, in provincia di Lucca. Lavoriamo in tutta la Toscana e, quando serve, anche fuori regione.",
       "Gran parte dei nostri clienti arriva dal passaparola di chi ha già lavorato con noi."
     ],
     "features": [
@@ -115,17 +115,18 @@
       { "question": "In quali zone lavorate?", "answer": "Lavoriamo in tutta la Toscana e, quando serve, anche fuori regione: chiedici pure." },
       { "question": "Che lavori fate?", "answer": "Tetti e facciate, ristrutturazioni complete, nuove costruzioni, piscine, lavori in pietra e pavimenti interni ed esterni." },
       { "question": "Fate anche piccoli lavori e manutenzioni?", "answer": "Sì: riparazioni di tetti, intonaci, impermeabilizzazioni, sostituzione di pavimenti e altri interventi di manutenzione." },
-      { "question": "Da quanto tempo lavorate?", "answer": "Dal 2001. Cangu Edil è un'impresa edile familiare con ufficio a Capannori, in provincia di Lucca." }
+      { "question": "Da quanto tempo lavorate?", "answer": "Dal 2001. Cangu Edil è un'impresa edile familiare di Capannori, in provincia di Lucca." },
+      { "question": "In quanto tempo rispondete?", "answer": "In giornata, al telefono o su WhatsApp." }
     ]
   },
 
   "contact": {
     "label": "Contatti",
     "title": "Parliamo del tuo lavoro",
-    "lead": "Chiamaci o scrivici su WhatsApp: ti rispondiamo noi."
+    "lead": "Chiamaci o scrivici su WhatsApp: rispondiamo in giornata."
   },
 
   "footer": {
-    "about": "Impresa edile familiare in Toscana dal 2001. Costruzioni e ristrutturazioni, con ufficio a Capannori (LU)."
+    "about": "Impresa edile familiare di Capannori (LU), in Toscana dal 2001. Costruzioni e ristrutturazioni."
   }
 }

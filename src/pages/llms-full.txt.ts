@@ -20,7 +20,7 @@ export const GET: APIRoute = async () => {
     `- Nome: ${c.name} (ragione sociale ${c.legalName})`,
     `- Attività: impresa edile familiare, ${c.tagline.toLowerCase()}`,
     `- Dal: ${c.foundingYear}`,
-    `- Ufficio: ${c.office.street}, ${c.office.postalCode} ${c.office.city} (${c.office.province})`,
+    `- Base: ${c.office.city} (${c.office.province}), provincia di Lucca`,
     `- Sede legale: ${c.legalSeat}`,
     `- Zona di lavoro: ${c.area} e, quando serve, anche fuori regione`,
     `- Telefono e WhatsApp: +39 ${c.phone}`,

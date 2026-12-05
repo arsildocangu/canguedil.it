@@ -53,16 +53,15 @@ const business = {
   vatID: `IT${c.vat}`,
   taxID: c.vat,
   foundingDate: String(c.foundingYear),
-  // The office, as on the Google Business Profile; the legal seat is only in the footer's legal line
+  // Town only: the Capannori premises are not open to the public (a service-area business for Google).
+  // The legal seat is only in the footer's legal line.
   address: {
     '@type': 'PostalAddress',
-    streetAddress: c.office.street,
     addressLocality: c.office.city,
     postalCode: c.office.postalCode,
     addressRegion: c.office.province,
     addressCountry: 'IT'
   },
-  geo: { '@type': 'GeoCoordinates', latitude: c.office.lat, longitude: c.office.lng },
   hasMap: mapsPlaceUrl,
   areaServed: { '@type': 'State', name: c.area },
   openingHoursSpecification: c.openingHours.map((h) => {
