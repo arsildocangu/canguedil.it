@@ -1,32 +1,52 @@
 # Cangu Edil
 
-> Cangu Edil S.a.s. è un'impresa edile familiare attiva dal 2001, con ufficio a Capannori (provincia di Lucca) e sede legale a Montecarlo (LU). Lavora principalmente in tutta la Toscana e, per alcuni lavori, anche fuori regione.
+> Cangu Edil S.a.s. è un'impresa edile familiare in provincia di Lucca, attiva dal 2001, con sede legale a Montecarlo (LU). Lavora principalmente in Toscana.
+
+Scheda completa in testo semplice, con servizi, domande frequenti e contatti: https://canguedil.it/llms-full.txt
 
 ## Cosa fa
 
-- Tetti e facciate: rifacimento del manto, travetti, guaine, isolamento, comignoli, scossaline, linee vita, ponteggi
-- Ristrutturazioni complete di appartamenti, case e locali, chiavi in mano
-- Nuove costruzioni: case unifamiliari e piccoli edifici
-- Piscine interrate e fuori terra
-- Lavori in pietra naturale
-- Pavimenti interni ed esterni
-- Piccoli lavori di manutenzione
+Costruisce e ristruttura dalle fondamenta al tetto: può partire da un terreno vuoto e consegnare la casa finita, oppure fare un solo lavoro. I lavori sono divisi in sei aree:
+
+- Tetti e facciate: rifacimento e riparazione del tetto, isolamento, grondaie e lattoneria, linee vita, cappotto termico, intonaci; ponteggio di proprietà
+- Ristrutturazioni: appartamenti, case e locali chiavi in mano; bagni, massetti, pavimenti interni, tramezzi e cartongesso; impianti coordinati dall'impresa
+- Nuove costruzioni: case e ampliamenti, scavi, demolizioni, fognature e allacci
+- Piscine: interrate e fuori terra, struttura e impermeabilizzazione, rivestimento e filtrazione
+- Lavori in pietra: costruzioni in pietra, facciate e rivestimenti in pietra, pavimenti in pietra, recupero di casali e rustici, cotto
+- Esterni e giardino: pavimentazioni esterne e vialetti, recinzioni, muri di contenimento, drenaggi
+- Altro: riparazioni e piccoli lavori di manutenzione
+
+Interviene anche su problemi come infiltrazioni dal tetto, terrazzo che perde, umidità e muffa, crepe nei muri, intonaco che si stacca, grondaie che perdono.
+
+Lavora per privati, condomini, attività commerciali e aziende: case, condomini, negozi, uffici ed edifici industriali.
 
 ## Come lavora
 
 - Sopralluogo e preventivo gratuiti
-- Preventivo scritto voce per voce, con quantità e prezzi unitari
+- Risposta in giornata, al telefono, su WhatsApp o per email
+- Ponteggio di proprietà, montato dalla propria squadra
+- Impianti coordinati dall'impresa, con gli installatori del cliente o con partner di fiducia: sceglie il cliente
+- Progetto e pratiche, se servono, con geometri di fiducia
 - Un solo referente dal sopralluogo alla consegna
 
 ## Contatti
 
 - Telefono e WhatsApp: +39 338 751 8041
 - Email: canguedil@gmail.com
-- Orari: lunedì–sabato 06:30–19:30
-- Ufficio: Capannori (LU), su Google Maps: https://maps.app.goo.gl/1oNbQgrF24UNGzFN8
+- Orari: lunedì–sabato 06:30–19:30, domenica chiuso
+- In provincia di Lucca; profilo Google Maps con recensioni e foto: https://maps.google.com/?cid=12236430595274997940
+- Sede legale: Montecarlo (LU)
 - Recensioni: 5,0 su Google (20 recensioni, dicembre 2026)
+- Instagram: https://www.instagram.com/canguedil (@canguedil), foto dei cantieri
 - C.F. e P.IVA: 02645760469
 
 ## Pagine
 
 - [Sito](https://canguedil.it/): servizi, richiesta di sopralluogo, domande frequenti, contatti
+- [Tetti e facciate](https://canguedil.it/tetti-e-facciate/)
+- [Ristrutturazioni](https://canguedil.it/ristrutturazioni/)
+- [Nuove costruzioni](https://canguedil.it/nuove-costruzioni/)
+- [Piscine](https://canguedil.it/piscine/)
+- [Lavori in pietra](https://canguedil.it/lavori-in-pietra/)
+- [Esterni e giardino](https://canguedil.it/esterni-e-giardino/)
+- [Scheda completa per assistenti AI](https://canguedil.it/llms-full.txt)

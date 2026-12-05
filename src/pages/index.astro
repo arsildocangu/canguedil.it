@@ -11,7 +11,6 @@ import Faq from '../components/Faq.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
 import MobileBar from '../components/MobileBar.astro';
-import WhatsAppFab from '../components/WhatsAppFab.astro';
 
 const [homepage] = await getCollection('site');
 if (!homepage) throw new Error('src/content/site/homepage.json is missing');
@@ -24,13 +23,12 @@ const c = site.company;
   <main id="contenuto">
     <Hero hero={site.hero} company={c} />
     <Services data={site.services} />
-    <Steps data={site.steps} company={c} />
+    <Steps data={site.steps} company={c} jobs={[...site.services.items.map((s) => s.title), site.services.other.title]} />
     <Reviews data={site.reviews} company={c} />
     <About data={site.about} />
     <Faq data={site.faq} />
     <Contact data={site.contact} company={c} />
   </main>
-  <Footer data={site.footer} company={c} services={site.services.items.map((s) => s.title)} />
-  <MobileBar phoneHref={c.phoneHref} whatsappNumber={c.whatsappNumber} />
-  <WhatsAppFab whatsappNumber={c.whatsappNumber} />
+  <Footer data={site.footer} company={c} services={site.services.items.map((s) => ({ title: s.title, href: `/${s.page.id}/` }))} />
+  <MobileBar phoneHref={c.phoneHref} />
 </Layout>

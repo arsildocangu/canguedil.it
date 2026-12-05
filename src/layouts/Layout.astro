@@ -4,12 +4,22 @@ import '../styles/tokens.css';
 import '../styles/components.css';
 import '../styles/site.css';
 
+type Site = CollectionEntry<'site'>['data'];
 interface Props {
-  site: CollectionEntry<'site'>['data'];
+  site: Site;
+  /** Title, description and address of this page; the home page uses the site's own. */
+  page?: { title: string; description: string; path: string };
+  /** The questions shown on this page, repeated as FAQPage data (default: the home page's). */
+  faq?: Site['faq']['items'];
+  /** More nodes for the JSON-LD graph of this page (Service, BreadcrumbList…). */
+  nodes?: Record<string, unknown>[];
 }
 
-const { site } = Astro.props;
+const { site, page: here, faq = site.faq.items, nodes = [] } = Astro.props;
 const c = site.company;
+const title = here?.title ?? site.title;
+const description = here?.description ?? site.description;
+const canonical = here ? new URL(here.path, site.canonical).toString() : site.canonical;
 
 const dayOfWeekMap: Record<string, string> = {
   Mo: 'Monday', Tu: 'Tuesday', We: 'Wednesday', Th: 'Thursday', Fr: 'Friday', Sa: 'Saturday', Su: 'Sunday'
@@ -22,22 +32,39 @@ const dayRange = (range: string): string[] => {
   return order.slice(start, end + 1).map((d) => dayOfWeekMap[d] ?? d);
 };
 
+const ogImageUrl = new URL(site.ogImage, site.canonical).toString();
+const mapsPlaceUrl = `https://maps.google.com/?cid=${c.googleMapsCid}`;
+const ids = {
+  business: `${site.canonical}#impresa`,
+  website: `${site.canonical}#sito`,
+  page: `${canonical}#pagina`,
+  logo: `${site.canonical}#logo`
+};
+
+// One JSON-LD graph: the business, the website and this page, linked by @id.
+// No AggregateRating/Review here: Google ignores (and may penalise) ratings a business publishes about itself.
 const business = {
-  '@context': 'https://schema.org',
   '@type': 'GeneralContractor',
-  '@id': `${site.canonical}#impresa`,
+  '@id': ids.business,
   name: c.name,
   legalName: c.legalName,
   slogan: c.tagline,
   description: site.description,
   url: site.canonical,
-  logo: new URL('/assets/logo.png', site.canonical).toString(),
-  image: new URL(site.ogImage, site.canonical).toString(),
+  logo: {
+    '@type': 'ImageObject',
+    '@id': ids.logo,
+    url: new URL('/assets/logo.png', site.canonical).toString(),
+    caption: c.name
+  },
+  image: ogImageUrl,
   telephone: c.phoneHref,
   email: c.email,
   vatID: `IT${c.vat}`,
   taxID: c.vat,
   foundingDate: String(c.foundingYear),
+  // Town only: the Capannori premises are not open to the public (a service-area business for Google).
+  // The legal seat is only in the footer's legal line.
   address: {
     '@type': 'PostalAddress',
     addressLocality: c.office.city,
@@ -45,36 +72,55 @@ const business = {
     addressRegion: c.office.province,
     addressCountry: 'IT'
   },
-  geo: { '@type': 'GeoCoordinates', latitude: c.office.lat, longitude: c.office.lng },
-  hasMap: c.googleMapsUrl,
+  hasMap: mapsPlaceUrl,
   areaServed: { '@type': 'State', name: c.area },
   openingHoursSpecification: c.openingHours.map((h) => {
     const [days = '', times = ''] = h.split(' ');
     const [opens = '', closes = ''] = times.split('-');
     return { '@type': 'OpeningHoursSpecification', dayOfWeek: dayRange(days), opens, closes };
   }),
+  knowsLanguage: 'it',
+  // Every job of the "Tutti i lavori" list under the house
+  knowsAbout: site.services.index.groups.flatMap((g) => g.items),
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Lavori edili',
     itemListElement: site.services.items.map((s) => ({
       '@type': 'Offer',
-      itemOffered: { '@type': 'Service', name: s.title, description: s.text, areaServed: c.area }
+      itemOffered: { '@type': 'Service', name: s.title, description: s.text, url: new URL(`/${s.page.id}/`, site.canonical).toString(), areaServed: c.area, provider: { '@id': ids.business } }
     }))
   },
-  sameAs: [c.googleMapsUrl, c.instagramUrl]
+  sameAs: [mapsPlaceUrl, c.instagramUrl]
 };
 
-const faq = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: site.faq.items.map((item) => ({
+const website = {
+  '@type': 'WebSite',
+  '@id': ids.website,
+  url: site.canonical,
+  name: c.name,
+  inLanguage: 'it-IT',
+  publisher: { '@id': ids.business }
+};
+
+// The page is also the FAQ page: the questions are the ones shown in "Domande frequenti"
+const page = {
+  '@type': ['WebPage', 'FAQPage'],
+  '@id': ids.page,
+  url: canonical,
+  name: title,
+  description,
+  inLanguage: 'it-IT',
+  isPartOf: { '@id': ids.website },
+  about: { '@id': ids.business },
+  primaryImageOfPage: { '@type': 'ImageObject', url: ogImageUrl, width: 1200, height: 630 },
+  mainEntity: faq.map((item) => ({
     '@type': 'Question',
     name: item.question,
     acceptedAnswer: { '@type': 'Answer', text: item.answer }
   }))
 };
 
-const ogImageUrl = new URL(site.ogImage, site.canonical).toString();
+const schema = { '@context': 'https://schema.org', '@graph': [business, website, page, ...nodes] };
 ---
 
 <!doctype html>
@@ -82,34 +128,36 @@ const ogImageUrl = new URL(site.ogImage, site.canonical).toString();
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>{site.title}</title>
-  <meta name="description" content={site.description} />
+  <title>{title}</title>
+  <meta name="description" content={description} />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-  <meta name="theme-color" content={site.themeColor} />
-  <link rel="canonical" href={site.canonical} />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content={site.themeColor} media="(prefers-color-scheme: dark)" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
   <link rel="icon" type="image/png" href="/assets/favicon-64.png" />
-  <link rel="apple-touch-icon" href="/assets/mark-512.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <link rel="alternate" type="text/plain" href="/llms.txt" title="Cangu Edil per assistenti AI" />
 
   <meta property="og:type" content="website" />
   <meta property="og:locale" content={site.locale} />
   <meta property="og:site_name" content={c.name} />
-  <meta property="og:title" content={site.title} />
-  <meta property="og:description" content={site.description} />
-  <meta property="og:url" content={site.canonical} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
   <meta property="og:image" content={ogImageUrl} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content={`${c.name}: ${c.tagline.toLowerCase()} in ${c.area}`} />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Public+Sans:wght@400;600;700&display=swap" />
+  <link rel="preload" href="/fonts/archivo-800-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
 
-  <script is:inline>document.documentElement.classList.add('js');</script>
-  <script is:inline type="application/ld+json" set:html={JSON.stringify(business)} />
-  <script is:inline type="application/ld+json" set:html={JSON.stringify(faq)} />
+  <!-- js class for enhancements; a theme chosen in the footer (light or dark) applies before the first paint -->
+  <script is:inline>document.documentElement.classList.add('js');try{var t=localStorage.getItem('ce-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
 </head>
 <body class="ce">
   <a class="ce-skip" href="#contenuto">Vai al contenuto</a>

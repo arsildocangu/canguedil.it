@@ -1,0 +1,29 @@
+{
+  "title": "Esterni e giardino in provincia di Lucca · Cangu Edil",
+  "description": "Esterni e giardino in provincia di Lucca e in Toscana: pavimentazioni esterne e vialetti, recinzioni, muri di contenimento e drenaggi.",
+  "serviceType": "Sistemazioni esterne",
+  "h1": "Esterni e giardino",
+  "intro": "Sistemiamo tutto quello che sta intorno alla casa: vialetti e terrazzi, recinzioni, muri di contenimento e drenaggi.",
+  "includesTitle": "Lavori per esterni e giardino",
+  "includes": [
+    "Pavimentazioni esterne e vialetti",
+    "Recinzioni",
+    "Muri di contenimento",
+    "Drenaggi"
+  ],
+  "faqTitle": "Domande su esterni e giardino",
+  "faq": [
+    {
+      "question": "Quanto costa pavimentare un esterno?",
+      "answer": "Dipende da superficie, materiale e sottofondo. Veniamo a vedere il lavoro gratuitamente e ti prepariamo un preventivo scritto, voce per voce."
+    },
+    {
+      "question": "Fate anche recinzioni e muri di contenimento?",
+      "answer": "Sì, insieme a pavimentazioni esterne, vialetti e drenaggi."
+    },
+    {
+      "question": "In quali zone lavorate?",
+      "answer": "Principalmente in Toscana. Siamo in provincia di Lucca."
+    }
+  ]
+}
