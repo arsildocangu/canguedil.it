@@ -55,7 +55,7 @@
       { "icon": "stone", "title": "Lavori in pietra", "text": "Muri, facciate, rivestimenti e pavimentazioni in pietra." },
       { "icon": "floor", "title": "Pavimenti interni ed esterni", "text": "Posa di gres, marmo, pietra, parquet e resine, in casa e all'aperto." }
     ],
-    "other": { "title": "Altro lavoro", "text": "Riparazioni, manutenzioni e tutto quello che non vedi qui: raccontacelo." },
+    "other": { "title": "Altro lavoro", "text": "Riparazioni, manutenzioni e tutto quello che non vedi qui: raccontacelo.", "cta": "un altro lavoro" },
     "ask": { "cta": "Chiedi un sopralluogo" },
     "az": {
       "alt": "Disegno di una casa che si costruisce: scavo e fondamenta, muri e ponteggio, tetto, impianti e finiture, pavimenti, esterni con muro in pietra e piscina",

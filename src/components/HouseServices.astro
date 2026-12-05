@@ -107,7 +107,7 @@ const phases = JSON.stringify(data.az.phases.map((p) => p.title));
   <div class="ce-house__cta">
     <div class="ce-pick ce-pick--other">
       <span class="ce-pick__n ce-pick__n--icon" aria-hidden="true" set:html={icons.other} />
-      <h3 class="ce-pick__title"><button type="button" data-pick="altro" data-work={data.other.title} aria-pressed="false">{data.other.title}</button></h3>
+      <h3 class="ce-pick__title"><button type="button" data-pick="altro" data-work={data.other.title} data-cta={data.other.cta} aria-pressed="false">{data.other.title}</button></h3>
       <p class="ce-pick__text">{data.other.text}</p>
     </div>
     <a class="ce-btn ce-btn--primary" href="#sopralluogo" data-house-cta>{data.ask.cta}</a>

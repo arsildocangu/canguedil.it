@@ -54,7 +54,8 @@ const site = defineCollection({
       lead: z.string(),
       items: z.array(z.object({ icon, title: z.string(), text: z.string().max(200) })).length(6),
       // "Altro lavoro": the seventh choice on the house, for everything else
-      other: z.object({ title: z.string(), text: z.string().max(160) }),
+      // "cta": how the button under the house names it ("Chiedi un sopralluogo per un altro lavoro")
+      other: z.object({ title: z.string(), text: z.string().max(160), cta: z.string() }),
       // The one button under the house
       ask: z.object({ cta: z.string() }),
       // The house: its six build phases ("dalla A alla Z") and the hint shown before a job is chosen
