@@ -139,8 +139,7 @@
     "label": "Chi siamo",
     "title": "Un'impresa di famiglia, dal 2001",
     "paragraphs": [
-      "Cangu Edil è un'impresa edile familiare: costruiamo e ristrutturiamo case dal 2001. Siamo in provincia di Lucca e lavoriamo principalmente in Toscana.",
-      "Gran parte dei nostri clienti arriva dal passaparola di chi ha già lavorato con noi."
+      "Cangu Edil è un'impresa edile familiare: costruiamo e ristrutturiamo case dal 2001. Siamo in provincia di Lucca e lavoriamo principalmente in Toscana."
     ],
     "features": [
       { "icon": "guarantee", "title": "Sopralluogo gratuito", "text": "Veniamo a vedere il lavoro e ti prepariamo un preventivo scritto, senza impegno." },
@@ -155,7 +154,7 @@
     "items": [
       { "question": "Il sopralluogo e il preventivo sono gratuiti?", "answer": "Sì. Veniamo a vedere il lavoro e ti prepariamo un preventivo scritto, senza impegno." },
       { "question": "In quali zone lavorate?", "answer": "Principalmente in Toscana. Siamo in provincia di Lucca." },
-      { "question": "Che lavori fate?", "answer": "Tetti e facciate, ristrutturazioni complete, nuove costruzioni, piscine, lavori in pietra e pavimenti interni ed esterni." },
+      { "question": "Che lavori fate?", "answer": "Tutto quello che serve per costruire, dalle fondamenta al tetto. Possiamo partire da un terreno vuoto e consegnarti la casa finita: scavi, muri, tetto e facciate, pavimenti, lavori in pietra, piscina. Gli impianti li coordiniamo noi. Oppure facciamo un solo lavoro, come il tetto o una ristrutturazione." },
       { "question": "Fate anche piccoli lavori e manutenzioni?", "answer": "Sì: riparazioni di tetti, intonaci, impermeabilizzazioni, sostituzione di pavimenti e altri interventi di manutenzione." },
       { "question": "Da quanto tempo lavorate?", "answer": "Dal 2001. Cangu Edil è un'impresa edile familiare in provincia di Lucca." },
       { "question": "In quanto tempo rispondete?", "answer": "In giornata, al telefono, su WhatsApp o per email." },
