@@ -49,7 +49,7 @@ a.ce-service:hover { transform: translateY(-3px); }
 .ce-steps { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: var(--space-7); align-items: start; }
 @media (max-width: 860px) { .ce-steps { grid-template-columns: 1fr; gap: var(--space-6); } }
 /* Sopralluogo: one request message */
-.ce-request { display: grid; gap: var(--space-4); background: var(--carta); border: 1px solid var(--line); border-top: 3px solid var(--azzurro); padding: var(--space-6); scroll-margin-top: 96px; }
+.ce-request { display: grid; gap: var(--space-4); background: var(--carta); border: 1px solid var(--line); border-top: 3px solid var(--azzurro); padding: var(--space-6); scroll-margin-top: var(--space-2); }   /* + the page's 88px scroll padding: just under the header */
 @media (max-width: 620px) { .ce-request { padding: var(--space-5); } }
 .ce-request__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
 @media (max-width: 520px) { .ce-request__row { grid-template-columns: 1fr; } }
@@ -249,6 +249,9 @@ a.ce-service:hover { transform: translateY(-3px); }
   .ce-pick { min-height: 76px; }
   .ce-house__cta { margin-top: var(--space-3); }
 }
+/* the caption changes while the house builds (hint, phase names, job names): where some of them take two lines,
+   keep room for two, so the page below does not jump while the visitor scrolls */
+@media (max-width: 1023px) { .ce-house__caption { min-height: 48px; } }
 /* the build: with JavaScript and motion allowed, house.ts shows the layers phase by phase */
 @media (prefers-reduced-motion: no-preference) {
   .js .ce-house__ph { opacity: 0; transform: translateY(-16px); transition: opacity .45s ease, transform .45s cubic-bezier(.3, .7, .3, 1); }
