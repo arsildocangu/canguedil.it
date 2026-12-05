@@ -29,7 +29,7 @@ const fill = (s: string) =>
       <h1 class="ce-display">{hero.title}</h1>
       <p class="ce-hero__text">{hero.text}</p>
       <div class="ce-hero__actions">
-        <a class="ce-btn ce-btn--primary" href={hero.primary.href}>{hero.primary.label}</a>
+        <a class="ce-btn ce-btn--primary" href={hero.primary.href} data-hero-cta>{hero.primary.label}</a>
       </div>
       <dl class="ce-hero__facts">
         {hero.facts.map((f) => (

@@ -22,7 +22,9 @@ img { max-width: 100%; }
 .ce-header-bar .ce-lockup img, .ce-header-bar .ce-lockup__word { transition: opacity .3s ease, transform .3s ease; }
 .ce-header-bar.is-over-hero .ce-lockup img { opacity: 0; transform: scale(.85); }
 .ce-header-bar.is-over-hero .ce-lockup__word { transform: translateX(calc(var(--lockup-h) * -1.835)); }
-@media (prefers-reduced-motion: reduce) { .ce-header-bar .ce-lockup img, .ce-header-bar .ce-lockup__word { transition: none; } }
+.ce-header__cta { transition: background-color .15s ease, color .15s ease, opacity .3s ease, transform .3s ease, visibility 0s; }
+.ce-header-bar.is-cta-hidden .ce-header__cta { opacity: 0; transform: translateY(12px); visibility: hidden; transition: opacity .3s ease, transform .3s ease, visibility 0s .3s; }
+@media (prefers-reduced-motion: reduce) { .ce-header-bar .ce-lockup img, .ce-header-bar .ce-lockup__word, .ce-header__cta, .ce-header-bar.is-cta-hidden .ce-header__cta { transition: none; } }
 
 /* Hero inside the wrap */
 .ce-hero-band .ce-hero { max-width: 1200px; margin-inline: auto; padding-left: max(var(--space-5), env(safe-area-inset-left, 0px)); padding-right: max(var(--space-5), env(safe-area-inset-right, 0px)); }
