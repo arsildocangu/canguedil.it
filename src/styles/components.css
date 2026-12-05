@@ -36,6 +36,12 @@
 .ce-btn--primary:hover { background: var(--notte); color: var(--on-notte); }
 .ce-btn--secondary { background: transparent; color: var(--blu); border-color: var(--blu); }
 .ce-btn--secondary:hover { background: var(--azzurro-chiaro); }
+/* WhatsApp's own green, with dark text (white on this green is too faint to read); the same in both themes */
+.ce-btn--whatsapp { background: var(--whatsapp); color: #0d1230; }
+.ce-btn--whatsapp:hover { background: #1fb956; color: #0d1230; }
+/* Neutral: a grey outline that sits quietly in both themes */
+.ce-btn--neutral { background: transparent; color: var(--ink); border-color: var(--field-border); }
+.ce-btn--neutral:hover { background: var(--azzurro-chiaro); }
 .ce-notte .ce-btn--primary { background: var(--on-notte); color: var(--notte); }
 .ce-notte .ce-btn--primary:hover { background: var(--azzurro); color: var(--notte); }
 .ce-notte .ce-btn--secondary { color: var(--on-notte); border-color: var(--on-notte); }
@@ -60,25 +66,26 @@
 
 /* Hero */
 /* Hero: one centred column, the mark on top (it is the only big logo on the page) */
-.ce-hero { display: grid; justify-items: center; gap: var(--space-6); padding: var(--space-8) var(--space-5); text-align: center; }
+/* room above the mark for the intro crane, whose jib rises about a quarter of the mark's width above it */
+.ce-hero { display: grid; justify-items: center; gap: var(--space-6); padding: var(--space-9) var(--space-5) var(--space-8); text-align: center; }
 .ce-hero__copy { width: 100%; display: grid; justify-items: center; }
 .ce-hero .ce-display { margin: 0 0 var(--space-5); max-width: 24ch; }
-.ce-hero__text { color: var(--on-notte-muted); font-size: 20px; line-height: 30px; max-width: 46ch; margin: 0 0 var(--space-6); }
+.ce-hero__text { color: var(--hero-muted); font-size: 20px; line-height: 30px; max-width: 46ch; margin: 0 0 var(--space-6); }
 .ce-hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); }
-.ce-hero__facts { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-6) var(--space-7); width: 100%; margin: var(--space-7) 0 0; padding: var(--space-5) 0 0; border-top: 1px solid rgba(156, 184, 234, 0.35); }
-.ce-hero__facts div { display: grid; gap: var(--space-1); }
-.ce-hero__facts dt { order: 2; font-size: 15px; line-height: 22px; color: var(--on-notte-muted); }
-.ce-hero__facts dd { order: 1; margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 30px; line-height: 32px; color: var(--on-notte); font-variant-numeric: tabular-nums; }
+.ce-hero__reviews { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: var(--space-2) var(--space-3); min-height: 44px; margin-top: var(--space-4); color: var(--hero-muted); font-size: 15px; line-height: 22px; text-decoration: none; }
+.ce-hero__reviews:hover span:not([aria-hidden]) { color: var(--hero-ink); text-decoration: underline; text-underline-offset: 4px; }
+.ce-hero__stars { display: inline-flex; gap: 2px; color: var(--hero-stars); }
+.ce-hero__stars svg { width: 16px; height: 16px; }
 .ce-hero__mark-wrap { order: -1; width: 100%; display: grid; justify-items: center; gap: var(--space-4); container-type: inline-size; }
 .ce-hero__mark-wrap > *, .ce-hero__mark-wrap::after { --mark-w: min(340px, 100cqw); }
-.ce-hero__mark { display: block; width: var(--mark-w); height: auto; aspect-ratio: 1193 / 737; overflow: visible; color: var(--on-notte); animation: ce-rise .9s cubic-bezier(.2,.7,.2,1) both; }
+.ce-hero__mark { display: block; width: var(--mark-w); height: auto; aspect-ratio: 1193 / 737; overflow: visible; color: var(--hero-mark); animation: ce-rise .9s cubic-bezier(.2,.7,.2,1) both; }
 .ce-hero__mark-wrap::after { content: ""; width: var(--mark-w); height: 6px; background: var(--azzurro); transform-origin: center; animation: ce-draw 1.1s .25s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes ce-rise { from { transform: translateY(18px); } to { transform: none; } }
 @keyframes ce-draw { from { transform: scaleX(.15); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .ce-hero__mark, .ce-hero__mark-wrap::after { animation: none; } }
-@media (max-width: 760px) { .ce-hero { gap: var(--space-5); padding-block: var(--space-7); } .ce-hero__mark-wrap > *, .ce-hero__mark-wrap::after { --mark-w: min(220px, 100cqw); } .ce-hero__facts { gap: var(--space-5) var(--space-6); } }
+@media (max-width: 760px) { .ce-hero { gap: var(--space-5); padding-block: var(--space-8) var(--space-7); } .ce-hero__mark-wrap > *, .ce-hero__mark-wrap::after { --mark-w: min(220px, 100cqw); } }
 /* Phones held sideways: keep the whole mark on the first screen */
-@media (max-height: 520px) and (orientation: landscape) { .ce-hero { padding-block: var(--space-5); gap: var(--space-4); } .ce-hero__mark-wrap > *, .ce-hero__mark-wrap::after { --mark-w: min(220px, 100cqw); } }
+@media (max-height: 520px) and (orientation: landscape) { .ce-hero { padding-block: 72px var(--space-5); gap: var(--space-4); } .ce-hero__mark-wrap > *, .ce-hero__mark-wrap::after { --mark-w: min(220px, 100cqw); } }
 
 /* Photo (and its placeholder until real site photos arrive) */
 .ce-photo { position: relative; display: grid; place-items: end start; aspect-ratio: 4 / 3; max-width: 100%; margin: 0; padding: var(--space-3); overflow: hidden; background: var(--azzurro-chiaro); }
@@ -121,9 +128,7 @@
 .ce-service { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5); background: var(--carta); border: 1px solid var(--line); border-top: 3px solid var(--azzurro); color: inherit; text-decoration: none; }
 .ce-service__icon { width: 36px; height: 36px; color: var(--blu); }
 .ce-service p { margin: 0; flex: 1; color: var(--ink-muted); font-size: 15px; line-height: 22px; }
-.ce-service__more { color: var(--blu); font-weight: 600; font-size: 15px; }
-.ce-service:hover { border-color: var(--field-border); border-top-color: var(--blu); }
-.ce-service:hover .ce-service__more { text-decoration: underline; text-underline-offset: 4px; }
+a.ce-service:hover { border-color: var(--field-border); border-top-color: var(--blu); }
 
 /* Project card */
 .ce-project { display: flex; flex-direction: column; gap: var(--space-3); color: inherit; text-decoration: none; }
@@ -177,8 +182,5 @@ a.ce-contact__value:hover { text-decoration: underline; text-decoration-color: v
 @media (max-width: 760px) { .ce-footer__body { grid-template-columns: 1fr; } }
 
 /* WhatsApp */
-.ce-whatsapp { display: inline-grid; place-items: center; width: 56px; height: 56px; border-radius: var(--radius-pill); background: var(--whatsapp); color: #ffffff; box-shadow: var(--shadow-float); }
-.ce-whatsapp svg { width: 30px; height: 30px; }
-.ce-whatsapp--fixed { position: fixed; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 20; }
 
 @media (prefers-reduced-motion: reduce) { .ce * { transition: none !important; } }

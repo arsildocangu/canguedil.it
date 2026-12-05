@@ -1,0 +1,122 @@
+---
+// Servizi: the house in the middle, the six jobs around it (house.ts).
+// The house builds itself once when it comes on screen ("dalla A alla Z"); tapping a job rebuilds and lights up
+// its part of the house, and the one button below opens the site-visit form with that job already chosen.
+// Without JavaScript, or with reduced motion, the finished house and every job's text are shown at once.
+import type { CollectionEntry } from 'astro:content';
+import { iso } from '../lib/iso';
+import { icons } from '../lib/icons';
+type Services = CollectionEntry<'site'>['data']['services'];
+interface Props { data: Services }
+const { data } = Astro.props;
+
+// Each job lights up its parts of the drawing; the form receives the job's title
+const PART: Record<string, string> = { roof: 'tetti', renovation: 'ristr', house: 'nuove', pool: 'piscine', stone: 'pietra', floor: 'pavim' };
+
+const I = iso(14);
+// A layer appears at build phase `from` (1–6) and goes away at phase `to` (the scaffolding).
+// `parts`: the jobs that light it up; `build`: the job that rebuilds it when chosen.
+const layer = (from: number, parts: string, build: string, body: string, to?: number) =>
+  `<g class="ce-house__ph" data-from="${from}"${to ? ` data-to="${to}"` : ''}${parts ? ` data-parts="${parts}"` : ''}${build ? ` data-build="${build}"` : ''}>${body}</g>`;
+
+let paving = I.face([[4, 14.4, 0], [22, 14.4, 0], [22, 18, 0], [4, 18, 0]], 'f-top') + I.face([[8, 18, 0], [11, 18, 0], [11, 30, 0], [8, 30, 0]], 'f-top');
+for (let x = 5.5; x < 22; x += 1.5) paving += I.line([x, 14.4, 0], [x, 18, 0]);
+for (let y = 15.4; y < 18; y += 1) paving += I.line([4, y, 0], [22, y, 0]);
+for (let y = 19.5; y < 30; y += 1.5) paving += I.line([8, y, 0], [11, y, 0]);
+
+let windows = '';
+for (const [a, b] of ([[5.5, 7], [9, 10.5], [16, 17.5]] as [number, number][])) windows += I.winY(14, a, b, 4.2, 5.9);
+for (const [a, b] of ([[5.5, 7], [16, 17.5]] as [number, number][])) windows += I.winY(14, a, b, 1.3, 3);
+windows += I.winY(14, 11.6, 14.2, 0.4, 3.3, 'f-top') + I.line([12.9, 14, 0.4], [12.9, 14, 3.3]);
+for (const [a, b] of ([[6, 7.4], [11.6, 13]] as [number, number][])) windows += I.winX(20, a, b, 4.2, 5.9) + I.winX(20, a, b, 1.3, 3);
+
+let roof = I.face([[4, 4, 7], [20, 4, 7], [20, 9, 10.5], [4, 9, 10.5]], 'f-top')
+  + I.face([[4, 9, 10.5], [20, 9, 10.5], [20, 14, 7], [4, 14, 7]], 'f-l')
+  + I.face([[20, 4, 7], [20, 14, 7], [20, 9, 10.5]], 'f-r');
+for (let t = 1; t < 5; t++) roof += I.line([4, 9 + t, 10.5 - t * 0.7], [20, 9 + t, 10.5 - t * 0.7]) + I.line([4, 9 - t, 10.5 - t * 0.7], [20, 9 - t, 10.5 - t * 0.7]);
+roof += I.box(8, 6.2, 8.6, 9.3, 7.4, 11.9);
+
+// Our own scaffolding, in front of the two visible faces
+let scaffold = '';
+const sy = 15, sx = 21;
+for (const x of [4, 8, 12, 16, 20]) scaffold += I.line([x, sy, 0], [x, sy, 8.2], 'ln');
+for (const y of [4, 9, 14]) scaffold += I.line([sx, y, 0], [sx, y, 8.2], 'ln');
+for (const z of [2.4, 4.8, 7.2]) scaffold += I.line([4, sy, z], [20, sy, z], 'ln') + I.line([sx, 4, z], [sx, 14, z], 'ln') + I.line([20, sy, z], [sx, 14, z], 'ln');
+([[4, 8], [8, 12], [12, 16], [16, 20]] as [number, number][]).forEach(([a, b], i) => { scaffold += I.line([a, sy, (i % 2) * 2.4], [b, sy, (i % 2) * 2.4 + 2.4]); });
+
+let trees = '';
+for (const [x, y] of ([[2.4, 3], [2.4, 8.5], [2.4, 14], [2.4, 19.5]] as [number, number][])) trees += I.cypress(x, y);
+for (const [x, y] of ([[25, 2.4], [30.5, 2.4], [36, 2.4]] as [number, number][])) trees += I.cypress(x, y, 6);
+let olives = '';
+for (const [x, y] of ([[3.5, 24.5], [16, 26], [30, 27], [37, 26.5]] as [number, number][])) olives += I.olive(x, y);
+const front = I.box(39.5, 0.5, 0, 40, 29.5, 1, 1) + I.box(0.5, 29.5, 0, 8, 30, 1, 1) + I.box(11, 29.5, 0, 40, 30, 1, 1)
+  + I.box(7.4, 29.4, 0, 8, 30, 1.6) + I.box(11, 29.4, 0, 11.6, 30, 1.6);
+
+// Back to front: later layers cover earlier ones
+const drawing = [
+  I.face([[0, 0, 0], [40, 0, 0], [40, 30, 0], [0, 30, 0]], 'f-ground'),
+  layer(1, 'nuove', '', I.dashed([[3.2, 3.2, 0], [20.8, 3.2, 0], [20.8, 14.8, 0], [3.2, 14.8, 0]]), 2),
+  layer(5, 'pavim', 'pavim', paving),
+  layer(6, 'piscine', 'piscine', I.pool(24, 36, 15, 23) + I.line([28, 18.5, -0.5], [31, 18.5, -0.5]) + I.line([30, 20.5, -0.5], [33.5, 20.5, -0.5])),
+  layer(6, 'pietra', 'pietra', I.box(0, 0, 0, 40, 0.5, 1.4, 2) + I.box(0, 0.5, 0, 0.5, 30, 1.4, 2)),
+  layer(6, '', '', trees),
+  layer(1, 'nuove', '', I.box(3.6, 3.6, 0, 20.4, 14.4, 0.4)),
+  layer(2, 'ristr tetti nuove', '', I.box(4, 4, 0.4, 20, 14, 7)),
+  layer(4, 'ristr nuove', 'ristr', windows),
+  layer(3, 'tetti nuove', 'tetti', roof),
+  layer(2, '', '', scaffold, 5),
+  layer(6, '', '', olives),
+  layer(6, 'pietra', 'pietra', front)
+].join('');
+const viewBox = I.viewBox();
+// Numbered pins on the drawing, one per job, like the callouts of a technical drawing
+const PIN: Record<string, [number, number, number]> = {
+  tetti: [12, 9, 10.5], ristr: [8.5, 14, 4.6], nuove: [20, 6.5, 2.6], piscine: [30, 19, 0], pietra: [40, 12, 1], pavim: [15, 16, 0]
+};
+const picks = data.items.map((s, i) => {
+  const part = PART[s.icon] ?? '';
+  const [x, y] = I.at(...(PIN[part] ?? [0, 0, 0]));
+  return { ...s, n: i + 1, part, work: s.title, href: `/${s.page.id}/`, pin: `left:${x.toFixed(2)}%;top:${y.toFixed(2)}%` };
+});
+const sides = [picks.slice(0, 3), picks.slice(3)];
+const phases = JSON.stringify(data.az.phases.map((p) => p.title));
+---
+
+<div class="ce-house" data-house data-phases={phases}>
+  {sides.map((side, i) => (
+    <ul class={`ce-house__picks ce-house__picks--${i ? 'right' : 'left'}`}>
+      {side.map((s) => (
+        <li class="ce-pick" data-part={s.part}>
+          <span class="ce-pick__n" aria-hidden="true">{s.n}</span>
+          <h3 class="ce-pick__title"><button type="button" data-pick={s.part} data-work={s.work} data-page={s.href} aria-pressed="false">{s.title}</button></h3>
+          <p class="ce-pick__text">{s.text}</p>
+        </li>
+      ))}
+    </ul>
+  ))}
+  <div class="ce-house__stage">
+    <div class="ce-house__draw">
+      <div class="ce-house__canvas">
+        <svg class="ce-iso" viewBox={viewBox} role="img" aria-label={data.az.alt} set:html={drawing} />
+        {picks.map((s) => <span class="ce-house__pin" style={s.pin} data-pin={s.part} aria-hidden="true">{s.n}</span>)}
+      </div>
+    </div>
+    <p class="ce-house__caption" data-house-caption aria-live="polite">{data.pick.hint}</p>
+    <p class="ce-house__detail" data-house-detail></p>
+  </div>
+  <div class="ce-house__cta">
+    <div class="ce-pick ce-pick--other">
+      <span class="ce-pick__n ce-pick__n--icon" aria-hidden="true" set:html={icons.other} />
+      <h3 class="ce-pick__title"><button type="button" data-pick="altro" data-work={data.other.title} data-cta={data.other.cta} aria-pressed="false">{data.other.title}</button></h3>
+      <p class="ce-pick__text">{data.other.text}</p>
+    </div>
+    <div class="ce-house__buttons">
+      <a class="ce-btn ce-btn--primary" href="#sopralluogo" data-house-cta>{data.ask.cta}</a>
+      <!-- the chosen job's own page (house.ts shows it once a job with a page is chosen) -->
+      <a class="ce-btn ce-btn--secondary" href="#servizi" data-house-page hidden>{data.ask.page}</a>
+    </div>
+  </div>
+</div>
+<ul class="ce-house__facts">
+  {data.facts.map((f) => <li><span set:html={icons.guarantee} />{f}</li>)}
+</ul>

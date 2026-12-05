@@ -4,15 +4,21 @@ interface Props {
   nav: { label: string; href: string }[];
   name: string;
   phoneHref: string;
+  /** Where the logo leads: the top of the home page, or the home page from a service page. */
+  homeHref?: string;
+  /** The home page has the big logo in its hero: the small one appears once that scrolls away. */
+  bigLogo?: boolean;
 }
-const { nav, name, phoneHref } = Astro.props;
+const { nav, name, phoneHref, homeHref = '#top', bigLogo = true } = Astro.props;
+const homeLabel = homeHref === '#top' ? `${name}, torna all'inizio` : `${name}, vai alla pagina iniziale`;
 ---
 
-<!-- Starts without the small mark: the hero's big logo is on screen. main.ts shows the mark once it scrolls away. -->
-<div class="ce-header-bar is-over-hero" data-header>
-  <noscript><style>.ce-header-bar.is-over-hero .ce-lockup img { opacity: 1; transform: none; } .ce-header-bar.is-over-hero .ce-lockup__word { transform: none; }</style></noscript>
+<!-- Starts without the small mark and without the button: the hero's big logo and its own "Chiedi un sopralluogo" are on screen.
+     main.ts shows each one once its hero counterpart scrolls away. -->
+<div class:list={['ce-header-bar', { 'is-over-hero': bigLogo }, 'is-cta-hidden']} data-header>
+  <noscript><style>.ce-header-bar.is-over-hero .ce-lockup img { opacity: 1; transform: none; } .ce-header-bar.is-over-hero .ce-lockup__word { transform: none; } .ce-header-bar.is-cta-hidden .ce-header__cta { opacity: 1; transform: none; visibility: visible; }</style></noscript>
   <header class="ce-header">
-    <a class="ce-lockup ce-lockup--compact" href="#top" aria-label={`${name}, torna all'inizio`}>
+    <a class="ce-lockup ce-lockup--compact" href={homeHref} aria-label={homeLabel}>
       <img src="/assets/logo.svg" alt="" width="71" height="44" />
       <Wordmark />
     </a>
@@ -20,7 +26,7 @@ const { nav, name, phoneHref } = Astro.props;
       <ul class="ce-header__nav">
         {nav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
         <li>
-          <a class="ce-btn ce-btn--primary" href="#sopralluogo" data-short-href={`tel:${phoneHref}`}>
+          <a class="ce-btn ce-btn--primary ce-header__cta" href="#sopralluogo" data-short-href={`tel:${phoneHref}`}>
             <span class="ce-btn__long">Chiedi un sopralluogo</span><span class="ce-btn__short">Chiama</span>
           </a>
         </li>

@@ -1,0 +1,39 @@
+---
+// Opening of a service page: where you are, the title, one line, and the request.
+// Same colours as the home page's opening (hero tokens), without the big logo.
+interface Props {
+  crumbs: { label: string; href?: string }[];
+  title: string;
+  text: string;
+  cta: string;
+}
+const { crumbs, title, text, cta } = Astro.props;
+---
+
+<section class="ce-hero-band ce-page-hero" id="top">
+  <div class="ce-wrap ce-page-hero__inner">
+    <nav class="ce-crumbs" aria-label="Sei qui">
+      <ol>
+        {crumbs.map((c) => (
+          <li>{c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>
+        ))}
+      </ol>
+    </nav>
+    <h1 class="ce-display">{title}</h1>
+    <p class="ce-hero__text">{text}</p>
+    <div class="ce-hero__actions">
+      <a class="ce-btn ce-btn--primary" href="#sopralluogo" data-hero-cta>{cta}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ce-page-hero__inner { display: grid; justify-items: center; gap: var(--space-5); text-align: center; padding-block: var(--space-8) var(--space-7); }
+  .ce-page-hero h1 { margin: 0; max-width: 18ch; text-wrap: balance; }
+  .ce-page-hero .ce-hero__text { margin: 0; max-width: 56ch; }
+  .ce-crumbs ol { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1) var(--space-2); margin: 0; padding: 0; list-style: none; font-size: 15px; line-height: 22px; color: var(--hero-muted); }
+  .ce-crumbs li:not(:last-child)::after { content: "›"; margin-left: var(--space-2); color: var(--azzurro); }
+  .ce-crumbs a { color: var(--hero-ink); text-decoration: underline; text-decoration-color: var(--azzurro); text-underline-offset: 4px; }
+  .ce-crumbs a:hover { text-decoration-color: currentColor; }
+  @media (max-width: 760px) { .ce-page-hero__inner { padding-block: var(--space-7) var(--space-6); gap: var(--space-4); } }
+</style>
