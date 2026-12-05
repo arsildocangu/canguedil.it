@@ -10,14 +10,14 @@ type Services = CollectionEntry<'site'>['data']['services'];
 interface Props { data: Services }
 const { data } = Astro.props;
 
-// Each job lights up one part of the drawing; "Pietra o pavimenti" in the form covers both stone and floors
+// Each job lights up its parts of the drawing; the form receives the job's title
 const PART: Record<string, string> = { roof: 'tetti', renovation: 'ristr', house: 'nuove', pool: 'piscine', stone: 'pietra', floor: 'pavim' };
-const WORK: Record<string, string> = { floor: 'stone' };
 
 const I = iso(14);
-// A layer appears at build phase `from` (1–6), goes away at phase `to` (the scaffolding), and belongs to a job's part
-const layer = (from: number, part: string, body: string, to?: number) =>
-  `<g class="ce-house__ph" data-from="${from}"${to ? ` data-to="${to}"` : ''}${part ? ` data-part="${part}"` : ''}>${body}</g>`;
+// A layer appears at build phase `from` (1–6) and goes away at phase `to` (the scaffolding).
+// `parts`: the jobs that light it up; `build`: the job that rebuilds it when chosen.
+const layer = (from: number, parts: string, build: string, body: string, to?: number) =>
+  `<g class="ce-house__ph" data-from="${from}"${to ? ` data-to="${to}"` : ''}${parts ? ` data-parts="${parts}"` : ''}${build ? ` data-build="${build}"` : ''}>${body}</g>`;
 
 let paving = I.face([[4, 14.4, 0], [22, 14.4, 0], [22, 18, 0], [4, 18, 0]], 'f-top') + I.face([[8, 18, 0], [11, 18, 0], [11, 30, 0], [8, 30, 0]], 'f-top');
 for (let x = 5.5; x < 22; x += 1.5) paving += I.line([x, 14.4, 0], [x, 18, 0]);
@@ -55,21 +55,29 @@ const front = I.box(39.5, 0.5, 0, 40, 29.5, 1, 1) + I.box(0.5, 29.5, 0, 8, 30, 1
 // Back to front: later layers cover earlier ones
 const drawing = [
   I.face([[0, 0, 0], [40, 0, 0], [40, 30, 0], [0, 30, 0]], 'f-ground'),
-  layer(1, 'nuove', I.dashed([[3.2, 3.2, 0], [20.8, 3.2, 0], [20.8, 14.8, 0], [3.2, 14.8, 0]]), 2),
-  layer(5, 'pavim', paving),
-  layer(6, 'piscine', I.pool(24, 36, 15, 23) + I.line([28, 18.5, -0.5], [31, 18.5, -0.5]) + I.line([30, 20.5, -0.5], [33.5, 20.5, -0.5])),
-  layer(6, 'pietra', I.box(0, 0, 0, 40, 0.5, 1.4, 2) + I.box(0, 0.5, 0, 0.5, 30, 1.4, 2)),
-  layer(6, '', trees),
-  layer(1, 'nuove', I.box(3.6, 3.6, 0, 20.4, 14.4, 0.4)),
-  layer(2, 'ristr', I.box(4, 4, 0.4, 20, 14, 7)),
-  layer(4, 'ristr', windows),
-  layer(3, 'tetti', roof),
-  layer(2, '', scaffold, 5),
-  layer(6, '', olives),
-  layer(6, 'pietra', front)
+  layer(1, 'nuove', '', I.dashed([[3.2, 3.2, 0], [20.8, 3.2, 0], [20.8, 14.8, 0], [3.2, 14.8, 0]]), 2),
+  layer(5, 'pavim', 'pavim', paving),
+  layer(6, 'piscine', 'piscine', I.pool(24, 36, 15, 23) + I.line([28, 18.5, -0.5], [31, 18.5, -0.5]) + I.line([30, 20.5, -0.5], [33.5, 20.5, -0.5])),
+  layer(6, 'pietra', 'pietra', I.box(0, 0, 0, 40, 0.5, 1.4, 2) + I.box(0, 0.5, 0, 0.5, 30, 1.4, 2)),
+  layer(6, '', '', trees),
+  layer(1, 'nuove', '', I.box(3.6, 3.6, 0, 20.4, 14.4, 0.4)),
+  layer(2, 'ristr tetti nuove', '', I.box(4, 4, 0.4, 20, 14, 7)),
+  layer(4, 'ristr nuove', 'ristr', windows),
+  layer(3, 'tetti nuove', 'tetti', roof),
+  layer(2, '', '', scaffold, 5),
+  layer(6, '', '', olives),
+  layer(6, 'pietra', 'pietra', front)
 ].join('');
 const viewBox = I.viewBox();
-const picks = data.items.map((s) => ({ ...s, part: PART[s.icon] ?? '', work: WORK[s.icon] ?? s.icon }));
+// Numbered pins on the drawing, one per job, like the callouts of a technical drawing
+const PIN: Record<string, [number, number, number]> = {
+  tetti: [12, 9, 10.5], ristr: [8.5, 14, 4.6], nuove: [20, 6.5, 2.6], piscine: [30, 19, 0], pietra: [40, 12, 1], pavim: [15, 16, 0]
+};
+const picks = data.items.map((s, i) => {
+  const part = PART[s.icon] ?? '';
+  const [x, y] = I.at(...(PIN[part] ?? [0, 0, 0]));
+  return { ...s, n: i + 1, part, work: s.title, pin: `left:${x.toFixed(2)}%;top:${y.toFixed(2)}%` };
+});
 const sides = [picks.slice(0, 3), picks.slice(3)];
 const phases = JSON.stringify(data.az.phases.map((p) => p.title));
 ---
@@ -79,7 +87,7 @@ const phases = JSON.stringify(data.az.phases.map((p) => p.title));
     <ul class={`ce-house__picks ce-house__picks--${i ? 'right' : 'left'}`}>
       {side.map((s) => (
         <li class="ce-pick" data-part={s.part}>
-          <span class="ce-pick__icon" set:html={icons[s.icon]} />
+          <span class="ce-pick__n" aria-hidden="true">{s.n}</span>
           <h3 class="ce-pick__title"><button type="button" data-pick={s.part} data-work={s.work} aria-pressed="false">{s.title}</button></h3>
           <p class="ce-pick__text">{s.text}</p>
         </li>
@@ -88,14 +96,21 @@ const phases = JSON.stringify(data.az.phases.map((p) => p.title));
   ))}
   <div class="ce-house__stage">
     <div class="ce-house__draw">
-      <svg class="ce-iso" viewBox={viewBox} role="img" aria-label={data.az.alt} set:html={drawing} />
+      <div class="ce-house__canvas">
+        <svg class="ce-iso" viewBox={viewBox} role="img" aria-label={data.az.alt} set:html={drawing} />
+        {picks.map((s) => <span class="ce-house__pin" style={s.pin} data-pin={s.part} aria-hidden="true">{s.n}</span>)}
+      </div>
     </div>
     <p class="ce-house__caption" data-house-caption aria-live="polite">{data.pick.hint}</p>
     <p class="ce-house__detail" data-house-detail></p>
   </div>
   <div class="ce-house__cta">
+    <div class="ce-pick ce-pick--other">
+      <span class="ce-pick__n ce-pick__n--icon" aria-hidden="true" set:html={icons.other} />
+      <h3 class="ce-pick__title"><button type="button" data-pick="altro" data-work={data.other.title} aria-pressed="false">{data.other.title}</button></h3>
+      <p class="ce-pick__text">{data.other.text}</p>
+    </div>
     <a class="ce-btn ce-btn--primary" href="#sopralluogo" data-house-cta>{data.ask.cta}</a>
-    <p>{data.ask.text}</p>
   </div>
 </div>
 <ul class="ce-house__facts">

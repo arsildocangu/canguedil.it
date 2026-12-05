@@ -24,7 +24,7 @@ const c = site.company;
   <main id="contenuto">
     <Hero hero={site.hero} company={c} />
     <Services data={site.services} />
-    <Steps data={site.steps} company={c} />
+    <Steps data={site.steps} company={c} jobs={[...site.services.items.map((s) => s.title), site.services.other.title]} />
     <Reviews data={site.reviews} company={c} />
     <About data={site.about} />
     <Faq data={site.faq} />

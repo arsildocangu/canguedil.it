@@ -60,7 +60,7 @@ export const GET: APIRoute = async () => {
     ...site.faq.items.flatMap((q) => [`### ${q.question}`, '', q.answer, '']),
     '## Come chiedere un sopralluogo',
     '',
-    `Chiamare o scrivere su WhatsApp al +39 ${c.phone}, oppure scrivere a ${c.email}. Sul sito, nella sezione "${site.steps.title}", si sceglie il tipo di lavoro e si invia la richiesta su WhatsApp.`,
+    `Chiamare o scrivere su WhatsApp al +39 ${c.phone}, oppure scrivere a ${c.email}. Sul sito, nella sezione "${site.steps.title}", si sceglie il lavoro, si descrive cosa serve e si invia la richiesta su WhatsApp o per email.`,
     ''
   ];
 
