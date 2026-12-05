@@ -36,6 +36,12 @@
 .ce-btn--primary:hover { background: var(--notte); color: var(--on-notte); }
 .ce-btn--secondary { background: transparent; color: var(--blu); border-color: var(--blu); }
 .ce-btn--secondary:hover { background: var(--azzurro-chiaro); }
+/* WhatsApp's own green, with dark text (white on this green is too faint to read); the same in both themes */
+.ce-btn--whatsapp { background: var(--whatsapp); color: #0d1230; }
+.ce-btn--whatsapp:hover { background: #1fb956; color: #0d1230; }
+/* Neutral: a grey outline that sits quietly in both themes */
+.ce-btn--neutral { background: transparent; color: var(--ink); border-color: var(--field-border); }
+.ce-btn--neutral:hover { background: var(--azzurro-chiaro); }
 .ce-notte .ce-btn--primary { background: var(--on-notte); color: var(--notte); }
 .ce-notte .ce-btn--primary:hover { background: var(--azzurro); color: var(--notte); }
 .ce-notte .ce-btn--secondary { color: var(--on-notte); border-color: var(--on-notte); }
@@ -176,8 +182,5 @@ a.ce-contact__value:hover { text-decoration: underline; text-decoration-color: v
 @media (max-width: 760px) { .ce-footer__body { grid-template-columns: 1fr; } }
 
 /* WhatsApp */
-.ce-whatsapp { display: inline-grid; place-items: center; width: 56px; height: 56px; border-radius: var(--radius-pill); background: var(--whatsapp); color: #ffffff; box-shadow: var(--shadow-float); }
-.ce-whatsapp svg { width: 30px; height: 30px; }
-.ce-whatsapp--fixed { position: fixed; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 20; }
 
 @media (prefers-reduced-motion: reduce) { .ce * { transition: none !important; } }

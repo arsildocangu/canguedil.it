@@ -1,7 +1,0 @@
----
-import { icons } from '../lib/icons';
-interface Props { whatsappNumber: string }
-const { whatsappNumber } = Astro.props;
----
-
-<a class="ce-whatsapp ce-whatsapp--fixed" href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp" set:html={icons.whatsapp} />
