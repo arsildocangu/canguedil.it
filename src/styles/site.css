@@ -247,6 +247,9 @@ a.ce-service:hover { transform: translateY(-3px); }
   .ce-house { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "stage stage" "left right" "cta cta"; gap: var(--space-2); align-items: start; }
   .ce-house__picks { gap: var(--space-2); }
   .ce-pick { min-height: 76px; }
+  /* the two columns as tall as each other, cards of one height, so they line up in pairs (also with their texts, without JavaScript) */
+  .ce-house__picks { align-self: stretch; grid-auto-rows: 1fr; }
+  html:not(.js) .ce-pick { align-content: start; }   /* with their texts, the cards read from the top */
   .ce-house__cta { margin-top: var(--space-3); }
 }
 /* the caption changes while the house builds (hint, phase names, job names): where some of them take two lines,
@@ -260,6 +263,9 @@ a.ce-service:hover { transform: translateY(-3px); }
 @media (max-height: 560px) and (orientation: landscape) and (max-width: 760px) {
   .ce-house__canvas { max-width: min(620px, max(160px, calc((100svh - 282px - env(safe-area-inset-bottom, 0px)) * 1.5))); }
 }
+/* at rest (no JavaScript, reduced motion) the house is finished, as at the end of the build: no scaffolding */
+.ce-house [data-to] { display: none; }
+@media (prefers-reduced-motion: no-preference) { .js .ce-house [data-to] { display: inline; } }
 /* the build: with JavaScript and motion allowed, house.ts shows the layers phase by phase */
 @media (prefers-reduced-motion: no-preference) {
   .js .ce-house__ph { opacity: 0; transform: translateY(-16px); transition: opacity .45s ease, transform .45s cubic-bezier(.3, .7, .3, 1); }
