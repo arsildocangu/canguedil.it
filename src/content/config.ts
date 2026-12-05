@@ -44,7 +44,8 @@ const site = defineCollection({
       title: z.string().max(70),
       text: z.string().max(220),
       primary: link,
-      facts: z.array(z.object({ value: z.string(), label: z.string() })).max(3)
+      // Link text to the Google reviews, under the button
+      reviews: z.string()
     }),
 
     services: z.object({

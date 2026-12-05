@@ -1,15 +1,15 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import HeroMark from './HeroMark.astro';
+import { icons } from '../lib/icons';
 type Site = CollectionEntry<'site'>['data'];
 interface Props {
   hero: Site['hero'];
   company: Site['company'];
 }
 const { hero, company } = Astro.props;
-const years = new Date().getFullYear() - company.foundingYear;
-const fill = (s: string) =>
-  s.replace('{anni}', String(years)).replace('{voto}', company.rating.value).replace('{recensioni}', String(company.rating.count));
+// Stars only, no numbers: the link leads to the Google reviews themselves
+const stars = Math.round(Number(company.rating.value.replace(',', '.')));
 ---
 
 <section class="ce-notte ce-hero-band" id="top">
@@ -31,11 +31,10 @@ const fill = (s: string) =>
       <div class="ce-hero__actions">
         <a class="ce-btn ce-btn--primary" href={hero.primary.href} data-hero-cta>{hero.primary.label}</a>
       </div>
-      <dl class="ce-hero__facts">
-        {hero.facts.map((f) => (
-          <div><dt>{fill(f.label)}</dt><dd>{fill(f.value)}</dd></div>
-        ))}
-      </dl>
+      <a class="ce-hero__reviews" href={company.googleMapsUrl} target="_blank" rel="noopener">
+        <span class="ce-hero__stars" aria-hidden="true" set:html={icons.star.repeat(stars)} />
+        <span>{hero.reviews}</span><span aria-hidden="true">→</span>
+      </a>
     </div>
     <div class="ce-hero__mark-wrap">
       <HeroMark />

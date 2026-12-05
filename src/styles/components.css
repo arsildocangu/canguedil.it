@@ -65,10 +65,10 @@
 .ce-hero .ce-display { margin: 0 0 var(--space-5); max-width: 24ch; }
 .ce-hero__text { color: var(--on-notte-muted); font-size: 20px; line-height: 30px; max-width: 46ch; margin: 0 0 var(--space-6); }
 .ce-hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); }
-.ce-hero__facts { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-6) var(--space-7); width: 100%; margin: var(--space-7) 0 0; padding: var(--space-5) 0 0; border-top: 1px solid rgba(156, 184, 234, 0.35); }
-.ce-hero__facts div { display: grid; gap: var(--space-1); }
-.ce-hero__facts dt { order: 2; font-size: 15px; line-height: 22px; color: var(--on-notte-muted); }
-.ce-hero__facts dd { order: 1; margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 30px; line-height: 32px; color: var(--on-notte); font-variant-numeric: tabular-nums; }
+.ce-hero__reviews { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: var(--space-2) var(--space-3); min-height: 44px; margin-top: var(--space-4); color: var(--on-notte-muted); font-size: 15px; line-height: 22px; text-decoration: none; }
+.ce-hero__reviews:hover span:not([aria-hidden]) { color: var(--on-notte); text-decoration: underline; text-underline-offset: 4px; }
+.ce-hero__stars { display: inline-flex; gap: 2px; color: var(--azzurro); }
+.ce-hero__stars svg { width: 16px; height: 16px; }
 .ce-hero__mark-wrap { order: -1; width: 100%; display: grid; justify-items: center; gap: var(--space-4); container-type: inline-size; }
 .ce-hero__mark-wrap > *, .ce-hero__mark-wrap::after { --mark-w: min(340px, 100cqw); }
 .ce-hero__mark { display: block; width: var(--mark-w); height: auto; aspect-ratio: 1193 / 737; overflow: visible; color: var(--on-notte); animation: ce-rise .9s cubic-bezier(.2,.7,.2,1) both; }
@@ -76,7 +76,7 @@
 @keyframes ce-rise { from { transform: translateY(18px); } to { transform: none; } }
 @keyframes ce-draw { from { transform: scaleX(.15); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .ce-hero__mark, .ce-hero__mark-wrap::after { animation: none; } }
-@media (max-width: 760px) { .ce-hero { gap: var(--space-5); padding-block: var(--space-7); } .ce-hero__mark-wrap > *, .ce-hero__mark-wrap::after { --mark-w: min(220px, 100cqw); } .ce-hero__facts { gap: var(--space-5) var(--space-6); } }
+@media (max-width: 760px) { .ce-hero { gap: var(--space-5); padding-block: var(--space-7); } .ce-hero__mark-wrap > *, .ce-hero__mark-wrap::after { --mark-w: min(220px, 100cqw); } }
 /* Phones held sideways: keep the whole mark on the first screen */
 @media (max-height: 520px) and (orientation: landscape) { .ce-hero { padding-block: var(--space-5); gap: var(--space-4); } .ce-hero__mark-wrap > *, .ce-hero__mark-wrap::after { --mark-w: min(220px, 100cqw); } }
 

@@ -40,10 +40,7 @@
     "title": "Costruiamo e ristrutturiamo in Toscana dal 2001",
     "text": "Tetti e facciate, ristrutturazioni complete, nuove costruzioni e piscine. Dal sopralluogo alla consegna parli sempre con la stessa persona.",
     "primary": { "label": "Chiedi un sopralluogo", "href": "#sopralluogo" },
-    "facts": [
-      { "value": "{anni}", "label": "anni di lavori" },
-      { "value": "{voto} ★", "label": "su Google, {recensioni} recensioni" }
-    ]
+    "reviews": "Cosa dicono di noi su Google"
   },
 
   "services": {
