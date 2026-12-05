@@ -316,23 +316,34 @@ function pietra(): Scene {
   };
 }
 
-/** Pavimenti: the tiles of the terrace and of the path are laid one by one; the pattern advances. */
+/** Esterni e giardino: the tiles of the terrace and of the path are laid one by one (the pattern advances),
+ *  and a fence goes up between the terrace and the pool, post by post. */
 function pavim(): Scene {
   let tiles = '';
   for (let x = 4; x < 22; x += 1.5) for (const [y0, y1] of [[14.4, 15.4], [15.4, 16.4], [16.4, 17.4], [17.4, 18]] as [number, number][])
     tiles += I.face([[x, y0, 0], [x + 1.5, y0, 0], [x + 1.5, y1, 0], [x, y1, 0]], 'f-top ce-tile');
   let path = '';
   for (let y = 18; y < 30; y += 1.5) for (const x of [8, 9.5]) path += I.face([[x, y, 0], [x + 1.5, y, 0], [x + 1.5, y + 1.5, 0], [x, y + 1.5, 0]], 'f-top ce-ptile');
+  // the fence: a post every 1.25 m along x = 23, with two rails back to the post before
+  let fence = '';
+  for (let y = 15, prev = 0; y <= 24.01; prev = y, y += 1.25) {
+    const rails = prev ? I.line([23, prev, 0.45], [23, y, 0.45], 'ln') + I.line([23, prev, 0.95], [23, y, 0.95], 'ln') : '';
+    fence += `<g class="ce-post">${rails}${I.box(22.88, y - 0.12, 0, 23.12, y + 0.12, 1.15)}</g>`;
+  }
   return {
     hide: ['pavim'],
     ms: 3200,
-    markup: `<g class="is-lit">${tiles}${path}</g>` + man('lay', [4.5, 18.8, 0], 'm1') + man('lay', [12, 19, 0], 'm2', true, 0.25),
+    markup: `<g class="is-lit">${tiles}${path}</g>` + man('lay', [4.5, 18.8, 0], 'm1') + man('lay', [12, 19, 0], 'm2', true, 0.25)
+      + man('hammer', [23.7, 14.6, 0], 'm3', true, 0.1) + `<g class="is-lit">${fence}</g>`,
     anims: [
       { sel: '.m1', frames: popIn, at: 0, dur: 300 },
       walk('.m1', [4.5, 18.8, 0], [21.5, 18.8, 0], 250, 1300),
       { sel: '.ce-tile', frames: [{ opacity: 0, transform: 'translateY(-5px)' }, { opacity: 1, transform: 'none' }], at: 300, dur: 140, stagger: 26 },
       { sel: '.m2', frames: popIn, at: 1400, dur: 300 },
       walk('.m2', [12, 19, 0], [12, 29.5, 0], 1550, 900),
+      { sel: '.m3', frames: popIn, at: 500, dur: 300 },
+      walk('.m3', [23.7, 14.6, 0], [23.7, 24.4, 0], 700, 1800),
+      { sel: '.ce-post', frames: [{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: 1, transform: 'none' }], at: 750, dur: 200, stagger: 1750 / 8 },
       { sel: '.ce-ptile', frames: [{ opacity: 0, transform: 'translateY(-5px)' }, { opacity: 1, transform: 'none' }], at: 1600, dur: 140, stagger: 52 },
       { sel: '.ce-man', frames: fadeOut, at: 2700, dur: 300 }
     ]

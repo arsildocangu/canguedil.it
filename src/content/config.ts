@@ -66,10 +66,10 @@ const site = defineCollection({
       pick: z.object({ hint: z.string() }),
       // How we work, under the house
       facts: z.array(z.string().max(120)).min(1).max(4),
-      // Every job, in a few groups by part of the house
+      // Every job, under the same six headings as the cards around the house, in the same order
       index: z.object({
         title: z.string(),
-        groups: z.array(z.object({ title: z.string(), items: z.array(z.string()).min(2) })).min(3).max(8)
+        groups: z.array(z.object({ title: z.string(), items: z.array(z.string()).min(2) })).length(6)
       }),
       // Who we work for, with small drawings of the buildings (same order: condominio, negozio e uffici, edificio industriale)
       who: z.object({
