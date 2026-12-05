@@ -1,0 +1,31 @@
+{
+  "title": "Ristrutturazioni in provincia di Lucca · Cangu Edil",
+  "description": "Ristrutturazioni chiavi in mano di appartamenti, case e locali in provincia di Lucca e in Toscana: bagni, massetti, pavimenti, tramezzi. Impianti coordinati.",
+  "serviceType": "Ristrutturazione edilizia",
+  "h1": "Ristrutturazioni chiavi in mano",
+  "intro": "Ristrutturiamo appartamenti, case e locali dall'inizio alla fine. Gli impianti li coordiniamo noi, con i tuoi installatori o con i nostri partner.",
+  "includesTitle": "Cosa comprende una ristrutturazione",
+  "includes": [
+    "Ristrutturazioni chiavi in mano",
+    "Bagni",
+    "Massetti",
+    "Pavimenti interni",
+    "Tramezzi e cartongesso",
+    "Impianti coordinati"
+  ],
+  "faqTitle": "Domande sulle ristrutturazioni",
+  "faq": [
+    {
+      "question": "Cosa significa chiavi in mano?",
+      "answer": "Che pensiamo noi a tutto il lavoro e ti riconsegniamo l'immobile finito. Dal sopralluogo alla consegna parli sempre con la stessa persona."
+    },
+    {
+      "question": "Quanto costa ristrutturare casa?",
+      "answer": "Dipende da superficie, lavori da fare e materiali. Veniamo a vedere il lavoro gratuitamente e ti prepariamo un preventivo scritto, voce per voce."
+    },
+    {
+      "question": "E gli impianti?",
+      "answer": "Li coordiniamo noi: con i tuoi installatori, se li hai, o con i nostri partner. Scegli tu."
+    }
+  ]
+}

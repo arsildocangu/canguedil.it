@@ -43,3 +43,10 @@ Lavora per privati, condomini, attività commerciali e aziende: case, condomini,
 ## Pagine
 
 - [Sito](https://canguedil.it/): servizi, richiesta di sopralluogo, domande frequenti, contatti
+- [Tetti e facciate](https://canguedil.it/tetti-e-facciate/)
+- [Ristrutturazioni](https://canguedil.it/ristrutturazioni/)
+- [Nuove costruzioni](https://canguedil.it/nuove-costruzioni/)
+- [Piscine](https://canguedil.it/piscine/)
+- [Lavori in pietra](https://canguedil.it/lavori-in-pietra/)
+- [Esterni e giardino](https://canguedil.it/esterni-e-giardino/)
+- [Scheda completa per assistenti AI](https://canguedil.it/llms-full.txt)

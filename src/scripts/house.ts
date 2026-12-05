@@ -27,6 +27,7 @@ export function house() {
   const detail = root.querySelector<HTMLElement>('[data-house-detail]');
   const stage = root.querySelector<HTMLElement>('.ce-house__stage');
   const cta = root.querySelector<HTMLAnchorElement>('[data-house-cta]');
+  const pageLink = root.querySelector<HTMLAnchorElement>('[data-house-page]');
   const hint = caption?.textContent ?? '';
   const ctaText = cta?.textContent ?? '';
   const svg = root.querySelector<SVGSVGElement>('.ce-house__canvas svg');
@@ -82,8 +83,12 @@ export function house() {
       const work = button.dataset.cta ?? (button.dataset.work ?? '');
       cta.textContent = `${ctaText} per ${work.charAt(0).toLowerCase()}${work.slice(1)}`;
     }
-    // TODO: when the service pages (PR #2) are in this branch, show a second real button "Vedi il lavoro"
-    // (ce-btn ce-btn--secondary) next to this one, linking to the chosen job's page. Not a text link.
+    // "Vedi il lavoro": the chosen job's own page ("Altro lavoro" has none)
+    if (pageLink) {
+      const href = button.dataset.page;
+      pageLink.hidden = !href;
+      if (href) pageLink.href = href;
+    }
     if (reduced || !svg) return;
     run++;                // stops a build in progress
     ready?.stop();        // and the scene playing, before the house changes

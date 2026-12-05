@@ -15,7 +15,7 @@ const { data } = Astro.props;
       <p class="ce-lead">{data.lead}</p>
     </div>
     <HouseServices data={data} />
-    <JobIndex data={data.index} />
+    <JobIndex data={data.index} pages={data.items.map((s) => `/${s.page.id}/`)} />
     <Buildings data={data.who} />
   </div>
 </section>

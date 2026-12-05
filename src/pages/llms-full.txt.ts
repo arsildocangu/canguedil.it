@@ -35,7 +35,7 @@ export const GET: APIRoute = async () => {
     '',
     site.services.lead,
     '',
-    ...site.services.items.flatMap((s) => [`### ${s.title}`, '', s.text, '']),
+    ...site.services.items.flatMap((s) => [`### ${s.title}`, '', s.text, `Pagina: ${new URL(`/${s.page.id}/`, site.canonical)}`, '']),
     `## ${site.services.title}: le fasi`,
     '',
     ...site.services.az.phases.map((p, i) => `${i + 1}. ${p.title}: ${p.text}`),

@@ -29,6 +29,6 @@ const c = site.company;
     <Faq data={site.faq} />
     <Contact data={site.contact} company={c} />
   </main>
-  <Footer data={site.footer} company={c} services={site.services.items.map((s) => s.title)} />
+  <Footer data={site.footer} company={c} services={site.services.items.map((s) => ({ title: s.title, href: `/${s.page.id}/` }))} />
   <MobileBar phoneHref={c.phoneHref} />
 </Layout>

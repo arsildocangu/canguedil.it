@@ -4,8 +4,14 @@
 import type { CollectionEntry } from 'astro:content';
 import { icons } from '../lib/icons';
 type Site = CollectionEntry<'site'>['data'];
-interface Props { data: Site['steps']; company: Site['company']; jobs: string[] }
-const { data, company, jobs } = Astro.props;
+interface Props {
+  data: Site['steps'];
+  company: Site['company'];
+  jobs: string[];
+  /** On a service page its job starts chosen */
+  preselect?: string;
+}
+const { data, company, jobs, preselect } = Astro.props;
 const f = data.form;
 ---
 
@@ -26,7 +32,7 @@ const f = data.form;
         <label for="ce-lavoro">{f.work}</label>
         <select id="ce-lavoro" name="lavoro">
           <option value="">{f.workNone}</option>
-          {jobs.map((j) => <option value={j}>{j}</option>)}
+          {jobs.map((j) => <option value={j} selected={j === preselect}>{j}</option>)}
         </select>
       </div>
       <div class="ce-field">
