@@ -60,7 +60,8 @@
 
 /* Hero */
 /* Hero: one centred column, the mark on top (it is the only big logo on the page) */
-.ce-hero { display: grid; justify-items: center; gap: var(--space-6); padding: var(--space-8) var(--space-5); text-align: center; }
+/* room above the mark for the intro crane, whose jib rises about a quarter of the mark's width above it */
+.ce-hero { display: grid; justify-items: center; gap: var(--space-6); padding: var(--space-9) var(--space-5) var(--space-8); text-align: center; }
 .ce-hero__copy { width: 100%; display: grid; justify-items: center; }
 .ce-hero .ce-display { margin: 0 0 var(--space-5); max-width: 24ch; }
 .ce-hero__text { color: var(--hero-muted); font-size: 20px; line-height: 30px; max-width: 46ch; margin: 0 0 var(--space-6); }
@@ -76,9 +77,9 @@
 @keyframes ce-rise { from { transform: translateY(18px); } to { transform: none; } }
 @keyframes ce-draw { from { transform: scaleX(.15); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .ce-hero__mark, .ce-hero__mark-wrap::after { animation: none; } }
-@media (max-width: 760px) { .ce-hero { gap: var(--space-5); padding-block: var(--space-7); } .ce-hero__mark-wrap > *, .ce-hero__mark-wrap::after { --mark-w: min(220px, 100cqw); } }
+@media (max-width: 760px) { .ce-hero { gap: var(--space-5); padding-block: var(--space-8) var(--space-7); } .ce-hero__mark-wrap > *, .ce-hero__mark-wrap::after { --mark-w: min(220px, 100cqw); } }
 /* Phones held sideways: keep the whole mark on the first screen */
-@media (max-height: 520px) and (orientation: landscape) { .ce-hero { padding-block: var(--space-5); gap: var(--space-4); } .ce-hero__mark-wrap > *, .ce-hero__mark-wrap::after { --mark-w: min(220px, 100cqw); } }
+@media (max-height: 520px) and (orientation: landscape) { .ce-hero { padding-block: 72px var(--space-5); gap: var(--space-4); } .ce-hero__mark-wrap > *, .ce-hero__mark-wrap::after { --mark-w: min(220px, 100cqw); } }
 
 /* Photo (and its placeholder until real site photos arrive) */
 .ce-photo { position: relative; display: grid; place-items: end start; aspect-ratio: 4 / 3; max-width: 100%; margin: 0; padding: var(--space-3); overflow: hidden; background: var(--azzurro-chiaro); }
