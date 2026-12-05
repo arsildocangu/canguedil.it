@@ -54,10 +54,23 @@ const request = document.querySelector<HTMLFormElement>('[data-request]');
 if (request) {
   const field = (name: string) => (request.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null)?.value.trim() ?? '';
   const workSelect = request.querySelector<HTMLSelectElement>('select[name="lavoro"]');
+  // The name is required: without it the message does not open, the field says so and takes the cursor
+  const nameInput = request.querySelector<HTMLInputElement>('input[name="nome"]');
+  const nameError = request.querySelector<HTMLElement>('[data-error]');
+  const showNameError = (on: boolean) => {
+    nameInput?.setAttribute('aria-invalid', String(on));
+    if (nameError) nameError.hidden = !on;
+  };
+  nameInput?.addEventListener('input', () => { if (nameInput.value.trim()) showNameError(false); });
 
   request.addEventListener('submit', (event) => {
     event.preventDefault();
     const work = field('lavoro'), text = field('messaggio'), place = field('comune'), when = field('quando'), name = field('nome');
+    if (!name) {
+      showNameError(true);
+      nameInput?.focus();
+      return;
+    }
     const viaEmail = (event.submitter as HTMLButtonElement | null)?.value === 'email';
     if (viaEmail) {
       const lines = ['Buongiorno,', '', `vorrei un sopralluogo${work ? ` per: ${work}` : ''}.`];
@@ -65,14 +78,14 @@ if (request) {
       lines.push('');
       if (place) lines.push(`Zona: ${place}.`);
       if (when) lines.push(`Quando: ${when.toLowerCase()}.`);
-      lines.push('', name ? `Grazie, ${name}` : 'Grazie', '', 'Messaggio dal sito canguedil.it');
+      lines.push('', `Grazie, ${name}`, '', 'Messaggio dal sito canguedil.it');
       const subject = `Richiesta di sopralluogo${work ? `: ${work}` : ''}${place ? `, ${place}` : ''}`;
       window.location.href = `mailto:${request.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
       return;
     }
     const lines = [`Ciao Cangu Edil, vorrei un sopralluogo${work ? ` per: ${work}` : ''}.`];
     if (text) lines.push(text);
-    const facts = [place && `Zona: ${place}.`, when && `Quando: ${when.toLowerCase()}.`, name && `Sono ${name}.`].filter(Boolean);
+    const facts = [place && `Zona: ${place}.`, when && `Quando: ${when.toLowerCase()}.`, `Sono ${name}.`].filter(Boolean);
     if (facts.length) lines.push(facts.join(' '));
     window.open(`https://wa.me/${request.dataset.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
   });

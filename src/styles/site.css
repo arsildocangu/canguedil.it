@@ -381,3 +381,6 @@ a.ce-service:hover { transform: translateY(-3px); }
 .ce-includes li { display: flex; align-items: flex-start; gap: var(--space-3); padding-block: var(--space-3); border-top: 1px solid var(--line); }
 .ce-includes span { display: inline-flex; width: 24px; height: 24px; margin-top: 1px; color: var(--blu); flex: none; }
 .ce-includes svg { width: 100%; height: 100%; }
+
+/* Request form: the name is required */
+.ce-request input[aria-invalid="true"] { border-color: var(--error); box-shadow: 0 0 0 1px var(--error); }

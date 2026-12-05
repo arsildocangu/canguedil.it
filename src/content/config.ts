@@ -95,7 +95,8 @@ const site = defineCollection({
         placeExample: z.string(),
         when: z.string(),
         name: z.string(),
-        optional: z.string()
+        // shown under the name when the visitor sends without it
+        nameMissing: z.string()
       }),
       when: z.array(z.string()).min(2),
       // In the form, between the job and the description: problems in people's own words; one tap writes it in

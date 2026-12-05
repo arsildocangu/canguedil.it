@@ -59,8 +59,9 @@ const f = data.form;
         </div>
       </div>
       <div class="ce-field">
-        <label for="ce-nome">{f.name} <span class="ce-field__hint">({f.optional})</span></label>
-        <input id="ce-nome" name="nome" autocomplete="name" />
+        <label for="ce-nome">{f.name}</label>
+        <input id="ce-nome" name="nome" autocomplete="name" required aria-describedby="ce-nome-errore" />
+        <span class="ce-field__error" id="ce-nome-errore" data-error hidden>{f.nameMissing}</span>
       </div>
       <div class="ce-request__send">
         <button type="submit" name="via" value="whatsapp" class="ce-btn ce-btn--whatsapp"><span set:html={icons.whatsapp} />Invia su WhatsApp</button>

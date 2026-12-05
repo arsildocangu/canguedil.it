@@ -112,7 +112,7 @@
       "placeExample": "Es. Lucca",
       "when": "Quando vorresti iniziare",
       "name": "Il tuo nome",
-      "optional": "facoltativo"
+      "nameMissing": "Scrivi il tuo nome."
     },
     "when": ["Il prima possibile", "Entro 3 mesi", "Sto valutando"],
     "problems": {
