@@ -227,7 +227,9 @@ function incontro(footer: HTMLElement) {
     if (t < T) requestAnimationFrame(tick);
     else { shown?.remove(); clientFig.classList.remove('ce-fx__walk'); workerFig.classList.remove('ce-fx__walk'); }
   };
-  requestAnimationFrame(tick);
+  // place everyone at their start now: until the first frame they would stand at the scene's top-left corner,
+  // over the Contatti text
+  tick(t0);
   return { duration: T, keep: true };
 }
 
