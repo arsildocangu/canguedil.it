@@ -12,7 +12,7 @@ const { hero, company } = Astro.props;
 const stars = Math.round(Number(company.rating.value.replace(',', '.')));
 ---
 
-<section class="ce-notte ce-hero-band" id="top">
+<section class="ce-hero-band" id="top">
   <script is:inline>
     // Build the logo once per visit, unless the visitor prefers less motion. Runs before the mark is parsed, so no flash.
     // It waits (paused on the first frame) until the mark is on screen, e.g. a phone held sideways.

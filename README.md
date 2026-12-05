@@ -46,10 +46,11 @@ GitHub Pages serve `docs/` su `https://canguedil.it`.
 - `public/llms.txt` is the short summary for AI assistants: keep it in line with the JSON. `/llms-full.txt` (`src/pages/llms-full.txt.ts`) is built from the JSON at build time.
 - `public/robots.txt` allows every crawler and names the AI ones (GPTBot, ClaudeBot, PerplexityBot, Google-Extended…) on purpose.
 - `company.googleMapsCid` is the Google Business Profile id: it gives the stable Maps link used in the structured data and in the llms files.
-- Address policy: the site names the town only (Capannori, LU). The Capannori premises are a storehouse, not open to the public, so no street address anywhere. The legal seat (Montecarlo) appears only in the footer legal line with the VAT number.
+- Address policy: visible texts say "in provincia di Lucca"; only the structured data keeps the town (Capannori, as on the Google profile). The Capannori premises are a storehouse, not open to the public, so no street address anywhere. The legal seat (Montecarlo) appears only in the footer legal line with the VAT number.
 - Update `company.rating` when the Google rating or review count changes.
 
 ## Design
 
 The look comes from the Claude Design system "Cangu Edil" (logo, colours and fonts of the company's quote paper).
 `src/styles/tokens.css` holds its tokens and the self-hosted fonts (`public/fonts/`: Archivo cut to weight 800, Public Sans 400–700, latin subset, with size-matched local fallbacks so the text does not move when the fonts load), `src/styles/components.css` its `ce-` component classes, `src/styles/site.css` the page layout, the "sopralluogo in 3 passi" form and the phone action bar.
+- Service pages (`/tetti-e-facciate/`, `/piscine/` …) are built by `src/pages/[servizio].astro`, one per file in `src/content/servizi/` (the file name is the address). They are the same six areas as the cards around the house; each card points to its page with `page`. Each file holds the page's title, description, what the work includes and three FAQ; the shared texts are under `servicePage` in `homepage.json`. Each page adds `Service` and `BreadcrumbList` to the JSON-LD graph and its own `FAQPage`. Write only facts already on the site or confirmed by the company: no prices, timings or guarantees.

@@ -1,0 +1,29 @@
+{
+  "title": "Nuove costruzioni in provincia di Lucca · Cangu Edil",
+  "description": "Case e ampliamenti in provincia di Lucca e in Toscana, dalle fondamenta al tetto: scavi, demolizioni, fognature e allacci, con progetto e pratiche se servono.",
+  "serviceType": "Costruzione di edifici residenziali",
+  "h1": "Nuove costruzioni, dalle fondamenta al tetto",
+  "intro": "Partiamo da un terreno vuoto e ti consegniamo la casa finita: scavi, fondamenta, muri, tetto e finiture.",
+  "includesTitle": "Cosa comprende una nuova costruzione",
+  "includes": [
+    "Case e ampliamenti",
+    "Scavi",
+    "Demolizioni",
+    "Fognature e allacci"
+  ],
+  "faqTitle": "Domande sulle nuove costruzioni",
+  "faq": [
+    {
+      "question": "Vi occupate anche di scavo e fondamenta?",
+      "answer": "Sì, seguiamo il cantiere dallo scavo fino alla consegna."
+    },
+    {
+      "question": "E il progetto e le pratiche?",
+      "answer": "Se servono, lavoriamo con geometri di fiducia."
+    },
+    {
+      "question": "Quanto costa costruire una casa?",
+      "answer": "Dipende da progetto, terreno e materiali. Veniamo a vedere il lavoro gratuitamente e ti prepariamo un preventivo scritto, voce per voce."
+    }
+  ]
+}

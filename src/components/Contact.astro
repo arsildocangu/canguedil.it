@@ -13,15 +13,16 @@ const { data, company: c } = Astro.props;
       <h2 class="ce-h2" id="contatti-titolo">{data.title}</h2>
       <p class="ce-lead">{data.lead}</p>
       <div class="ce-contact__actions" style="margin-top: var(--space-4)">
-        <a class="ce-btn ce-btn--primary" href={`tel:${c.phoneHref}`}><span set:html={icons.phone} />Chiama</a>
-        <a class="ce-btn ce-btn--secondary" href={`https://wa.me/${c.whatsappNumber}`} target="_blank" rel="noopener"><span set:html={icons.whatsapp} />WhatsApp</a>
+        <!-- One invitation, as everywhere on the page: the request form sends on WhatsApp or by email; calling stays apart -->
+        <a class="ce-btn ce-btn--primary" href="#sopralluogo"><span set:html={icons.clipboard} />Chiedi un sopralluogo</a>
+        <a class="ce-btn ce-btn--secondary" href={`tel:${c.phoneHref}`}><span set:html={icons.phone} />Chiama</a>
       </div>
     </div>
     <div class="ce-contact ce-rise">
       <div class="ce-contact__row"><span class="ce-caps">Telefono e WhatsApp</span><a class="ce-contact__value" href={`tel:${c.phoneHref}`}>{c.phone}</a></div>
       <div class="ce-contact__row"><span class="ce-caps">Email</span><a class="ce-contact__value" href={`mailto:${c.email}`}>{c.email}</a></div>
       <div class="ce-contact__row"><span class="ce-caps">Orari</span><span>{c.hours.join(' · ')}</span></div>
-      <div class="ce-contact__row"><span class="ce-caps">Dove lavoriamo</span><span>In tutta la {c.area} e, quando serve, anche fuori regione</span></div>
+      <div class="ce-contact__row"><span class="ce-caps">Dove lavoriamo</span><span>Principalmente in {c.area}</span></div>
     </div>
   </div>
 </section>
