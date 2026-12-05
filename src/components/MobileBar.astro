@@ -1,12 +1,15 @@
 ---
 // Phones: two actions only. Calling stays apart; "Chiedi un sopralluogo" goes to the request form,
 // which sends the message on WhatsApp or by email.
+// "Chiama" is always there. "Chiedi un sopralluogo" joins it only once the opening's own button has scrolled away,
+// so the two are never on screen together (main.ts). Without JavaScript both are always shown.
 import { icons } from '../lib/icons';
 interface Props { phoneHref: string }
 const { phoneHref } = Astro.props;
 ---
 
-<nav class="ce-mobilebar" aria-label="Contatti rapidi">
+<noscript><style>.ce-mobilebar.is-cta-hidden .is-primary { display: flex; }</style></noscript>
+<nav class="ce-mobilebar is-cta-hidden" aria-label="Contatti rapidi" data-mobilebar>
   <a href={`tel:${phoneHref}`}><span set:html={icons.phone} />Chiama</a>
   <a class="is-primary" href="#sopralluogo"><span set:html={icons.clipboard} />Chiedi un sopralluogo</a>
 </nav>
