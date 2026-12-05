@@ -53,8 +53,10 @@ const site = defineCollection({
       title: z.string(),
       lead: z.string(),
       items: z.array(z.object({ icon, title: z.string(), text: z.string().max(200) })).length(6),
-      // The one button under the house, with the line next to it
-      ask: z.object({ text: z.string().max(140), cta: z.string() }),
+      // "Altro lavoro": the seventh choice on the house, for everything else
+      other: z.object({ title: z.string(), text: z.string().max(160) }),
+      // The one button under the house
+      ask: z.object({ cta: z.string() }),
       // The house: its six build phases ("dalla A alla Z") and the hint shown before a job is chosen
       az: z.object({
         alt: z.string(),
@@ -75,7 +77,18 @@ const site = defineCollection({
       title: z.string(),
       lead: z.string(),
       points: z.array(z.string()).max(4),
-      work: z.array(z.object({ icon, label: z.string() })).min(3),
+      // The request: one message, with the job (chosen on the house or here), place, timing and name
+      form: z.object({
+        work: z.string(),
+        workNone: z.string(),
+        message: z.string(),
+        messageHint: z.string(),
+        place: z.string(),
+        placeExample: z.string(),
+        when: z.string(),
+        name: z.string(),
+        optional: z.string()
+      }),
       when: z.array(z.string()).min(2)
     }),
 

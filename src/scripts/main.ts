@@ -49,61 +49,56 @@ if (!reduced && 'IntersectionObserver' in window) {
 // Servizi: the house with the six jobs around it
 house();
 
-// Sopralluogo in 3 passi → WhatsApp or email with the message already written
-const form = document.querySelector<HTMLFormElement>('[data-wizard]');
-if (form) {
-  const steps = Array.from(form.querySelectorAll<HTMLFieldSetElement>('fieldset[data-step]'));
-  const bars = Array.from(form.querySelectorAll<HTMLLIElement>('.ce-wizard__progress li'));
-  const summary = form.querySelector<HTMLElement>('[data-summary]');
-  let current = 0;
+// Sopralluogo: one request message, opened in WhatsApp or in the email app, ready to send
+const request = document.querySelector<HTMLFormElement>('[data-request]');
+if (request) {
+  const field = (name: string) => (request.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null)?.value.trim() ?? '';
+  const workSelect = request.querySelector<HTMLSelectElement>('select[name="lavoro"]');
 
-  const value = (name: string) => (form.elements.namedItem(name) as RadioNodeList | HTMLInputElement | null)?.value?.trim() ?? '';
-
-  const show = (index: number, focus = true) => {
-    current = Math.max(0, Math.min(steps.length - 1, index));
-    steps.forEach((s, i) => s.classList.toggle('is-current', i === current));
-    bars.forEach((b, i) => b.classList.toggle('is-done', i <= current));
-    if (summary) summary.textContent = `Lavoro: ${value('lavoro') || '—'} · Quando: ${value('quando') || '—'}`;
-    if (focus) steps[current]?.querySelector<HTMLElement>('input')?.focus({ preventScroll: true });
-  };
-
-  form.addEventListener('change', (event) => {
-    const input = event.target as HTMLInputElement;
-    if (input.type === 'radio') window.setTimeout(() => show(current + 1), 180);
-  });
-  form.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('click', () => show(current - 1)));
-
-  form.addEventListener('submit', (event) => {
+  request.addEventListener('submit', (event) => {
     event.preventDefault();
-    const work = value('lavoro') || 'un lavoro';
+    const work = field('lavoro'), text = field('messaggio'), place = field('comune'), when = field('quando'), name = field('nome');
     const viaEmail = (event.submitter as HTMLButtonElement | null)?.value === 'email';
     if (viaEmail) {
-      const lines = ['Buongiorno,', '', `vorrei un sopralluogo per: ${work}.`];
-      if (value('quando')) lines.push(`Quando: ${value('quando').toLowerCase()}.`);
-      if (value('comune')) lines.push(`Zona: ${value('comune')}.`);
-      lines.push('', value('nome') ? `Grazie, ${value('nome')}` : 'Grazie', '', 'Messaggio dal sito canguedil.it');
-      const subject = `Richiesta di sopralluogo: ${work}${value('comune') ? `, ${value('comune')}` : ''}`;
-      window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+      const lines = ['Buongiorno,', '', `vorrei un sopralluogo${work ? ` per: ${work}` : ''}.`];
+      if (text) lines.push('', text);
+      lines.push('');
+      if (place) lines.push(`Zona: ${place}.`);
+      if (when) lines.push(`Quando: ${when.toLowerCase()}.`);
+      lines.push('', name ? `Grazie, ${name}` : 'Grazie', '', 'Messaggio dal sito canguedil.it');
+      const subject = `Richiesta di sopralluogo${work ? `: ${work}` : ''}${place ? `, ${place}` : ''}`;
+      window.location.href = `mailto:${request.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
       return;
     }
-    const parts = [`Ciao Cangu Edil, vorrei un sopralluogo per: ${work}.`];
-    if (value('quando')) parts.push(`Quando: ${value('quando').toLowerCase()}.`);
-    if (value('comune')) parts.push(`Zona: ${value('comune')}.`);
-    if (value('nome')) parts.push(`Sono ${value('nome')}.`);
-    const url = `https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(parts.join(' '))}`;
-    window.open(url, '_blank', 'noopener');
+    const lines = [`Ciao Cangu Edil, vorrei un sopralluogo${work ? ` per: ${work}` : ''}.`];
+    if (text) lines.push(text);
+    const facts = [place && `Zona: ${place}.`, when && `Quando: ${when.toLowerCase()}.`, name && `Sono ${name}.`].filter(Boolean);
+    if (facts.length) lines.push(facts.join(' '));
+    window.open(`https://wa.me/${request.dataset.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
   });
 
-  // A job chosen on the house in Servizi arrives already selected: the form opens at step 2
+  // A job chosen on the house in Servizi arrives already selected
   document.addEventListener('ce:preselect', (event) => {
     const work = (event as CustomEvent<string>).detail;
-    const radio = form.querySelector<HTMLInputElement>(`input[name="lavoro"][data-icon="${work}"]`);
-    if (!radio) return;
-    radio.checked = true;
-    show(1, false);
+    if (!workSelect || !Array.from(workSelect.options).some((o) => o.value === work)) return;
+    workSelect.value = work;
+    workSelect.classList.remove('is-preset');
+    void workSelect.offsetWidth;
+    workSelect.classList.add('is-preset');
   });
 
-  show(0, false);
+  // Every "Chiedi un sopralluogo" goes straight to the form; on a computer the cursor waits in the description
+  document.querySelectorAll<HTMLAnchorElement>('a[href="#sopralluogo"]').forEach((link) =>
+    link.addEventListener('click', (event) => {
+      if (link.getAttribute('href') !== '#sopralluogo') return;   // the header button calls on phones
+      event.preventDefault();
+      request.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+      history.replaceState(null, '', '#sopralluogo');
+      if (window.matchMedia('(pointer: fine)').matches) {
+        window.setTimeout(() => request.querySelector<HTMLTextAreaElement>('textarea')?.focus({ preventScroll: true }), reduced ? 0 : 700);
+      }
+    })
+  );
 }
 
 // Theme switch in the footer: Automatico follows the device, Chiaro and Scuro are remembered on this device

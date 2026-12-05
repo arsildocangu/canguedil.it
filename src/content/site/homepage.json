@@ -55,7 +55,8 @@
       { "icon": "stone", "title": "Lavori in pietra", "text": "Muri, facciate, rivestimenti e pavimentazioni in pietra." },
       { "icon": "floor", "title": "Pavimenti interni ed esterni", "text": "Posa di gres, marmo, pietra, parquet e resine, in casa e all'aperto." }
     ],
-    "ask": { "text": "Facciamo anche riparazioni e manutenzioni: chiedi pure.", "cta": "Chiedi un sopralluogo" },
+    "other": { "title": "Altro lavoro", "text": "Riparazioni, manutenzioni e tutto quello che non vedi qui: raccontacelo." },
+    "ask": { "cta": "Chiedi un sopralluogo" },
     "az": {
       "alt": "Disegno di una casa che si costruisce: scavo e fondamenta, muri e ponteggio, tetto, impianti e finiture, pavimenti, esterni con muro in pietra e piscina",
       "phases": [
@@ -85,20 +86,23 @@
 
   "steps": {
     "label": "Sopralluogo",
-    "title": "Raccontaci il lavoro in tre passi",
-    "lead": "Alla fine si apre WhatsApp o l'email con il messaggio già scritto: basta premere invia.",
+    "title": "Raccontaci il lavoro",
+    "lead": "Scrivi due righe su cosa ti serve: alla fine si apre WhatsApp o l'email con il messaggio pronto da inviare.",
     "points": [
       "Sopralluogo e preventivo gratuiti",
       "Rispondiamo in giornata, al telefono, su WhatsApp o per email"
     ],
-    "work": [
-      { "icon": "roof", "label": "Tetto o facciata" },
-      { "icon": "renovation", "label": "Ristrutturazione" },
-      { "icon": "house", "label": "Nuova costruzione" },
-      { "icon": "pool", "label": "Piscina" },
-      { "icon": "stone", "label": "Pietra o pavimenti" },
-      { "icon": "other", "label": "Altro" }
-    ],
+    "form": {
+      "work": "Lavoro",
+      "workNone": "Scegli il lavoro",
+      "message": "Descrivi il lavoro",
+      "messageHint": "Cosa c'è da fare, com'è la casa o il locale, eventuali problemi.",
+      "place": "Comune",
+      "placeExample": "Es. Lucca",
+      "when": "Quando vorresti iniziare",
+      "name": "Il tuo nome",
+      "optional": "facoltativo"
+    },
     "when": ["Il prima possibile", "Entro 3 mesi", "Sto valutando"]
   },
 
