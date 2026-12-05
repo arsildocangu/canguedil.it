@@ -119,7 +119,8 @@ const schema = { '@context': 'https://schema.org', '@graph': [business, website,
   <title>{site.title}</title>
   <meta name="description" content={site.description} />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-  <meta name="theme-color" content={site.themeColor} />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content={site.themeColor} media="(prefers-color-scheme: dark)" />
   <meta name="format-detection" content="telephone=no" />
   <link rel="canonical" href={site.canonical} />
   <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />

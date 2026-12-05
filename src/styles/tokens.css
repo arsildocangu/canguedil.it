@@ -83,6 +83,18 @@
   --radius-pill: 999px;
   --font-display: "Archivo", "Archivo Fallback", "Arial Black", system-ui, sans-serif;
   --font-body: "Public Sans", "Public Sans Fallback", "Segoe UI", system-ui, sans-serif;
+  /* opening section: white paper in the light theme, blu notte in the evening theme */
+  --hero-bg: #ffffff;
+  --hero-ink: #1b2030;
+  --hero-muted: #5f6678;
+  --hero-mark: #141f5c;
+  --hero-fig-1: #141f5c;
+  --hero-fig-2: #6f80b8;
+  --hero-stars: #16216b;
+  --hero-btn-bg: #16216b;
+  --hero-btn-ink: #ffffff;
+  --hero-btn-hover-bg: #141f5c;
+  --hero-btn-hover-ink: #ffffff;
   /* line drawings (iso.ts, cantiere.ts): lines, the three faces, ground and glass */
   --draw-line: #141f5c;
   --draw-top: #ffffff;
@@ -119,6 +131,17 @@
     --draw-l: #0f163f;
     --draw-ground: #10173f;
     --draw-glass: #2b3d86;
+    --hero-bg: #080c24;
+    --hero-ink: #ffffff;
+    --hero-muted: #c9d4ef;
+    --hero-mark: #ffffff;
+    --hero-fig-1: #ffffff;
+    --hero-fig-2: #c9d4ef;
+    --hero-stars: #9cb8ea;
+    --hero-btn-bg: #ffffff;
+    --hero-btn-ink: #080c24;
+    --hero-btn-hover-bg: #9cb8ea;
+    --hero-btn-hover-ink: #080c24;
     color-scheme: dark;
   }
 }
@@ -147,5 +170,16 @@
   --draw-l: #0f163f;
   --draw-ground: #10173f;
   --draw-glass: #2b3d86;
+  --hero-bg: #080c24;
+  --hero-ink: #ffffff;
+  --hero-muted: #c9d4ef;
+  --hero-mark: #ffffff;
+  --hero-fig-1: #ffffff;
+  --hero-fig-2: #c9d4ef;
+  --hero-stars: #9cb8ea;
+  --hero-btn-bg: #ffffff;
+  --hero-btn-ink: #080c24;
+  --hero-btn-hover-bg: #9cb8ea;
+  --hero-btn-hover-ink: #080c24;
   color-scheme: dark;
 }

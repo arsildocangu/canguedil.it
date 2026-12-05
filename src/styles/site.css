@@ -285,3 +285,14 @@ a.ce-service:hover { transform: translateY(-3px); }
 .ce-social__text { color: var(--ink-muted); max-width: 46ch; }
 .ce-social .ce-btn { justify-self: start; margin-top: var(--space-2); }
 .ce-social:hover .ce-btn--secondary { background: var(--azzurro-chiaro); }
+
+/* Opening section: its own tokens (tokens.css), white in the light theme and blu notte in the evening theme */
+.ce-hero-band { background: var(--hero-bg); color: var(--hero-ink); }
+.ce-hero-band .ce-btn--primary { background: var(--hero-btn-bg); color: var(--hero-btn-ink); }
+.ce-hero-band .ce-btn--primary:hover { background: var(--hero-btn-hover-bg); color: var(--hero-btn-hover-ink); }
+/* the build intro's figures and crane follow the same tokens (their colours are written in HeroMark.astro) */
+.ce-hero__mark [fill="#ffffff"] { fill: var(--hero-fig-1); }
+.ce-hero__mark [stroke="#ffffff"] { stroke: var(--hero-fig-1); }
+.ce-hero__mark [fill="#c9d4ef"] { fill: var(--hero-fig-2); }
+.ce-hero__mark [stroke="#c9d4ef"] { stroke: var(--hero-fig-2); }
+.ce-hero__mark [style*="fill:var(--notte)"] { fill: var(--hero-bg) !important; }
