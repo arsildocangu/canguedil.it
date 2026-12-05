@@ -1,32 +1,37 @@
 ---
+// Recensioni e foto: Google (reviews and job photos) and Instagram, side by side. No embeds, no external scripts.
 import type { CollectionEntry } from 'astro:content';
 import { icons } from '../lib/icons';
-import InstagramCard from './InstagramCard.astro';
 type Site = CollectionEntry<'site'>['data'];
 interface Props { data: Site['reviews']; company: Site['company'] }
 const { data, company } = Astro.props;
+// Stars only, no numbers: the card leads to the reviews themselves
+const stars = Math.round(Number(company.rating.value.replace(',', '.')));
 ---
 
 <section class="ce-section" id="recensioni" aria-labelledby="recensioni-titolo">
   <div class="ce-wrap">
-    <div class="ce-reviews">
-    <div class="ce-google ce-rise">
-      <div class="ce-google__score">
-        <span class="ce-label" id="recensioni-titolo">{data.label}</span>
-        <p class="ce-google__rating">
-          <b data-count={company.rating.value}>{company.rating.value}</b>
-          <span class="ce-stars" role="img" aria-label="5 stelle su 5"><Fragment set:html={icons.star.repeat(5)} /></span>
-        </p>
-        <p class="ce-google__count">{company.rating.count} recensioni su Google. {data.text}</p>
-        <a class="ce-btn ce-btn--primary" href={company.googleMapsUrl} target="_blank" rel="noopener">{data.cta}</a>
-      </div>
-      <a class="ce-google__panel" href={company.googleMapsUrl} target="_blank" rel="noopener">
-        <strong>{data.panelTitle}</strong>
-        <span>{data.panelText}</span>
-        <em>{data.panelCta}</em>
+    <span class="ce-label ce-rise" id="recensioni-titolo">{data.label}</span>
+    <div class="ce-social-grid">
+      <a class="ce-social ce-rise" href={company.googleMapsUrl} target="_blank" rel="noopener">
+        <span class="ce-social__head">
+          <span class="ce-social__icon" set:html={icons.pin} />
+          <span class="ce-caps">Google Maps</span>
+        </span>
+        <strong class="ce-social__title">{data.google.title}</strong>
+        <span class="ce-stars" role="img" aria-label={`${stars} stelle su 5`}><Fragment set:html={icons.star.repeat(stars)} /></span>
+        <span class="ce-social__text">{data.google.text}</span>
+        <span class="ce-btn ce-btn--secondary">{data.google.cta}</span>
       </a>
-    </div>
-    <InstagramCard url={company.instagramUrl} handle={company.instagramHandle} title={data.instagram.title} text={data.instagram.text} cta={data.instagram.cta} />
+      <a class="ce-social ce-rise" href={company.instagramUrl} target="_blank" rel="noopener">
+        <span class="ce-social__head">
+          <span class="ce-social__icon" set:html={icons.instagram} />
+          <span class="ce-caps">Instagram · {company.instagramHandle}</span>
+        </span>
+        <strong class="ce-social__title">{data.instagram.title}</strong>
+        <span class="ce-social__text">{data.instagram.text}</span>
+        <span class="ce-btn ce-btn--secondary">{data.instagram.cta}</span>
+      </a>
     </div>
   </div>
 </section>

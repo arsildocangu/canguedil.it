@@ -33,8 +33,8 @@ img { max-width: 100%; }
 .ce-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
 @media (max-width: 960px) { .ce-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); } }
 @media (max-width: 620px) { .ce-grid-3 { grid-template-columns: 1fr; gap: var(--space-4); } }
-.ce-service { transition: transform .2s ease, border-color .2s ease; }
-.ce-service:hover { transform: translateY(-3px); }
+a.ce-service { transition: transform .2s ease, border-color .2s ease; }
+a.ce-service:hover { transform: translateY(-3px); }
 .ce-about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-7); align-items: start; }
 .ce-about p { margin: 0 0 var(--space-4); max-width: 60ch; }
 @media (max-width: 860px) { .ce-about { grid-template-columns: 1fr; } }
@@ -44,12 +44,6 @@ img { max-width: 100%; }
 .ce-contact__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 
 /* Google card without photos: a notte panel that opens the profile */
-.ce-reviews { display: grid; gap: var(--space-4); }
-.ce-google__panel { display: grid; align-content: end; gap: var(--space-3); min-height: 260px; padding: var(--space-6); background: var(--notte); color: var(--on-notte); text-decoration: none; position: relative; overflow: hidden; }
-.ce-google__panel strong { font-family: var(--font-display); font-weight: 800; font-size: 26px; line-height: 30px; position: relative; }
-.ce-google__panel span { color: var(--on-notte-muted); position: relative; max-width: 36ch; }
-.ce-google__panel em { font-style: normal; font-weight: 600; color: var(--azzurro); position: relative; }
-.ce-google__panel:hover em { text-decoration: underline; text-underline-offset: 4px; }
 
 /* Sopralluogo in 3 passi */
 .ce-steps { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: var(--space-7); align-items: start; }
@@ -101,7 +95,7 @@ img { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .ce-rise { transform: none; transition: none; }
-  .ce-service, .ce-service__go, .ce-choice span { transition: none; }
+  .ce-service, .ce-choice span { transition: none; }
 }
 
 /* On phones the bottom bar carries the actions: the header keeps only the lockup */
@@ -277,3 +271,17 @@ img { max-width: 100%; }
 .ce-theme button:hover { border-color: var(--azzurro); color: var(--on-notte); }
 .ce-theme button[aria-pressed="true"] { background: var(--on-notte); border-color: var(--on-notte); color: var(--notte); }
 .ce-theme button:focus-visible { outline: 2px solid var(--azzurro); outline-offset: 2px; }
+
+/* Recensioni: two cards of the same weight, Google (reviews and job photos) and Instagram. No numbers. */
+.ce-social-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
+@media (max-width: 760px) { .ce-social-grid { grid-template-columns: 1fr; gap: var(--space-4); } }
+.ce-social { display: grid; gap: var(--space-3); align-content: start; padding: var(--space-6); background: var(--carta); border: 1px solid var(--line); border-top: 3px solid var(--azzurro); color: var(--ink); text-decoration: none; transition: border-color .2s ease; }
+@media (max-width: 760px) { .ce-social { padding: var(--space-5); } }
+.ce-social:hover { border-color: var(--blu); }
+.ce-social__head { display: flex; align-items: center; gap: var(--space-3); }
+.ce-social__icon { display: grid; place-items: center; width: 48px; height: 48px; background: var(--azzurro-chiaro); color: var(--blu); flex: none; }
+.ce-social__icon svg { width: 24px; height: 24px; }
+.ce-social__title { font-family: var(--font-display); font-weight: 800; font-size: 24px; line-height: 30px; color: var(--ink); }
+.ce-social__text { color: var(--ink-muted); max-width: 46ch; }
+.ce-social .ce-btn { justify-self: start; margin-top: var(--space-2); }
+.ce-social:hover .ce-btn--secondary { background: var(--azzurro-chiaro); }

@@ -78,13 +78,10 @@ const site = defineCollection({
       when: z.array(z.string()).min(2)
     }),
 
+    // Two cards, no numbers: Google (reviews and job photos) and Instagram
     reviews: z.object({
       label: z.string(),
-      text: z.string(),
-      cta: z.string(),
-      panelTitle: z.string(),
-      panelText: z.string(),
-      panelCta: z.string(),
+      google: z.object({ title: z.string(), text: z.string().max(200), cta: z.string() }),
       instagram: z.object({ title: z.string(), text: z.string().max(200), cta: z.string() })
     }),
 

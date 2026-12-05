@@ -99,12 +99,12 @@
   },
 
   "reviews": {
-    "label": "Recensioni",
-    "text": "Leggi cosa dicono i clienti.",
-    "cta": "Leggi le recensioni",
-    "panelTitle": "Le foto dei nostri cantieri",
-    "panelText": "Ponteggi, tetti, fondazioni e piscine: le foto dei lavori sul nostro profilo Google.",
-    "panelCta": "Guarda le foto su Google Maps →",
+    "label": "Recensioni e foto",
+    "google": {
+      "title": "Cosa dicono di noi su Google",
+      "text": "Le recensioni dei clienti e le foto dei cantieri: ponteggi, tetti, fondazioni e piscine.",
+      "cta": "Leggi le recensioni"
+    },
     "instagram": {
       "title": "Galleria progetti",
       "text": "I nostri cantieri in Toscana, prima e dopo: tetti, lavori in pietra, piscine finite.",

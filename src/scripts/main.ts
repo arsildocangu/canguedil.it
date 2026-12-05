@@ -89,27 +89,6 @@ if (az && azSticky && getComputedStyle(azSticky).position === 'sticky') {
   update();
 }
 
-// Rating count-up when it comes into view (the final value is in the HTML)
-const rating = document.querySelector<HTMLElement>('[data-count]');
-if (rating && !reduced && 'IntersectionObserver' in window) {
-  const target = Number((rating.dataset.count ?? '').replace(',', '.'));
-  if (Number.isFinite(target)) {
-    const io = new IntersectionObserver((entries) => {
-      if (!entries.some((e) => e.isIntersecting)) return;
-      io.disconnect();
-      const start = performance.now();
-      const step = (now: number) => {
-        const t = Math.min(1, (now - start) / 900);
-        const eased = 1 - Math.pow(1 - t, 3);
-        rating.textContent = (target * eased).toFixed(1).replace('.', ',');
-        if (t < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    });
-    io.observe(rating);
-  }
-}
-
 // Sopralluogo in 3 passi → WhatsApp or email with the message already written
 const form = document.querySelector<HTMLFormElement>('[data-wizard]');
 if (form) {
@@ -154,17 +133,6 @@ if (form) {
     const url = `https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(parts.join(' '))}`;
     window.open(url, '_blank', 'noopener');
   });
-
-  // A service card preselects the matching work type
-  document.querySelectorAll<HTMLAnchorElement>('[data-work]').forEach((card) =>
-    card.addEventListener('click', () => {
-      const radio = form.querySelector<HTMLInputElement>(`input[name="lavoro"][data-icon="${card.dataset.work}"]`);
-      if (radio) {
-        radio.checked = true;
-        show(1, false);
-      }
-    })
-  );
 
   show(0, false);
 }
