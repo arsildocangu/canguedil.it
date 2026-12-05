@@ -54,7 +54,8 @@
       { "icon": "pool", "title": "Piscine", "text": "Piscine interrate e fuori terra: scavo, struttura, impermeabilizzazione, rivestimento e impianto di filtrazione." },
       { "icon": "stone", "title": "Lavori in pietra", "text": "Muri, facciate, rivestimenti e pavimentazioni in pietra naturale, nella tradizione toscana." },
       { "icon": "floor", "title": "Pavimenti interni ed esterni", "text": "Posa di gres, marmo, pietra, parquet e resine, in casa e all'aperto." }
-    ]
+    ],
+    "ask": { "text": "Non trovi il tuo lavoro? Facciamo anche riparazioni e manutenzioni: chiedi pure.", "cta": "Chiedi un sopralluogo" }
   },
 
   "steps": {

@@ -101,7 +101,7 @@ img { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .ce-rise { transform: none; transition: none; }
-  .ce-service, .ce-choice span { transition: none; }
+  .ce-service, .ce-service__go, .ce-choice span { transition: none; }
 }
 
 /* On phones the bottom bar carries the actions: the header keeps only the lockup */

@@ -15,12 +15,15 @@ const { data } = Astro.props;
     <div class="ce-grid-3">
       {data.items.map((s) => (
         <a class="ce-service ce-rise" href="#sopralluogo" data-work={s.icon === "floor" ? "stone" : s.icon}>
-          <span class="ce-service__icon" set:html={icons[s.icon]} />
+          <span class="ce-service__top"><span class="ce-service__icon" set:html={icons[s.icon]} /><span class="ce-service__go" set:html={icons.arrow} /></span>
           <h3 class="ce-h3">{s.title}</h3>
           <p>{s.text}</p>
-          <span class="ce-service__more">Chiedi un sopralluogo</span>
         </a>
       ))}
+    </div>
+    <div class="ce-services__ask ce-rise">
+      <p>{data.ask.text}</p>
+      <a class="ce-btn ce-btn--primary" href="#sopralluogo">{data.ask.cta}</a>
     </div>
   </div>
 </section>

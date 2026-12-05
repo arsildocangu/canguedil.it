@@ -52,7 +52,9 @@ const site = defineCollection({
       label: z.string(),
       title: z.string(),
       lead: z.string(),
-      items: z.array(z.object({ icon, title: z.string(), text: z.string().max(200) })).length(6)
+      items: z.array(z.object({ icon, title: z.string(), text: z.string().max(200) })).length(6),
+      // One call to action under the cards (the cards themselves are links)
+      ask: z.object({ text: z.string().max(140), cta: z.string() })
     }),
 
     steps: z.object({

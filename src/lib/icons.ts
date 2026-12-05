@@ -15,6 +15,7 @@ export const icons = {
   phone: `<svg viewBox="0 0 24 24" ${stroke} aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>`,
   clipboard: `<svg viewBox="0 0 24 24" ${stroke} stroke-linecap="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17"/><path d="M9 4V2.8h6V4M8.5 10h7M8.5 14h7M8.5 18h4"/></svg>`,
   instagram: `<svg viewBox="0 0 24 24" ${stroke} aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg>`,
+  arrow: `<svg viewBox="0 0 24 24" ${stroke} aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>`,
   mail: `<svg viewBox="0 0 24 24" ${stroke} aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg>`,
   pin: `<svg viewBox="0 0 24 24" ${stroke} aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`,
   star: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>`,

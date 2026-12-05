@@ -121,10 +121,13 @@
 .ce-service { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5); background: var(--carta); border: 1px solid var(--line); border-top: 3px solid var(--azzurro); color: inherit; text-decoration: none; }
 .ce-service__icon { width: 36px; height: 36px; color: var(--blu); }
 .ce-service p { margin: 0; flex: 1; color: var(--ink-muted); font-size: 15px; line-height: 22px; }
-/* The card is the link; its call to action reads as a small outlined button (a chip), not as a text link */
-.ce-service__more { align-self: flex-start; display: inline-flex; align-items: center; min-height: 36px; padding: 6px var(--space-3); border: 1.5px solid var(--blu); border-radius: var(--radius-s); color: var(--blu); font-weight: 600; font-size: 15px; line-height: 20px; transition: background-color .15s ease, color .15s ease; }
 .ce-service:hover { border-color: var(--field-border); border-top-color: var(--blu); }
-.ce-service:hover .ce-service__more { background: var(--blu); color: var(--on-blu); }
+/* The whole card is the link: an arrow in the corner says so, one call to action sits under the grid */
+.ce-service__top { display: flex; align-items: flex-start; justify-content: space-between; }
+.ce-service__go { width: 22px; height: 22px; color: var(--blu); opacity: .55; transition: transform .2s ease, opacity .2s ease; }
+.ce-service:hover .ce-service__go { opacity: 1; transform: translateX(4px); }
+.ce-services__ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); margin-top: var(--space-7); padding-top: var(--space-5); border-top: 1px solid var(--line); }
+.ce-services__ask p { margin: 0; font-size: 17px; line-height: 26px; color: var(--ink); max-width: 52ch; }
 
 /* Project card */
 .ce-project { display: flex; flex-direction: column; gap: var(--space-3); color: inherit; text-decoration: none; }
