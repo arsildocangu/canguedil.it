@@ -64,7 +64,14 @@ if (form) {
     steps.forEach((s, i) => s.classList.toggle('is-current', i === current));
     bars.forEach((b, i) => b.classList.toggle('is-done', i <= current));
     if (summary) summary.textContent = `Lavoro: ${value('lavoro') || '—'} · Quando: ${value('quando') || '—'}`;
-    if (focus) steps[current]?.querySelector<HTMLElement>('input')?.focus({ preventScroll: true });
+    if (focus) {
+      steps[current]?.querySelector<HTMLElement>('input')?.focus({ preventScroll: true });
+      // the new step is shorter than the last one: if its question ended up under the sticky header, bring the form back
+      const legend = steps[current]?.querySelector('legend');
+      if (legend && legend.getBoundingClientRect().top < (header?.getBoundingClientRect().bottom ?? 0)) {
+        form.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
+      }
+    }
   };
 
   form.addEventListener('change', (event) => {
