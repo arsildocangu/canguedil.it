@@ -1,5 +1,8 @@
 /* Page-level layout for canguedil.it. Components live in components.css (ce- classes, from the design system). */
-html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(88px + env(safe-area-inset-top, 0px)); -webkit-text-size-adjust: 100%; }
+/* the sticky header is 84px tall, 78px up to 760px, 62px up to 520px: what a link scrolls to stops 4px under it at every width */
+@media (max-width: 760px) { html { scroll-padding-top: calc(82px + env(safe-area-inset-top, 0px)); } }
+@media (max-width: 520px) { html { scroll-padding-top: calc(66px + env(safe-area-inset-top, 0px)); } }
 body { margin: 0; overflow-x: hidden; }
 img { max-width: 100%; }
 .ce-wrap { width: 100%; max-width: 1200px; margin-inline: auto; padding-left: max(var(--space-5), env(safe-area-inset-left, 0px)); padding-right: max(var(--space-5), env(safe-area-inset-right, 0px)); }
