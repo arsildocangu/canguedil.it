@@ -71,7 +71,7 @@ const site = defineCollection({
         title: z.string(),
         groups: z.array(z.object({ title: z.string(), items: z.array(z.string()).min(2) })).min(3).max(8)
       }),
-      // Who we work for, with small drawings of the buildings (same order: condominio, negozio e uffici, capannone)
+      // Who we work for, with small drawings of the buildings (same order: condominio, negozio e uffici, edificio industriale)
       who: z.object({
         text: z.string(),
         buildings: z.array(z.object({ title: z.string(), text: z.string().optional() })).length(3)

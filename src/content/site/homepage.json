@@ -89,7 +89,7 @@
       "buildings": [
         { "title": "Condomini" },
         { "title": "Negozi e uffici" },
-        { "title": "Capannoni e fabbriche", "text": "Pavimenti e murature." }
+        { "title": "Edifici industriali" }
       ]
     }
   },
@@ -157,7 +157,7 @@
       { "question": "Fate anche piccoli lavori e manutenzioni?", "answer": "Sì: riparazioni di tetti, intonaci, impermeabilizzazioni, sostituzione di pavimenti e altri interventi di manutenzione." },
       { "question": "Da quanto tempo lavorate?", "answer": "Dal 2001. Cangu Edil è un'impresa edile familiare in provincia di Lucca." },
       { "question": "In quanto tempo rispondete?", "answer": "In giornata, al telefono, su WhatsApp o per email." },
-      { "question": "Lavorate anche per condomini e aziende?", "answer": "Sì: lavoriamo per privati, condomini, attività commerciali e aziende. Nei capannoni e nelle fabbriche facciamo pavimenti e murature." },
+      { "question": "Lavorate anche per condomini e aziende?", "answer": "Sì: lavoriamo per privati, condomini, negozi, uffici ed edifici industriali." },
       { "question": "Il ponteggio è compreso?", "answer": "Sì. Il ponteggio è nostro e lo montiamo noi, senza aspettare il noleggio." }
     ]
   },
