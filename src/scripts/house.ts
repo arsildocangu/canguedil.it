@@ -3,7 +3,7 @@
 // - Tapping a job (its card or its numbered pin) lights up its parts and rebuilds the main one;
 //   "Nuove costruzioni" rebuilds the whole house.
 // - The one button below opens the site-visit form with that job already chosen (event "ce:preselect").
-// With reduced motion the house stays finished and a job only lights up its part.
+// With reduced motion the house stays finished, every card shows its text (site.css) and a job only lights up its part.
 
 const sleep = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms));
 

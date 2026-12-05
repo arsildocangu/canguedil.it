@@ -216,11 +216,15 @@ a.ce-service:hover { transform: translateY(-3px); }
 .ce-pick__title button::after { content: ""; position: absolute; inset: 0; }   /* the whole card is the button */
 .ce-pick__title button:focus-visible { outline: none; }
 .ce-pick__text { grid-column: 1 / -1; margin: 0; font-size: 14px; line-height: 20px; color: var(--ink-muted); }
-/* with JavaScript the chosen job's text shows under the house, so the cards stay small */
-.js .ce-pick__text { display: none; }
+/* with JavaScript and motion allowed the chosen job's text shows under the house, so the cards stay small;
+   without JavaScript or with reduced motion every card shows its own text (and nothing repeats it under the house) */
+@media (prefers-reduced-motion: no-preference) { .js .ce-pick__text { display: none; } }
 .ce-house__caption, .ce-house__detail { display: none; }
-.js .ce-house__caption, .js .ce-house__detail { display: block; }
-.js .ce-house__detail:empty { display: none; }
+.js .ce-house__caption { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .ce-house__detail { display: block; }
+  .js .ce-house__detail:empty { display: none; }
+}
 .ce-house__facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4) var(--space-6); }
 .ce-house__facts li { display: flex; gap: var(--space-3); font-size: 15px; line-height: 22px; }
 .ce-house__facts span { display: inline-flex; width: 22px; height: 22px; flex: none; color: var(--blu); }
@@ -255,12 +259,15 @@ a.ce-service:hover { transform: translateY(-3px); }
   /* the two columns as tall as each other, cards of one height, so they line up in pairs (also with their texts, without JavaScript) */
   .ce-house__picks { align-self: stretch; grid-auto-rows: 1fr; }
   html:not(.js) .ce-pick { align-content: start; }   /* with their texts, the cards read from the top */
+  @media (prefers-reduced-motion: reduce) { .ce-pick { align-content: start; } }
   .ce-house__cta { margin-top: var(--space-3); }
 /* 320px phones: the number above the title, so the longest word ("Ristrutturazioni") has the card's whole width */
 @media (max-width: 360px) {
   .ce-pick { grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: start; gap: var(--space-1); padding: var(--space-2); }
   .ce-pick__n { width: 22px; height: 22px; font-size: 11px; }
   .ce-pick__title { font-size: 15px; line-height: 20px; }
+  /* card texts (no JavaScript, reduced motion): the longest word ("impermeabilizzazione") breaks inside the card */
+  .ce-pick__text { justify-self: stretch; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 8 4 4; overflow-wrap: break-word; }
 }
 }
 /* the caption changes while the house builds (hint, phase names, job names): where some of them take two lines,
