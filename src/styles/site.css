@@ -257,9 +257,14 @@ a.ce-service:hover { transform: translateY(-3px); }
 .ce-fx__walk .ce-fx__leg { transform-box: fill-box; transform-origin: 50% 0%; animation: ce-swing .5s ease-in-out infinite alternate; }
 .ce-fx__walk .ce-fx__leg--b { animation-direction: alternate-reverse; }
 @keyframes ce-swing { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
-.ce-fx__tread { stroke-dasharray: 4 4; animation: ce-tread .4s linear infinite; }
-.ce-fx__tread.is-stopped { animation: none; }
-@keyframes ce-tread { to { stroke-dashoffset: -8; } }
+.ce-fx .glass { fill: var(--draw-glass); }
+.ce-fx__q { font-family: var(--font-display); font-weight: 800; fill: var(--blu); }
+.ce-fx__arm { transform-box: fill-box; transform-origin: 0% 100%; }
+.ce-fx__dot { animation: ce-dot .9s ease-in-out infinite; }
+.ce-fx__dot:nth-child(3) { animation-delay: .15s; } .ce-fx__dot:nth-child(4) { animation-delay: .3s; }
+@keyframes ce-dot { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+/* the footer scene stands on the wave and reaches up over the section above */
+.ce-fx--footer { inset: auto 0 auto 0; width: 100%; overflow: hidden; }
 /* The row of bricks under the "Sopralluogo" title, like the bricks of the logo; the wheelbarrow lays it */
 .ce-bricks { display: block; height: 9px; width: min(100%, 420px); margin: var(--space-5) 0 var(--space-2); background: repeating-linear-gradient(90deg, var(--blu) 0 22px, transparent 22px 26px); }
 
