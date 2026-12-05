@@ -1,203 +1,158 @@
-// DOM Elements
-const header: HTMLElement | null = document.querySelector('.header');
-const menuToggle: HTMLButtonElement | null = document.querySelector('.menu-toggle');
-const navLinks: HTMLElement | null = document.querySelector('.nav-links');
-const backToTopBtn: HTMLButtonElement | null = document.querySelector('.back-to-top');
+// Small enhancements for canguedil.it. The page works without them.
+import { house } from './house';
 
-const setMenuState = (isOpen: boolean) => {
-    if (!menuToggle || !navLinks) {
-        return;
-    }
-
-    menuToggle.classList.toggle('active', isOpen);
-    navLinks.classList.toggle('active', isOpen);
-    menuToggle.setAttribute('aria-expanded', String(isOpen));
-    menuToggle.setAttribute('aria-label', isOpen ? 'Chiudi menu di navigazione' : 'Apri menu di navigazione');
-};
-
-const closeMenu = () => {
-    setMenuState(false);
-};
-
-if (menuToggle && navLinks) {
-    menuToggle.addEventListener('click', () => {
-        const isOpen = !menuToggle.classList.contains('active');
-        setMenuState(isOpen);
-    });
-
-    document.querySelectorAll('.nav-links a').forEach(link => {
-        link.addEventListener('click', closeMenu);
-    });
-
-    window.addEventListener('keydown', (event: KeyboardEvent) => {
-        if (event.key === 'Escape') {
-            closeMenu();
-        }
-    });
-
-    window.addEventListener('resize', () => {
-        if (window.innerWidth > 768) {
-            closeMenu();
-        }
-    }, { passive: true });
-
-    document.addEventListener('click', (event: MouseEvent) => {
-        const clickedInsideMenu = navLinks.contains(event.target as Node);
-        const clickedToggle = menuToggle.contains(event.target as Node);
-        if (!clickedInsideMenu && !clickedToggle) {
-            closeMenu();
-        }
-    });
-}
-
+// Header shadow once scrolled
+const header = document.querySelector<HTMLElement>('[data-header]');
+const heroMark = document.querySelector<SVGElement>('.ce-hero__mark');
+const heroCta = document.querySelector<HTMLElement>('[data-hero-cta]');
 const onScroll = () => {
-    const scrollPosition = window.scrollY || window.pageYOffset;
-
-    if (header) {
-        header.classList.toggle('scrolled', scrollPosition > 40);
-    }
-
-    if (backToTopBtn) {
-        backToTopBtn.classList.toggle('show', scrollPosition > 500);
-    }
+  if (!header) return;
+  header.classList.toggle('is-scrolled', window.scrollY > 24);
+  // The header's small mark appears once the hero's big logo has scrolled away
+  if (heroMark) header.classList.toggle('is-over-hero', heroMark.getBoundingClientRect().bottom > header.offsetHeight);
+  // Its button rises in once the hero's own "Chiedi un sopralluogo" has scrolled away (no hero button: always shown)
+  header.classList.toggle('is-cta-hidden', !!heroCta && heroCta.getBoundingClientRect().bottom > header.offsetHeight);
 };
-
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
-if (backToTopBtn) {
-    backToTopBtn.addEventListener('click', () => {
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
-    });
-}
+// On phones the header button calls instead of scrolling
+const headerCta = document.querySelector<HTMLAnchorElement>('[data-short-href]');
+const phoneQuery = window.matchMedia('(max-width: 520px)');
+const syncHeaderCta = () => {
+  if (!headerCta) return;
+  headerCta.href = phoneQuery.matches ? (headerCta.dataset.shortHref ?? '#sopralluogo') : '#sopralluogo';
+};
+phoneQuery.addEventListener('change', syncHeaderCta);
+syncHeaderCta();
 
-// Smooth scroll for in-page links
-document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener('click', (event: Event) => {
-        const targetId = anchor.getAttribute('href');
-        if (!targetId || targetId.length < 2) {
-            return;
+// Gentle rise of sections as they come into view (content is visible at rest)
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const risers = document.querySelectorAll<HTMLElement>('.ce-rise');
+if (!reduced && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-in');
+          io.unobserve(e.target);
         }
-
-        const targetElement = document.querySelector(targetId);
-        if (!targetElement) {
-            return;
-        }
-
-        event.preventDefault();
-        const headerHeight = header ? header.offsetHeight : 0;
-        const targetPosition = Math.max(
-            0,
-            targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight
-        );
-
-        window.scrollTo({
-            top: targetPosition,
-            behavior: 'smooth'
-        });
-    });
-});
-
-// Reveal animations on scroll
-const revealItems = document.querySelectorAll('.reveal');
-if ('IntersectionObserver' in window && revealItems.length > 0) {
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('active');
-            }
-        });
-    }, {
-        threshold: 0.15,
-        rootMargin: '0px 0px -50px 0px'
-    });
-
-    revealItems.forEach(item => {
-        revealObserver.observe(item);
-    });
+      }
+    },
+    { rootMargin: '0px 0px -8% 0px' }
+  );
+  risers.forEach((el) => io.observe(el));
 } else {
-    revealItems.forEach(item => {
-        item.classList.add('active');
-    });
+  risers.forEach((el) => el.classList.add('is-in'));
 }
 
-// Auto-elevate service cards on scroll
-const serviceCards = document.querySelectorAll('.service-card');
-if ('IntersectionObserver' in window && serviceCards.length > 0) {
-    const serviceCardObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            entry.target.classList.toggle('active', entry.isIntersecting);
-        });
-    }, {
-        threshold: 0.55,
-        rootMargin: '0px'
-    });
+// Servizi: the house with the six jobs around it
+house();
 
-    serviceCards.forEach(card => {
-        serviceCardObserver.observe(card);
-    });
-} else {
-    serviceCards.forEach(card => {
-        card.classList.add('active');
-    });
+// Sopralluogo: one request message, opened in WhatsApp or in the email app, ready to send
+const request = document.querySelector<HTMLFormElement>('[data-request]');
+if (request) {
+  const field = (name: string) => (request.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null)?.value.trim() ?? '';
+  const workSelect = request.querySelector<HTMLSelectElement>('select[name="lavoro"]');
+
+  request.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const work = field('lavoro'), text = field('messaggio'), place = field('comune'), when = field('quando'), name = field('nome');
+    const viaEmail = (event.submitter as HTMLButtonElement | null)?.value === 'email';
+    if (viaEmail) {
+      const lines = ['Buongiorno,', '', `vorrei un sopralluogo${work ? ` per: ${work}` : ''}.`];
+      if (text) lines.push('', text);
+      lines.push('');
+      if (place) lines.push(`Zona: ${place}.`);
+      if (when) lines.push(`Quando: ${when.toLowerCase()}.`);
+      lines.push('', name ? `Grazie, ${name}` : 'Grazie', '', 'Messaggio dal sito canguedil.it');
+      const subject = `Richiesta di sopralluogo${work ? `: ${work}` : ''}${place ? `, ${place}` : ''}`;
+      window.location.href = `mailto:${request.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+      return;
+    }
+    const lines = [`Ciao Cangu Edil, vorrei un sopralluogo${work ? ` per: ${work}` : ''}.`];
+    if (text) lines.push(text);
+    const facts = [place && `Zona: ${place}.`, when && `Quando: ${when.toLowerCase()}.`, name && `Sono ${name}.`].filter(Boolean);
+    if (facts.length) lines.push(facts.join(' '));
+    window.open(`https://wa.me/${request.dataset.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
+  });
+
+  // A job chosen on the house in Servizi arrives already selected
+  document.addEventListener('ce:preselect', (event) => {
+    const work = (event as CustomEvent<string>).detail;
+    if (!workSelect || !Array.from(workSelect.options).some((o) => o.value === work)) return;
+    workSelect.value = work;
+    workSelect.classList.remove('is-preset');
+    void workSelect.offsetWidth;
+    workSelect.classList.add('is-preset');
+  });
+
+  // A problem ("Infiltrazioni dal tetto") starts the description, unless the visitor already wrote their own;
+  // the cursor waits after it for the details
+  const chips = Array.from(request.querySelectorAll<HTMLButtonElement>('[data-problem]'));
+  const text = request.querySelector<HTMLTextAreaElement>('textarea');
+  chips.forEach((chip) => chip.addEventListener('click', () => {
+    if (!text) return;
+    const problem = chip.dataset.problem ?? '';
+    const mine = text.dataset.problem;
+    if (!text.value.trim() || (mine && text.value.trim() === `${mine}:`)) text.value = `${problem}: `;
+    text.dataset.problem = problem;
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+    text.focus({ preventScroll: true });
+    text.setSelectionRange(text.value.length, text.value.length);
+  }));
+
+  // Every "Chiedi un sopralluogo" goes straight to the form; on a computer the cursor waits in the description
+  document.querySelectorAll<HTMLAnchorElement>('a[href="#sopralluogo"]').forEach((link) =>
+    link.addEventListener('click', (event) => {
+      if (link.getAttribute('href') !== '#sopralluogo') return;   // the header button calls on phones
+      event.preventDefault();
+      const message = request.querySelector<HTMLTextAreaElement>('textarea');
+      request.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+      history.replaceState(null, '', '#sopralluogo');
+      if (window.matchMedia('(pointer: fine)').matches) {
+        window.setTimeout(() => { message?.focus({ preventScroll: true }); message?.setSelectionRange(message.value.length, message.value.length); }, reduced ? 0 : 700);
+      }
+    })
+  );
 }
 
-// Contact Form - Mailto Raffinato
-// Costruisce un'email precompilata con i dati del form
-const contactForm: HTMLFormElement | null = document.getElementById('contact-form') as HTMLFormElement | null;
-
-if (contactForm) {
-    contactForm.addEventListener('submit', (e: SubmitEvent) => {
-        e.preventDefault();
-
-        // Raccoglie i dati dal form
-        const nome = (document.getElementById('form-nome') as HTMLInputElement).value.trim();
-        const email = (document.getElementById('form-email') as HTMLInputElement).value.trim();
-        const telefono = (document.getElementById('form-telefono') as HTMLInputElement).value.trim();
-        const tipo = (document.getElementById('form-tipo') as HTMLSelectElement).value;
-        const messaggio = (document.getElementById('form-messaggio') as HTMLTextAreaElement).value.trim();
-
-        // Costruisce il subject
-        const subject = `Richiesta Preventivo: ${tipo} - ${nome}`;
-
-        // Costruisce il body dell'email in modo professionale
-        const body = `Gentile Cangu Edil,
-
-Vi contatto tramite il vostro sito web per richiedere un preventivo.
-
-═══════════════════════════════════
-📋 DETTAGLI RICHIESTA
-═══════════════════════════════════
-
-👤 Nome: ${nome}
-📧 Email: ${email}
-📞 Telefono: ${telefono}
-🔧 Tipo Intervento: ${tipo}
-
-═══════════════════════════════════
-📝 DESCRIZIONE PROGETTO
-═══════════════════════════════════
-
-${messaggio}
-
-═══════════════════════════════════
-
-Resto in attesa di un vostro cortese riscontro.
-
-Cordiali saluti,
-${nome}
-
----
-Messaggio inviato dal sito canguedil.it`;
-
-        // Codifica per URL
-        const mailtoUrl = `mailto:canguedil@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-        // Apre il client email
-        window.location.href = mailtoUrl;
-    });
+// Theme switch in the footer: Automatico follows the device, Chiaro and Scuro are remembered on this device
+const themeSwitch = document.querySelector<HTMLElement>('[data-theme-switch]');
+if (themeSwitch) {
+  const root = document.documentElement;
+  const buttons = Array.from(themeSwitch.querySelectorAll<HTMLButtonElement>('[data-set]'));
+  const sync = () => {
+    const current = root.dataset.theme ?? 'auto';
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.set === current)));
+  };
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const choice = b.dataset.set;
+      try {
+        if (choice === 'light' || choice === 'dark') localStorage.setItem('ce-theme', choice);
+        else localStorage.removeItem('ce-theme');
+      } catch { /* storage blocked: the choice lasts until the page closes */ }
+      if (choice === 'light' || choice === 'dark') root.dataset.theme = choice;
+      else delete root.dataset.theme;
+      sync();
+    })
+  );
+  themeSwitch.hidden = false;
+  sync();
 }
 
+// Crane, wheelbarrow and bulldozer on three section titles (once per visit).
+// Their code loads only when one of those sections comes near the screen, so the first view stays light.
+const cantiereSections = document.querySelectorAll('[data-cantiere]');
+if (cantiereSections.length && !reduced && 'IntersectionObserver' in window) {
+  const near = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      near.disconnect();
+      void import('./cantiere').then((m) => m.cantiere());
+    },
+    { rootMargin: '600px 0px' }
+  );
+  cantiereSections.forEach((section) => near.observe(section));
+}

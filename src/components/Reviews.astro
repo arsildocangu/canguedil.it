@@ -1,0 +1,37 @@
+---
+// Recensioni e foto: Google (reviews and job photos) and Instagram, side by side. No embeds, no external scripts.
+import type { CollectionEntry } from 'astro:content';
+import { icons } from '../lib/icons';
+type Site = CollectionEntry<'site'>['data'];
+interface Props { data: Site['reviews']; company: Site['company'] }
+const { data, company } = Astro.props;
+// Stars only, no numbers: the card leads to the reviews themselves
+const stars = Math.round(Number(company.rating.value.replace(',', '.')));
+---
+
+<section class="ce-section" id="recensioni" aria-labelledby="recensioni-titolo">
+  <div class="ce-wrap">
+    <span class="ce-label ce-rise" id="recensioni-titolo">{data.label}</span>
+    <div class="ce-social-grid">
+      <a class="ce-social ce-rise" href={company.googleMapsUrl} target="_blank" rel="noopener">
+        <span class="ce-social__head">
+          <span class="ce-social__icon" set:html={icons.pin} />
+          <span class="ce-caps">Google Maps</span>
+          <span class="ce-stars" role="img" aria-label={`${stars} stelle su 5`}><Fragment set:html={icons.star.repeat(stars)} /></span>
+        </span>
+        <strong class="ce-social__title">{data.google.title}</strong>
+        <span class="ce-social__text">{data.google.text}</span>
+        <span class="ce-btn ce-btn--secondary">{data.google.cta}</span>
+      </a>
+      <a class="ce-social ce-rise" href={company.instagramUrl} target="_blank" rel="noopener">
+        <span class="ce-social__head">
+          <span class="ce-social__icon" set:html={icons.instagram} />
+          <span class="ce-caps">Instagram · {company.instagramHandle}</span>
+        </span>
+        <strong class="ce-social__title">{data.instagram.title}</strong>
+        <span class="ce-social__text">{data.instagram.text}</span>
+        <span class="ce-btn ce-btn--secondary">{data.instagram.cta}</span>
+      </a>
+    </div>
+  </div>
+</section>

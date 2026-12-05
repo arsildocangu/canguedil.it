@@ -1,0 +1,126 @@
+---
+// Hero logo: the clean SVG mark plus the intro scene (crane, workers, wheelbarrow, slings).
+// The scene pieces (.x) are hidden unless the hero has .is-building (set once per visit in Hero.astro),
+// so without JS or with reduced motion only the finished logo shows. Generated from the approved prototype.
+---
+<svg class="ce-hero__mark" viewBox="0 0 1193 737" fill="currentColor" role="img" aria-label="Logo Cangu Edil" focusable="false">
+  <defs>
+    <clipPath id="ce-intro-stage">
+      <rect x="-140" y="-340" width="1600" height="1180"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#ce-intro-stage)">
+    <g class="x crane">
+      <rect x="1290" y="-272" width="52" height="997" fill="#9cb8ea"/>
+      <path d="M1296 -264L1336 -220L1296 -176L1336 -132L1296 -88L1336 -44L1296 0L1336 44L1296 88L1336 132L1296 176L1336 220L1296 264L1336 308L1296 352L1336 396L1296 440L1336 484L1296 528L1336 572L1296 616L1336 660L1296 704" fill="none" style="stroke:var(--notte)" stroke-width="6" stroke-linejoin="round"/>
+      <rect x="1262" y="700" width="108" height="25" fill="#ffffff"/>
+      <rect x="330" y="-304" width="1180" height="32" fill="#9cb8ea"/>
+      <path d="M338 -298L372 -278L406 -298L440 -278L474 -298L508 -278L542 -298L576 -278L610 -298L644 -278L678 -298L712 -278L746 -298L780 -278L814 -298L848 -278L882 -298L916 -278L950 -298L984 -278L1018 -298L1052 -278L1086 -298L1120 -278L1154 -298L1188 -278L1222 -298L1256 -278L1290 -298L1324 -278L1358 -298L1392 -278L1426 -298L1460 -278L1494 -298" fill="none" style="stroke:var(--notte)" stroke-width="5" stroke-linejoin="round"/>
+      <rect x="1226" y="-272" width="64" height="70" fill="#ffffff"/>
+      <rect x="1236" y="-262" width="34" height="30" style="fill:var(--notte)"/>
+      <rect x="539.6" y="-272" width="48" height="14" fill="#ffffff"/>
+      <path class="cable" d="M563.6 -258V-40" stroke="#ffffff" stroke-width="5"/>
+      <g class="hook">
+        <rect x="546.6" y="-42" width="34" height="24" fill="#ffffff"/>
+        <path d="M563.6 -18V-6" stroke="#ffffff" stroke-width="7"/>
+      </g>
+    </g>
+    <g class="logo">
+      <rect class="brick b1" x="3" y="658" width="146" height="67"/>
+      <rect class="brick b2" x="163" y="658" width="146" height="67"/>
+      <rect class="brick b3" x="83" y="582" width="146" height="67"/>
+      <rect class="brick b4" x="167" y="506" width="146" height="67"/>
+      <rect class="brick b5" x="887" y="658" width="146" height="67"/>
+      <rect class="brick b6" x="1047" y="658" width="146" height="67"/>
+      <rect class="brick b7" x="967" y="582" width="146" height="67"/>
+      <rect class="brick b8" x="887" y="506" width="146" height="67"/>
+      <rect class="post pl" x="343.4" y="179.9" width="61" height="545.1"/>
+      <rect class="post pr" x="809.6" y="174.3" width="61" height="550.7"/>
+      <path class="roof" d="M208.3 195.8 220.4 252.4 620.6 101.4 977 244.6 987.1 186 563.6 1 446.8 28.8 547.3 63.8Z"/>
+      <g class="mono">
+        <g class="ac">
+        <path d="M612.9 425.2C611.4 450.1 621.5 478.4 629.3 501.8C653.6 503.6 680.0 496.9 700.8 484.2C696.0 470.0 694.0 451.4 685.1 439.2C670.8 419.5 634.0 420.2 612.9 425.2Z M548.9 373.6C559.6 370.3 570.0 366.0 581.0 363.6C590.4 361.6 600.0 361.2 609.3 359.2C608.1 353.0 609.3 348.5 611.3 342.5C613.6 348.2 614.6 353.0 614.5 359.1C630.4 359.5 660.6 362.3 673.4 361.8C665.6 329.5 656.7 293.8 658.3 260.3C659.2 240.5 673.5 220.0 660.4 201.6C642.9 205.9 629.4 222.7 610.8 223.7C596.2 224.6 581.5 212.8 568.0 208.4C550.0 226.0 568.7 254.1 570.0 274.9C571.7 302.1 557.2 347.3 548.9 373.6Z"/>
+        <path d="M786.1 458.5C763.3 459.0 743.4 478.4 723.5 487.8C717.0 490.9 710.7 491.0 704.5 492.9C697.0 495.3 690.1 500.0 682.7 502.8C662.9 510.0 627.6 514.1 606.7 512.0C569.4 508.3 546.3 473.9 566.2 445.8C554.1 449.4 571.9 431.7 575.0 429.7C587.6 421.6 603.4 416.8 618.2 414.9C643.3 411.7 670.2 415.4 694.7 420.9C708.9 424.2 723.5 431.9 738.3 429.8C742.6 421.6 745.6 412.0 748.4 403.1C736.2 385.3 694.9 375.3 674.3 371.9C646.7 367.3 618.3 366.5 590.6 371.0C532.0 380.5 470.5 416.5 489.8 484.6C492.8 495.2 495.3 507.1 501.3 516.5C514.4 537.0 535.0 546.8 557.6 553.4C613.3 569.7 672.8 563.4 725.3 539.0C745.4 529.6 789.3 506.1 793.2 481.9C794.2 475.5 789.2 463.9 786.1 458.5Z"/>
+      </g>
+        <path class="rib rl" d="M477.8 667.4C478.5 687.5 460.2 702.7 461.2 722.5C480.8 723.8 495.9 707.2 506.7 692.7C531.1 659.9 556.5 609.0 561.0 568.0C550.0 559.0 536.0 556.6 523.7 549.8C514.1 544.4 506.1 537.0 496.2 532.2C476.8 554.3 465.4 600.9 444.6 629.0C434.9 642.1 418.3 653.6 420.2 671.6C440.8 670.3 458.6 650.7 477.8 667.4Z"/>
+        <path class="rib rr" d="M714.5 702.7C719.0 690.1 715.2 676.5 720.5 664.0C741.1 660.3 763.6 668.0 783.5 662.2C775.3 641.4 752.5 632.8 738.3 616.8C723.4 600.0 718.5 577.9 707.2 559.1C697.6 559.3 646.6 569.1 638.2 572.6C640.5 612.6 676.4 685.9 714.5 702.7Z"/>
+      </g>
+    </g>
+    <g class="x slings">
+      <path d="M563.6 -8L360 136.7M563.6 -8L800 104.3" fill="none" stroke="#c9d4ef" stroke-width="8" stroke-linecap="round"/>
+    </g>
+    <g class="x worker wl">
+      <g class="hop">
+        <g transform="scale(1.15 1.15)">
+          <g class="leg lb">
+            <rect x="-17" y="-92" width="17" height="80" rx="7" fill="#9cb8ea"/>
+            <rect x="-22" y="-18" width="28" height="18" rx="5" fill="#c9d4ef"/>
+          </g>
+          <g class="arm ab">
+            <rect x="-84" y="-238" width="160" height="160" fill="none"/>
+            <path d="M-4 -158 L-22 -112" stroke="#ffffff" stroke-width="17" stroke-linecap="round" fill="none"/>
+            <circle cx="-22" cy="-112" r="9" fill="#c9d4ef"/>
+          </g>
+          <g class="leg lf">
+            <rect x="1" y="-92" width="17" height="80" rx="7" fill="#9cb8ea"/>
+            <rect x="-1" y="-18" width="30" height="18" rx="5" fill="#c9d4ef"/>
+          </g>
+          <rect x="-27" y="-172" width="54" height="84" rx="16" fill="#ffffff"/>
+          <path d="M-23 -138H23V-82H-23Z" fill="#9cb8ea"/>
+          <path d="M-17 -138L-12 -170M17 -138L12 -170" stroke="#9cb8ea" stroke-width="6"/>
+          <path d="M-9 -122H9" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="3" cy="-196" r="22" fill="#c9d4ef"/>
+          <path d="M-21 -200A25 25 0 0 1 29 -200Z" fill="#ffffff"/>
+          <rect x="-24" y="-205" width="64" height="9" rx="4.5" fill="#ffffff"/>
+          <g class="arm af">
+            <rect x="-74" y="-238" width="160" height="160" fill="none"/>
+            <path d="M6 -158 L26 -112" stroke="#ffffff" stroke-width="17" stroke-linecap="round" fill="none"/>
+            <circle cx="26" cy="-112" r="9" fill="#c9d4ef"/>
+            <path d="M26 -112L40 -170" stroke="#9cb8ea" stroke-width="8" stroke-linecap="round"/>
+            <rect x="22" y="-186" width="40" height="17" rx="3" fill="#ffffff" transform="rotate(14 42 -178)"/>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g class="x worker wr">
+      <g class="hop">
+        <g transform="scale(-1.15 1.15)">
+          <g class="barrow">
+            <path d="M28 -106L80 -78" stroke="#9cb8ea" stroke-width="8" stroke-linecap="round"/>
+            <rect x="84" y="-94" width="38" height="18" fill="#9cb8ea"/>
+            <rect x="116" y="-90" width="34" height="15" fill="#9cb8ea"/>
+            <path d="M66 -80H176L158 -36H86Z" fill="#ffffff"/>
+            <path d="M86 -36L80 0" stroke="#9cb8ea" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="150" cy="-19" r="17" style="fill:var(--notte)" stroke="#9cb8ea" stroke-width="7"/>
+            <circle cx="150" cy="-19" r="5" fill="#9cb8ea"/>
+          </g>
+          <g class="leg lb">
+            <rect x="-17" y="-92" width="17" height="80" rx="7" fill="#9cb8ea"/>
+            <rect x="-22" y="-18" width="28" height="18" rx="5" fill="#c9d4ef"/>
+          </g>
+          <g class="arm ab">
+            <rect x="-84" y="-238" width="160" height="160" fill="none"/>
+            <path d="M-4 -158 L-22 -112" stroke="#ffffff" stroke-width="17" stroke-linecap="round" fill="none"/>
+            <circle cx="-22" cy="-112" r="9" fill="#c9d4ef"/>
+          </g>
+          <g class="leg lf">
+            <rect x="1" y="-92" width="17" height="80" rx="7" fill="#9cb8ea"/>
+            <rect x="-1" y="-18" width="30" height="18" rx="5" fill="#c9d4ef"/>
+          </g>
+          <rect x="-27" y="-172" width="54" height="84" rx="16" fill="#ffffff"/>
+          <path d="M-23 -138H23V-82H-23Z" fill="#9cb8ea"/>
+          <path d="M-17 -138L-12 -170M17 -138L12 -170" stroke="#9cb8ea" stroke-width="6"/>
+          <path d="M-9 -122H9" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="3" cy="-196" r="22" fill="#c9d4ef"/>
+          <path d="M-21 -200A25 25 0 0 1 29 -200Z" fill="#ffffff"/>
+          <rect x="-24" y="-205" width="64" height="9" rx="4.5" fill="#ffffff"/>
+          <g class="arm af">
+            <rect x="-74" y="-238" width="160" height="160" fill="none"/>
+            <path d="M6 -158 L26 -112" stroke="#ffffff" stroke-width="17" stroke-linecap="round" fill="none"/>
+            <circle cx="26" cy="-112" r="9" fill="#c9d4ef"/>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

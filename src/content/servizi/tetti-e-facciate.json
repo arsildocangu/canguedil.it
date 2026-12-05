@@ -1,0 +1,31 @@
+{
+  "title": "Tetti e facciate in provincia di Lucca · Cangu Edil",
+  "description": "Rifacimento e riparazione di tetti e facciate in provincia di Lucca e in Toscana: isolamento, grondaie, linee vita, cappotto e intonaci. Ponteggio nostro.",
+  "serviceType": "Rifacimento tetti e facciate",
+  "h1": "Tetti e facciate, con il nostro ponteggio",
+  "intro": "Rifacciamo e ripariamo tetti e facciate. Il ponteggio è nostro: lo montiamo noi, senza aspettare il noleggio.",
+  "includesTitle": "Lavori su tetti e facciate",
+  "includes": [
+    "Rifacimento e riparazione del tetto",
+    "Isolamento",
+    "Grondaie e lattoneria",
+    "Linee vita",
+    "Cappotto termico",
+    "Intonaci"
+  ],
+  "faqTitle": "Domande su tetti e facciate",
+  "faq": [
+    {
+      "question": "Quanto costa rifare un tetto?",
+      "answer": "Dipende da superficie, materiali e stato del tetto. Veniamo a vedere il lavoro gratuitamente e ti prepariamo un preventivo scritto, voce per voce."
+    },
+    {
+      "question": "Il ponteggio è compreso?",
+      "answer": "Sì: il ponteggio è nostro e lo montiamo noi, senza aspettare il noleggio."
+    },
+    {
+      "question": "Fate anche piccole riparazioni?",
+      "answer": "Sì: oltre ai rifacimenti completi facciamo riparazioni del tetto, grondaie, impermeabilizzazioni e intonaci."
+    }
+  ]
+}

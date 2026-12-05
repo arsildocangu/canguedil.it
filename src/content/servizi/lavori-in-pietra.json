@@ -1,0 +1,30 @@
+{
+  "title": "Lavori in pietra in provincia di Lucca · Cangu Edil",
+  "description": "Lavori in pietra in provincia di Lucca e in Toscana: costruzioni, facciate, rivestimenti e pavimenti in pietra, recupero di casali e rustici, cotto.",
+  "serviceType": "Lavori in pietra",
+  "h1": "Lavori in pietra",
+  "intro": "Tutto ciò che è in pietra, ovunque sia: muri, facciate, rivestimenti e pavimenti, e il recupero di casali e rustici.",
+  "includesTitle": "Lavori in pietra",
+  "includes": [
+    "Costruzioni in pietra",
+    "Facciate e rivestimenti in pietra",
+    "Pavimenti in pietra",
+    "Recupero di casali e rustici",
+    "Cotto"
+  ],
+  "faqTitle": "Domande sui lavori in pietra",
+  "faq": [
+    {
+      "question": "Quanto costa un muro in pietra?",
+      "answer": "Dipende da dimensioni, tipo di pietra e lavorazione. Veniamo a vedere il lavoro gratuitamente e ti prepariamo un preventivo scritto, voce per voce."
+    },
+    {
+      "question": "Posate anche pavimenti in pietra?",
+      "answer": "Sì, sia in casa sia all'esterno."
+    },
+    {
+      "question": "In quali zone lavorate?",
+      "answer": "Principalmente in Toscana. Siamo in provincia di Lucca."
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+---
+// Sopralluogo: one request message. The job arrives already chosen from the house in Servizi (event "ce:preselect"),
+// the visitor describes the work, and the message opens in WhatsApp or in the email app, ready to send (main.ts).
+import type { CollectionEntry } from 'astro:content';
+import { icons } from '../lib/icons';
+type Site = CollectionEntry<'site'>['data'];
+interface Props {
+  data: Site['steps'];
+  company: Site['company'];
+  jobs: string[];
+  /** On a service page its job starts chosen */
+  preselect?: string;
+}
+const { data, company, jobs, preselect } = Astro.props;
+const f = data.form;
+---
+
+<section class="ce-section ce-band" id="sopralluogo" aria-labelledby="sopralluogo-titolo" data-cantiere="carriola">
+  <div class="ce-wrap ce-steps">
+    <div class="ce-title-block ce-rise">
+      <span class="ce-label">{data.label}</span>
+      <h2 class="ce-h2" id="sopralluogo-titolo">{data.title}</h2>
+      <span class="ce-bricks" aria-hidden="true"></span>
+      <p class="ce-lead">{data.lead}</p>
+      <ul class="ce-steps__points">
+        {data.points.map((p) => <li><span set:html={icons.guarantee} />{p}</li>)}
+      </ul>
+    </div>
+
+    <form class="ce-request" id="richiesta" data-request data-whatsapp={company.whatsappNumber} data-email={company.email} novalidate>
+      <div class="ce-field">
+        <label for="ce-lavoro">{f.work}</label>
+        <select id="ce-lavoro" name="lavoro">
+          <option value="">{f.workNone}</option>
+          {jobs.map((j) => <option value={j} selected={j === preselect}>{j}</option>)}
+        </select>
+      </div>
+      <div class="ce-field">
+        <span class="ce-request__label" id="ce-problemi">{data.problems.title}</span>
+        <div class="ce-chips" role="group" aria-labelledby="ce-problemi">
+          {data.problems.items.map((p) => <button type="button" class="ce-chip" data-problem={p} aria-controls="ce-messaggio" aria-pressed="false">{p}</button>)}
+        </div>
+      </div>
+      <div class="ce-field">
+        <label for="ce-messaggio">{f.message}</label>
+        <textarea id="ce-messaggio" name="messaggio" rows="5" aria-describedby="ce-messaggio-hint"></textarea>
+        <span class="ce-field__hint" id="ce-messaggio-hint">{f.messageHint}</span>
+      </div>
+      <div class="ce-request__row">
+        <div class="ce-field">
+          <label for="ce-comune">{f.place}</label>
+          <input id="ce-comune" name="comune" autocomplete="address-level2" placeholder={f.placeExample} />
+        </div>
+        <div class="ce-field">
+          <label for="ce-quando">{f.when}</label>
+          <select id="ce-quando" name="quando">
+            {data.when.map((w) => <option value={w}>{w}</option>)}
+          </select>
+        </div>
+      </div>
+      <div class="ce-field">
+        <label for="ce-nome">{f.name} <span class="ce-field__hint">({f.optional})</span></label>
+        <input id="ce-nome" name="nome" autocomplete="name" />
+      </div>
+      <div class="ce-request__send">
+        <button type="submit" name="via" value="whatsapp" class="ce-btn ce-btn--whatsapp"><span set:html={icons.whatsapp} />Invia su WhatsApp</button>
+        <button type="submit" name="via" value="email" class="ce-btn ce-btn--primary"><span set:html={icons.mail} />Invia per email</button>
+      </div>
+      <div class="ce-request__call">
+        <span class="ce-request__or">oppure</span>
+        <a class="ce-btn ce-btn--neutral" href={`tel:${company.phoneHref}`}><span set:html={icons.phone} />Chiama</a>
+      </div>
+      <noscript><p class="ce-request__noscript">Scrivici su <a class="ce-link" href={`https://wa.me/${company.whatsappNumber}`}>WhatsApp</a> o a <a class="ce-link" href={`mailto:${company.email}`}>{company.email}</a>, oppure chiama il {company.phone}.</p></noscript>
+    </form>
+  </div>
+</section>
+
+<style>
+  /* Problems: one tap writes it at the start of the description (main.ts) */
+  .ce-request__label { font-weight: 600; font-size: 15px; }
+  .ce-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .ce-chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-4); border: 1.5px solid var(--blu); border-radius: var(--radius-pill);
+    background: var(--carta); color: var(--blu); font: 600 15px/1.2 var(--font-body); cursor: pointer; transition: background-color .15s, color .15s; }
+  .ce-chip:hover { background: var(--azzurro-chiaro); }
+  .ce-chip[aria-pressed="true"] { background: var(--blu); color: var(--on-blu); }
+  .ce-chip:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .ce-chip { transition: none; } }
+  /* phones: smaller chips, so the six take three rows and the description stays near */
+  @media (max-width: 520px) { .ce-chips { gap: 6px; } .ce-chip { min-height: 40px; padding: 0 var(--space-3); font-size: 14px; } }
+  .ce-steps__points { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; gap: var(--space-3); font-weight: 600; }
+  .ce-steps__points li { display: flex; align-items: center; gap: var(--space-3); }
+  .ce-steps__points span { display: inline-flex; width: 24px; height: 24px; color: var(--blu); flex: none; }
+</style>

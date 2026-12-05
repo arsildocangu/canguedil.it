@@ -1,0 +1,12 @@
+---
+// Phones: two actions only. Calling stays apart; "Chiedi un sopralluogo" goes to the request form,
+// which sends the message on WhatsApp or by email.
+import { icons } from '../lib/icons';
+interface Props { phoneHref: string }
+const { phoneHref } = Astro.props;
+---
+
+<nav class="ce-mobilebar" aria-label="Contatti rapidi">
+  <a href={`tel:${phoneHref}`}><span set:html={icons.phone} />Chiama</a>
+  <a class="is-primary" href="#sopralluogo"><span set:html={icons.clipboard} />Chiedi un sopralluogo</a>
+</nav>

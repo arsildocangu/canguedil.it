@@ -39,42 +39,18 @@ git push origin main
 
 GitHub Pages serve `docs/` su `https://canguedil.it`.
 
-## SEO
+## Content and SEO
 
-- Sitemap: `https://canguedil.it/sitemap-index.xml`
-- Robots: `https://canguedil.it/robots.txt`
-- JSON-LD: `LocalBusiness` + `FAQPage` iniettati in `<head>`
+- All texts and company data live in `src/content/site/homepage.json` (schema in `src/content/config.ts`). Edit, rebuild, deploy.
+- Structured data is one JSON-LD `@graph` built in `src/layouts/Layout.astro` from the same JSON: the business (`GeneralContractor`, with services), the `WebSite`, and the page (`WebPage` + `FAQPage`), linked by `@id`. The visible FAQ and the data for Google always match. No `AggregateRating` or `Review` markup: Google does not accept ratings a business publishes about itself.
+- `public/llms.txt` is the short summary for AI assistants: keep it in line with the JSON. `/llms-full.txt` (`src/pages/llms-full.txt.ts`) is built from the JSON at build time.
+- `public/robots.txt` allows every crawler and names the AI ones (GPTBot, ClaudeBot, PerplexityBot, Google-Extended…) on purpose.
+- `company.googleMapsCid` is the Google Business Profile id: it gives the stable Maps link used in the structured data and in the llms files.
+- Address policy: visible texts say "in provincia di Lucca"; only the structured data keeps the town (Capannori, as on the Google profile). The Capannori premises are a storehouse, not open to the public, so no street address anywhere. The legal seat (Montecarlo) appears only in the footer legal line with the VAT number.
+- Update `company.rating` when the Google rating or review count changes.
 
-Per modificare meta/description/keywords/FAQ, editare `src/content/site/homepage.json`.
+## Design
 
-Per aggiungere/rimuovere sezioni, editare i componenti in `src/components/`.
-
-## Struttura
-
-```
-src/
-├── layouts/Layout.astro       # <head> SEO + slot
-├── components/                # 9 componenti riutilizzabili
-├── content/site/              # homepage.json (data collection)
-├── scripts/main.ts            # JS vanilla convertito a TS
-├── styles/global.css          # CSS originale copiato 1:1
-├── lib/icons.ts               # mapping icone FA
-└── pages/index.astro          # orchestrazione homepage
-public/
-├── assets/                    # immagini statiche
-└── robots.txt
-docs/                          # OUTPUT build (tracciato da git)
-├── CNAME                      # preservato dal deploy script
-├── superpowers/               # preservato dal deploy script
-└── ...build artifacts
-scripts/
-└── copy-dist-to-docs.mjs      # deploy script
-```
-
-## Note operative
-
-- I contenuti SEO vivono in `src/content/site/homepage.json` (modifica → rebuild → push).
-- Il CSS è in `src/styles/global.css` ed è una copia 1:1 del CSS originale.
-- I test sono manuali (diff visivo, curl, Lighthouse).
-- I branch sperimentali vecchi (`redesign/*`, `feature/ui-refresh`, `feature/sobrio-elegante-responsive`) sono da cancellare dopo merge di `feature/astro-seo`.
-- Per la checklist SEO post-deploy (Search Console, Google Business Profile, citazioni NAP) vedi `docs/superpowers/plans/2026-06-09-astro-seo-refactor.md` Task 17.
+The look comes from the Claude Design system "Cangu Edil" (logo, colours and fonts of the company's quote paper).
+`src/styles/tokens.css` holds its tokens and the self-hosted fonts (`public/fonts/`: Archivo cut to weight 800, Public Sans 400–700, latin subset, with size-matched local fallbacks so the text does not move when the fonts load), `src/styles/components.css` its `ce-` component classes, `src/styles/site.css` the page layout, the "sopralluogo in 3 passi" form and the phone action bar.
+- Service pages (`/tetti-e-facciate/`, `/piscine/` …) are built by `src/pages/[servizio].astro`, one per file in `src/content/servizi/` (the file name is the address). They are the same six areas as the cards around the house; each card points to its page with `page`. Each file holds the page's title, description, what the work includes and three FAQ; the shared texts are under `servicePage` in `homepage.json`. Each page adds `Service` and `BreadcrumbList` to the JSON-LD graph and its own `FAQPage`. Write only facts already on the site or confirmed by the company: no prices, timings or guarantees.

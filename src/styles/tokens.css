@@ -1,0 +1,197 @@
+/* Cangu Edil tokens, from the Claude Design system "Cangu Edil" (tokens.json). */
+
+/* Fonts are served from this site (latin subset of the Google Fonts files, SIL Open Font License 1.1),
+   cut to what the site uses: Archivo only at weight 800 (width 100–110%), Public Sans 400–700.
+   No request to Google before the first paint. Each "Fallback" face is a local system font resized to
+   the web font's width and line metrics, so the text does not jump when the web font arrives. */
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 800;
+  font-stretch: 100% 110%;
+  font-display: swap;
+  src: url("/fonts/archivo-800-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Public Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/public-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Archivo is used at 800: Arial Bold, measured on the site's own Italian text */
+@font-face {
+  font-family: "Archivo Fallback";
+  font-weight: 100 900;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold");
+  size-adjust: 103.75%;
+  ascent-override: 84.6%;
+  descent-override: 20.2%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Public Sans Fallback";
+  font-weight: 100 500;
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo");
+  size-adjust: 104.7%;
+  ascent-override: 90.7%;
+  descent-override: 21.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Public Sans Fallback";
+  font-weight: 600 900;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold");
+  size-adjust: 99%;
+  ascent-override: 96%;
+  descent-override: 22.7%;
+  line-gap-override: 0%;
+}
+
+:root {
+  --carta: #ffffff;
+  --azzurro-chiaro: #eef3fc;
+  --ink: #1b2030;
+  --ink-muted: #5f6678;
+  --line: #d9deea;
+  --field-border: #8a91a3;
+  --blu: #16216b;
+  --on-blu: #ffffff;
+  --notte: #141f5c;
+  --on-notte: #ffffff;
+  --on-notte-muted: #c9d4ef;
+  --azzurro: #9cb8ea;
+  --logo-ink: #141f5c;
+  --focus-ring: #16216b;
+  --whatsapp: #25d366;
+  --ok: #1f6b46;
+  --error: #b02a1a;
+  --shadow-float: 0 6px 20px rgba(20, 31, 92, 0.22);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+  --space-9: 112px;
+  --radius-0: 0px;
+  --radius-s: 4px;
+  --radius-pill: 999px;
+  --font-display: "Archivo", "Archivo Fallback", "Arial Black", system-ui, sans-serif;
+  --font-body: "Public Sans", "Public Sans Fallback", "Segoe UI", system-ui, sans-serif;
+  /* opening section: white paper in the light theme, blu notte in the evening theme */
+  --hero-bg: #ffffff;
+  --hero-ink: #1b2030;
+  --hero-muted: #5f6678;
+  --hero-mark: #141f5c;
+  --hero-fig-1: #141f5c;
+  --hero-fig-2: #6f80b8;
+  --hero-stars: #16216b;
+  --hero-btn-bg: #16216b;
+  --hero-btn-ink: #ffffff;
+  --hero-btn-hover-bg: #141f5c;
+  --hero-btn-hover-ink: #ffffff;
+  /* line drawings (iso.ts, cantiere.ts): lines, the three faces, ground and glass */
+  --draw-line: #141f5c;
+  --draw-top: #ffffff;
+  --draw-r: #e6ecf8;
+  --draw-l: #cfdaf1;
+  --draw-ground: #f4f7fd;
+  --draw-glass: #bcd0f2;
+  --draw-hl-top: #b9cdf3;
+  --draw-hl-r: #9cb8ea;
+  --draw-hl-l: #7f9fdc;
+  --draw-hl-glass: #7f9fdc;
+  color-scheme: light;
+}
+/* Evening theme ("Sera"): follows the device setting; a data-theme attribute on <html> can force either theme. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --carta: #0d1230;
+    --azzurro-chiaro: #151c45;
+    --ink: #eef1f8;
+    --ink-muted: #a9b1c7;
+    --line: #2a3366;
+    --field-border: #6f7896;
+    --blu: #9cb8ea;
+    --on-blu: #0d1230;
+    --notte: #080c24;
+    --on-notte: #ffffff;
+    --on-notte-muted: #c9d4ef;
+    --azzurro: #9cb8ea;
+    --logo-ink: #141f5c;
+    --focus-ring: #9cb8ea;
+    --whatsapp: #25d366;
+    --ok: #7cc79c;
+    --error: #f08f7c;
+    --shadow-float: 0 6px 20px rgba(0, 0, 0, 0.5);
+    --draw-line: #c9d4ef;
+    --draw-top: #18205a;
+    --draw-r: #121a4b;
+    --draw-l: #0f163f;
+    --draw-ground: #10173f;
+    --draw-glass: #2b3d86;
+    --draw-hl-top: #4a62bd;
+    --draw-hl-r: #3e55a8;
+    --draw-hl-l: #334893;
+    --draw-hl-glass: #5d7fd6;
+    --hero-bg: #080c24;
+    --hero-ink: #ffffff;
+    --hero-muted: #c9d4ef;
+    --hero-mark: #ffffff;
+    --hero-fig-1: #ffffff;
+    --hero-fig-2: #c9d4ef;
+    --hero-stars: #9cb8ea;
+    --hero-btn-bg: #ffffff;
+    --hero-btn-ink: #080c24;
+    --hero-btn-hover-bg: #9cb8ea;
+    --hero-btn-hover-ink: #080c24;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --carta: #0d1230;
+  --azzurro-chiaro: #151c45;
+  --ink: #eef1f8;
+  --ink-muted: #a9b1c7;
+  --line: #2a3366;
+  --field-border: #6f7896;
+  --blu: #9cb8ea;
+  --on-blu: #0d1230;
+  --notte: #080c24;
+  --on-notte: #ffffff;
+  --on-notte-muted: #c9d4ef;
+  --azzurro: #9cb8ea;
+  --logo-ink: #141f5c;
+  --focus-ring: #9cb8ea;
+  --whatsapp: #25d366;
+  --ok: #7cc79c;
+  --error: #f08f7c;
+  --shadow-float: 0 6px 20px rgba(0, 0, 0, 0.5);
+  --draw-line: #c9d4ef;
+  --draw-top: #18205a;
+  --draw-r: #121a4b;
+  --draw-l: #0f163f;
+  --draw-ground: #10173f;
+  --draw-glass: #2b3d86;
+  --draw-hl-top: #4a62bd;
+  --draw-hl-r: #3e55a8;
+  --draw-hl-l: #334893;
+  --draw-hl-glass: #5d7fd6;
+  --hero-bg: #080c24;
+  --hero-ink: #ffffff;
+  --hero-muted: #c9d4ef;
+  --hero-mark: #ffffff;
+  --hero-fig-1: #ffffff;
+  --hero-fig-2: #c9d4ef;
+  --hero-stars: #9cb8ea;
+  --hero-btn-bg: #ffffff;
+  --hero-btn-ink: #080c24;
+  --hero-btn-hover-bg: #9cb8ea;
+  --hero-btn-hover-ink: #080c24;
+  color-scheme: dark;
+}

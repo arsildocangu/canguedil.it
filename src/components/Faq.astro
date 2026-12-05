@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { data: CollectionEntry<'site'>['data']['faq'] }
+const { data } = Astro.props;
+---
+
+<section class="ce-section" id="domande" aria-labelledby="domande-titolo" data-cantiere="dubbio">
+  <div class="ce-wrap">
+    <div class="ce-title-block ce-rise">
+      <span class="ce-label">{data.label}</span>
+      <h2 class="ce-h2" id="domande-titolo">{data.title}</h2>
+    </div>
+    <div class="ce-faq-list">
+      {data.items.map((item, i) => (
+        <details class="ce-faq" open={i === 0}>
+          <summary>{item.question}</summary>
+          <p class="ce-faq__answer">{item.answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

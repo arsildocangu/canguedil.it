@@ -1,34 +1,79 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-
+import HeroMark from './HeroMark.astro';
+import { icons } from '../lib/icons';
+type Site = CollectionEntry<'site'>['data'];
 interface Props {
-  data: CollectionEntry<'site'>['data']['hero'];
+  hero: Site['hero'];
+  company: Site['company'];
 }
-
-const { data } = Astro.props;
+const { hero, company } = Astro.props;
+// Stars only, no numbers: the link leads to the Google reviews themselves
+const stars = Math.round(Number(company.rating.value.replace(',', '.')));
 ---
 
-<section id="home" class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-shape"></div>
-  <div class="container relative-z">
-    <div class="hero-content">
-      <div class="hero-title-container">
-        <h1 class="hero-title">
-          <span class="hero-text-small">{data.eyebrow}</span><br />
-          <span class="hero-text-large">{data.title}</span><br />
-          <span class="hero-text-medium">{data.tagline}</span>
-        </h1>
+<section class="ce-hero-band" id="top">
+  <script is:inline>
+    // Build the logo once per visit, unless the visitor prefers less motion. Runs before the mark is parsed, so no flash.
+    // It waits (paused on the first frame) until the mark is on screen, e.g. a phone held sideways.
+    try {
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('ce-intro')) {
+        sessionStorage.setItem('ce-intro', '1');
+        document.getElementById('top').classList.add('is-building', 'is-waiting');
+      }
+    } catch (e) {}
+  </script>
+  <div class="ce-hero">
+    <div class="ce-hero__copy">
+      {hero.label && <span class="ce-label">{hero.label}</span>}
+      <h1 class="ce-display">{hero.title}</h1>
+      <p class="ce-hero__text">{hero.text}</p>
+      <div class="ce-hero__actions">
+        <a class="ce-btn ce-btn--primary" href={hero.primary.href} data-hero-cta>{hero.primary.label}</a>
       </div>
-      <p class="hero-subtitle">{data.subtitle}</p>
-      <div class="hero-buttons">
-        <a href={data.ctaPrimary.href} class="btn btn-accent">{data.ctaPrimary.label}</a>
-        <a href={data.ctaSecondary.href} class="btn btn-primary">{data.ctaSecondary.label}</a>
-      </div>
+      <a class="ce-hero__reviews" href={company.googleMapsUrl} target="_blank" rel="noopener">
+        <span class="ce-hero__stars" aria-hidden="true" set:html={icons.star.repeat(stars)} />
+        <span>{hero.reviews}</span><span aria-hidden="true">→</span>
+      </a>
     </div>
-  </div>
-  <div class="scroll-indicator">
-    <div class="scroll-arrow"></div>
-    <div class="scroll-arrow"></div>
+    <div class="ce-hero__mark-wrap">
+      <HeroMark />
+      <script is:inline>
+        // Start once most of the mark (60%) is on screen; if it leaves the screen before the build ends, rewind
+        // and wait again. This also covers iOS Safari, which first lays a sideways page out narrower
+        // (phone layout, mark on screen) and widens it a moment later.
+        (function () {
+          var top = document.getElementById('top');
+          if (!top.classList.contains('is-waiting')) return;
+          var mark = top.querySelector('.ce-hero__mark');
+          var started = 0;
+          function onScreen() {
+            var r = mark.getBoundingClientRect();
+            return Math.min(r.bottom, innerHeight) - Math.max(r.top, 0) >= r.height * 0.6;
+          }
+          function check() {
+            if (started && performance.now() - started > 3700) return done();
+            if (!started && onScreen()) {
+              top.classList.remove('is-waiting');
+              started = performance.now();
+            } else if (started && !onScreen()) {
+              top.classList.remove('is-building');
+              void top.offsetWidth;
+              top.classList.add('is-building', 'is-waiting');
+              started = 0;
+            }
+          }
+          function done() {
+            removeEventListener('scroll', check);
+            removeEventListener('resize', check);
+          }
+          addEventListener('scroll', check, { passive: true });
+          addEventListener('resize', check, { passive: true });
+          // Safari does not always fire resize for that first relayout: also look each frame for 1.5s.
+          var until = performance.now() + 1500;
+          (function frame() { check(); if (performance.now() < until) requestAnimationFrame(frame); })();
+        })();
+      </script>
+    </div>
   </div>
 </section>

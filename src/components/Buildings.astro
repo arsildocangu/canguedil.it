@@ -1,0 +1,79 @@
+---
+// The other buildings we work on, as small line drawings: condominium, shop and offices, industrial shed
+import type { CollectionEntry } from 'astro:content';
+import { iso } from '../lib/iso';
+type Who = CollectionEntry<'site'>['data']['services']['who'];
+interface Props { data: Who }
+const { data } = Astro.props;
+
+const condo = (() => {
+  const J = iso(12);
+  let s = J.face([[0, 0, 0], [20, 0, 0], [20, 17, 0], [0, 17, 0]], 'f-ground')
+    + J.face([[8.4, 11, 0], [10, 11, 0], [10, 17, 0], [8.4, 17, 0]], 'f-top')
+    + J.box(3, 3, 0, 15, 11, 12.4);
+  for (let f = 0; f < 4; f++) {
+    const z = 1 + f * 3;
+    for (const x of [4.2, 6.9, 9.6, 12.3]) if (!(f === 0 && x === 9.6)) s += J.winY(11, x, x + 1.5, z, z + 1.6);
+    for (const y of [4.4, 7.1]) s += J.winX(15, y, y + 1.4, z, z + 1.6);
+  }
+  s += J.winY(11, 8.6, 9.8, 0, 2.4, 'f-top');
+  for (let f = 1; f < 4; f++) {
+    const z = f * 3;
+    for (const [a, b] of ([[4, 8.2], [9.8, 14]] as [number, number][])) {
+      s += J.box(a, 11, z - 0.2, b, 12.4, z) + J.line([a, 12.4, z + 1], [b, 12.4, z + 1]);
+      for (let x = a; x <= b + 0.01; x += 0.7) s += J.line([x, 12.4, z], [x, 12.4, z + 1]);
+    }
+  }
+  s += J.box(3, 3, 12.4, 15, 11, 12.9);
+  return { s, vb: J.viewBox() };
+})();
+
+const shop = (() => {
+  const J = iso(12);
+  let s = J.face([[0, 0, 0], [22, 0, 0], [22, 16, 0], [0, 16, 0]], 'f-ground');
+  for (let x = 4; x <= 18; x += 2.8) s += J.line([x, 11.5, 0], [x, 15.5, 0]);
+  s += J.box(3, 3, 0, 19, 10, 7) + J.winY(10, 3.6, 17.6, 0.3, 3);
+  for (let x = 6.4; x < 17.6; x += 2.8) s += J.line([x, 10, 0.3], [x, 10, 3], 'ln');
+  s += J.winY(10, 3.6, 18.4, 3.4, 4.1, 'f-r');
+  for (const x of [4, 7.4, 10.8, 14.2]) s += J.winY(10, x, x + 2.6, 4.7, 6.2);
+  for (const y of [4, 7]) s += J.winX(19, y, y + 2, 4.7, 6.2);
+  s += J.winX(19, 4, 9, 0.3, 3) + J.box(3, 3, 7, 19, 10, 7.5);
+  return { s, vb: J.viewBox() };
+})();
+
+const shed = (() => {
+  const J = iso(9);
+  let s = J.face([[0, 0, 0], [30, 0, 0], [30, 20, 0], [0, 20, 0]], 'f-ground')
+    + J.face([[3, 13, 0], [27, 13, 0], [27, 19, 0], [3, 19, 0]], 'f-top');
+  for (let x = 5.5; x < 27; x += 2.5) s += J.line([x, 13, 0], [x, 19, 0]);
+  for (let y = 15.5; y < 19; y += 2.5) s += J.line([3, y, 0], [27, y, 0]);
+  s += J.box(3, 3, 0, 27, 13, 5.5);
+  for (let a = 3; a < 27; a += 6) {
+    const b = a + 6;
+    s += J.face([[a, 3, 5.5], [b, 3, 7.6], [b, 13, 7.6], [a, 13, 5.5]], 'f-top')
+      + J.face([[a, 13, 5.5], [b, 13, 5.5], [b, 13, 7.6]], 'f-l')
+      + J.face([[b, 3, 5.5], [b, 13, 5.5], [b, 13, 7.6], [b, 3, 7.6]], 'f-glass');
+  }
+  for (const [a, b] of ([[6, 11], [15, 19]] as [number, number][])) {
+    s += J.winY(13, a, b, 0, 4.4, 'f-top');
+    for (let z = 0.6; z < 4.4; z += 0.6) s += J.line([a, 13, z], [b, 13, z]);
+  }
+  s += J.winY(13, 21.5, 26, 3.4, 4.6) + J.winX(27, 4, 12, 3.4, 4.6);
+  return { s, vb: J.viewBox() };
+})();
+
+const drawings = [condo, shop, shed];
+---
+
+<div class="ce-who">
+  <p class="ce-who__lead">{data.text}</p>
+  <ul class="ce-who__list">
+    {data.buildings.map((b, i) => (
+      <li class="ce-who__item">
+        <div class="ce-who__draw"><svg class="ce-iso" viewBox={drawings[i]?.vb} aria-hidden="true" set:html={drawings[i]?.s} /></div>
+        <b>{b.title}</b>
+        {b.text && <span>{b.text}</span>}
+      </li>
+    ))}
+  </ul>
+</div>

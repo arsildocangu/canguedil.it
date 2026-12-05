@@ -1,30 +1,21 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { serviceIconMap, resolveIcon } from '../lib/icons';
-
-interface Props {
-  data: CollectionEntry<'site'>['data']['services'];
-}
-
+import HouseServices from './HouseServices.astro';
+import JobIndex from './JobIndex.astro';
+import Buildings from './Buildings.astro';
+interface Props { data: CollectionEntry<'site'>['data']['services'] }
 const { data } = Astro.props;
-const delays = ['delay-100', 'delay-200', 'delay-300'];
 ---
 
-<section id="services" class="services section">
-  <div class="container">
-    <h2 class="section-title text-center reveal">{data.title}</h2>
-    <p class="section-subtitle text-center">{data.subtitle}</p>
-
-    <div class="services-grid">
-      {data.items.map((item, i) => (
-        <div class={`service-card reveal ${i > 0 ? delays[(i - 1) % 3] : ''}`}>
-          <div class="service-icon">
-            <i class={resolveIcon(item.icon, serviceIconMap)}></i>
-          </div>
-          <h3 class="service-title">{item.title}</h3>
-          <p class="service-desc">{item.description}</p>
-        </div>
-      ))}
+<section class="ce-section" id="servizi" aria-labelledby="servizi-titolo">
+  <div class="ce-wrap">
+    <div class="ce-title-block ce-rise">
+      <span class="ce-label">{data.label}</span>
+      <h2 class="ce-h2" id="servizi-titolo">{data.title}</h2>
+      <p class="ce-lead">{data.lead}</p>
     </div>
+    <HouseServices data={data} />
+    <JobIndex data={data.index} pages={data.items.map((s) => `/${s.page.id}/`)} />
+    <Buildings data={data.who} />
   </div>
 </section>
