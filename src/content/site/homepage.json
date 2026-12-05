@@ -52,7 +52,7 @@
       { "icon": "renovation", "title": "Ristrutturazioni complete", "text": "Appartamenti, case e locali: murature, impianti, pavimenti, infissi e finiture. Chiavi in mano." },
       { "icon": "house", "title": "Nuove costruzioni", "text": "Case unifamiliari e piccoli edifici, dallo scavo e dalle fondamenta fino alla consegna." },
       { "icon": "pool", "title": "Piscine", "text": "Piscine interrate e fuori terra: scavo, struttura, impermeabilizzazione, rivestimento e impianto di filtrazione." },
-      { "icon": "stone", "title": "Lavori in pietra", "text": "Muri, facciate, rivestimenti e pavimentazioni in pietra naturale, nella tradizione toscana." },
+      { "icon": "stone", "title": "Lavori in pietra", "text": "Muri, facciate, rivestimenti e pavimentazioni in pietra." },
       { "icon": "floor", "title": "Pavimenti interni ed esterni", "text": "Posa di gres, marmo, pietra, parquet e resine, in casa e all'aperto." }
     ],
     "ask": { "text": "Facciamo anche riparazioni e manutenzioni: chiedi pure.", "cta": "Chiedi un sopralluogo" },
@@ -64,7 +64,7 @@
         { "title": "Tetto", "text": "Manto, travetti, guaine, isolamento, comignoli, scossaline e linee vita." },
         { "title": "Impianti e finiture", "text": "Gli impianti li coordiniamo noi, con i tuoi installatori o con i nostri partner: scegli tu. Poi intonaci, infissi e finiture." },
         { "title": "Pavimenti", "text": "Gres, marmo, pietra, parquet e resine, in casa e all'aperto." },
-        { "title": "Esterni", "text": "Muri e rivestimenti in pietra naturale, piscine interrate e fuori terra." }
+        { "title": "Esterni", "text": "Muri e rivestimenti in pietra, piscine interrate e fuori terra." }
       ]
     },
     "pick": { "hint": "Tocca un lavoro: lo costruiamo sulla casa." },

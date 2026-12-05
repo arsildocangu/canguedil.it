@@ -205,10 +205,11 @@ a.ce-service:hover { transform: translateY(-3px); }
 .ce-house__pin { position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; width: 26px; height: 26px; border-radius: var(--radius-pill); background: var(--carta); border: 2px solid var(--blu); color: var(--blu); font: 800 13px/1 var(--font-display); font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color .2s ease, color .2s ease, transform .2s ease; }
 .ce-house__pin.is-on { background: var(--blu); color: var(--on-blu); transform: translate(-50%, -50%) scale(1.15); }
 .ce-house__caption { margin: var(--space-2) 0 0; min-height: 24px; text-align: center; font-family: var(--font-display); font-weight: 800; font-size: 18px; line-height: 24px; color: var(--ink); }
-.ce-house__detail { margin: 0; min-height: 44px; text-align: center; font-size: 15px; line-height: 22px; color: var(--ink-muted); max-width: 52ch; justify-self: center; }
+.ce-house__detail { margin: 0; text-align: center; font-size: 15px; line-height: 22px; color: var(--ink-muted); max-width: 52ch; justify-self: center; }
 .ce-house__cta { grid-area: cta; display: grid; justify-items: center; gap: var(--space-2); text-align: center; }
 .ce-house__cta p { margin: 0; font-size: 15px; line-height: 22px; color: var(--ink-muted); }
-.ce-pick { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 2px var(--space-3); align-items: center; padding: var(--space-3); background: var(--carta); border: 1px solid var(--line); border-top: 3px solid var(--azzurro); transition: border-color .2s ease, background-color .2s ease; }
+/* same height for every card, one-line and two-line titles alike */
+.ce-pick { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 2px var(--space-3); align-items: center; min-height: 68px; padding: var(--space-3); background: var(--carta); border: 1px solid var(--line); border-top: 3px solid var(--azzurro); transition: border-color .2s ease, background-color .2s ease; }
 .ce-pick:hover { border-color: var(--field-border); border-top-color: var(--blu); }
 .ce-pick.is-on { border-color: var(--blu); background: var(--azzurro-chiaro); }
 .ce-pick:focus-within { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
@@ -223,6 +224,7 @@ a.ce-service:hover { transform: translateY(-3px); }
 .js .ce-pick__text { display: none; }
 .ce-house__caption, .ce-house__detail { display: none; }
 .js .ce-house__caption, .js .ce-house__detail { display: block; }
+.js .ce-house__detail:empty { display: none; }
 .ce-house__facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4) var(--space-6); }
 .ce-house__facts li { display: flex; gap: var(--space-3); font-size: 15px; line-height: 22px; }
 .ce-house__facts span { display: inline-flex; width: 22px; height: 22px; flex: none; color: var(--blu); }
@@ -237,7 +239,7 @@ a.ce-service:hover { transform: translateY(-3px); }
 /* narrower screens: the cards stay at the sides, a little narrower */
 @media (max-width: 1080px) {
   .ce-house { grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr) minmax(0, 1fr); gap: var(--space-3) var(--space-3); }
-  .ce-pick { grid-template-columns: 24px minmax(0, 1fr); gap: 2px var(--space-2); padding: var(--space-2); }
+  .ce-pick { grid-template-columns: 24px minmax(0, 1fr); gap: 2px var(--space-2); min-height: 58px; padding: var(--space-2); }
   .ce-pick__n { width: 24px; height: 24px; font-size: 12px; }
   .ce-pick__title { font-size: 14px; line-height: 18px; }
   .ce-house__draw { padding: var(--space-2); }
@@ -248,8 +250,8 @@ a.ce-service:hover { transform: translateY(-3px); }
 @media (max-width: 640px) {
   .ce-house { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "stage stage" "left right" "cta cta"; gap: var(--space-2); align-items: start; }
   .ce-house__picks { gap: var(--space-2); }
+  .ce-pick { min-height: 76px; }
   .ce-house__cta { margin-top: var(--space-3); }
-  .ce-house__detail { min-height: 66px; }
 }
 /* the build: with JavaScript and motion allowed, house.ts shows the layers phase by phase */
 @media (prefers-reduced-motion: no-preference) {
@@ -302,9 +304,10 @@ a.ce-service:hover { transform: translateY(-3px); }
 .ce-theme button:focus-visible { outline: 2px solid var(--azzurro); outline-offset: 2px; }
 
 /* Recensioni: two cards of the same weight, Google (reviews and job photos) and Instagram. No numbers. */
-.ce-social-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
-@media (max-width: 760px) { .ce-social-grid { grid-template-columns: 1fr; gap: var(--space-4); } }
-.ce-social { display: grid; gap: var(--space-3); align-content: start; padding: var(--space-6); background: var(--carta); border: 1px solid var(--line); border-top: 3px solid var(--azzurro); color: var(--ink); text-decoration: none; transition: border-color .2s ease; }
+/* the two cards share their rows (head, title, text, button), so titles, texts and buttons line up */
+.ce-social-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); gap: 0 var(--space-5); }
+@media (max-width: 760px) { .ce-social-grid { grid-template-columns: 1fr; grid-template-rows: none; gap: var(--space-4); } }
+.ce-social { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: var(--space-3); align-content: start; padding: var(--space-6); background: var(--carta); border: 1px solid var(--line); border-top: 3px solid var(--azzurro); color: var(--ink); text-decoration: none; transition: border-color .2s ease; }
 @media (max-width: 760px) { .ce-social { padding: var(--space-5); } }
 .ce-social:hover { border-color: var(--blu); }
 .ce-social__head { display: flex; align-items: center; gap: var(--space-3); }
@@ -312,7 +315,10 @@ a.ce-service:hover { transform: translateY(-3px); }
 .ce-social__icon svg { width: 24px; height: 24px; }
 .ce-social__title { font-family: var(--font-display); font-weight: 800; font-size: 24px; line-height: 30px; color: var(--ink); }
 .ce-social__text { color: var(--ink-muted); max-width: 46ch; }
-.ce-social .ce-btn { justify-self: start; margin-top: var(--space-2); }
+.ce-social .ce-btn { justify-self: start; align-self: end; margin-top: var(--space-2); }
+.ce-social__head .ce-stars { margin-left: auto; }
+.ce-social__head .ce-stars svg { width: 18px; height: 18px; }
+@media (max-width: 760px) { .ce-social { grid-row: auto; grid-template-rows: none; } }
 .ce-social:hover .ce-btn--secondary { background: var(--azzurro-chiaro); }
 
 /* Opening section: its own tokens (tokens.css), white in the light theme and blu notte in the evening theme */

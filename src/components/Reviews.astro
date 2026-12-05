@@ -17,9 +17,9 @@ const stars = Math.round(Number(company.rating.value.replace(',', '.')));
         <span class="ce-social__head">
           <span class="ce-social__icon" set:html={icons.pin} />
           <span class="ce-caps">Google Maps</span>
+          <span class="ce-stars" role="img" aria-label={`${stars} stelle su 5`}><Fragment set:html={icons.star.repeat(stars)} /></span>
         </span>
         <strong class="ce-social__title">{data.google.title}</strong>
-        <span class="ce-stars" role="img" aria-label={`${stars} stelle su 5`}><Fragment set:html={icons.star.repeat(stars)} /></span>
         <span class="ce-social__text">{data.google.text}</span>
         <span class="ce-btn ce-btn--secondary">{data.google.cta}</span>
       </a>
