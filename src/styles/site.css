@@ -79,7 +79,8 @@ img { max-width: 100%; }
 .js .ce-wizard fieldset[data-step]:not(.is-current) { display: none; }
 .ce-wizard__noscript { margin: 0; }
 .js .ce-wizard__noscript { display: none; }
-.ce-wizard__whatsapp svg { width: 22px; height: 22px; }
+/* WhatsApp first, email under it, both full width */
+.ce-wizard__send { display: grid; gap: var(--space-3); width: 100%; }
 
 /* Mobile action bar */
 .ce-mobilebar { display: none; }

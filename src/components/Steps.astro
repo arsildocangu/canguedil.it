@@ -17,7 +17,7 @@ const { data, company } = Astro.props;
       </ul>
     </div>
 
-    <form class="ce-wizard" data-wizard data-whatsapp={company.whatsappNumber} novalidate>
+    <form class="ce-wizard" data-wizard data-whatsapp={company.whatsappNumber} data-email={company.email} novalidate>
       <ol class="ce-wizard__progress" aria-hidden="true"><li class="is-done"></li><li></li><li></li></ol>
 
       <fieldset data-step="1" class="is-current">
@@ -60,12 +60,15 @@ const { data, company } = Astro.props;
         </div>
         <div class="ce-wizard__nav">
           <button type="button" class="ce-wizard__back" data-back>Indietro</button>
-          <button type="submit" class="ce-btn ce-btn--primary ce-wizard__whatsapp"><span set:html={icons.whatsapp} />Invia su WhatsApp</button>
+          <div class="ce-wizard__send">
+            <button type="submit" name="via" value="whatsapp" class="ce-btn ce-btn--primary"><span set:html={icons.whatsapp} />Invia su WhatsApp</button>
+            <button type="submit" name="via" value="email" class="ce-btn ce-btn--secondary"><span set:html={icons.mail} />Invia per email</button>
+          </div>
         </div>
       </fieldset>
 
       <p class="ce-wizard__alt">Preferisci parlare? Chiama il <a class="ce-link" href={`tel:${company.phoneHref}`}>{company.phone}</a>.</p>
-      <noscript><p class="ce-wizard__noscript">Scrivici su <a class="ce-link" href={`https://wa.me/${company.whatsappNumber}`}>WhatsApp</a> o chiama il {company.phone}.</p></noscript>
+      <noscript><p class="ce-wizard__noscript">Scrivici su <a class="ce-link" href={`https://wa.me/${company.whatsappNumber}`}>WhatsApp</a> o a <a class="ce-link" href={`mailto:${company.email}`}>{company.email}</a>, oppure chiama il {company.phone}.</p></noscript>
     </form>
   </div>
 </section>

@@ -63,7 +63,7 @@ if (rating && !reduced && 'IntersectionObserver' in window) {
   }
 }
 
-// Sopralluogo in 3 passi → WhatsApp with the message already written
+// Sopralluogo in 3 passi → WhatsApp or email with the message already written
 const form = document.querySelector<HTMLFormElement>('[data-wizard]');
 if (form) {
   const steps = Array.from(form.querySelectorAll<HTMLFieldSetElement>('fieldset[data-step]'));
@@ -89,7 +89,18 @@ if (form) {
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    const parts = [`Ciao Cangu Edil, vorrei un sopralluogo per: ${value('lavoro') || 'un lavoro'}.`];
+    const work = value('lavoro') || 'un lavoro';
+    const viaEmail = (event.submitter as HTMLButtonElement | null)?.value === 'email';
+    if (viaEmail) {
+      const lines = ['Buongiorno,', '', `vorrei un sopralluogo per: ${work}.`];
+      if (value('quando')) lines.push(`Quando: ${value('quando').toLowerCase()}.`);
+      if (value('comune')) lines.push(`Zona: ${value('comune')}.`);
+      lines.push('', value('nome') ? `Grazie, ${value('nome')}` : 'Grazie', '', 'Messaggio dal sito canguedil.it');
+      const subject = `Richiesta di sopralluogo: ${work}${value('comune') ? `, ${value('comune')}` : ''}`;
+      window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+      return;
+    }
+    const parts = [`Ciao Cangu Edil, vorrei un sopralluogo per: ${work}.`];
     if (value('quando')) parts.push(`Quando: ${value('quando').toLowerCase()}.`);
     if (value('comune')) parts.push(`Zona: ${value('comune')}.`);
     if (value('nome')) parts.push(`Sono ${value('nome')}.`);
