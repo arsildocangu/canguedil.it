@@ -58,8 +58,8 @@ const site = defineCollection({
       // "cta": how the button under the house names it ("Chiedi un sopralluogo per un altro lavoro")
       other: z.object({ title: z.string(), text: z.string().max(160), cta: z.string() }),
       // The one button under the house
-      // The buttons under the house: the request, and the chosen job's own page
-      ask: z.object({ cta: z.string(), page: z.string() }),
+      // The one button under the house
+      ask: z.object({ cta: z.string() }),
       // The house: its six build phases ("dalla A alla Z") and the hint shown before a job is chosen
       az: z.object({
         alt: z.string(),

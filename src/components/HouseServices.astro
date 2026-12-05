@@ -76,7 +76,7 @@ const PIN: Record<string, [number, number, number]> = {
 const picks = data.items.map((s, i) => {
   const part = PART[s.icon] ?? '';
   const [x, y] = I.at(...(PIN[part] ?? [0, 0, 0]));
-  return { ...s, n: i + 1, part, work: s.title, href: `/${s.page.id}/`, pin: `left:${x.toFixed(2)}%;top:${y.toFixed(2)}%` };
+  return { ...s, n: i + 1, part, work: s.title, pin: `left:${x.toFixed(2)}%;top:${y.toFixed(2)}%` };
 });
 const sides = [picks.slice(0, 3), picks.slice(3)];
 const phases = JSON.stringify(data.az.phases.map((p) => p.title));
@@ -88,7 +88,7 @@ const phases = JSON.stringify(data.az.phases.map((p) => p.title));
       {side.map((s) => (
         <li class="ce-pick" data-part={s.part}>
           <span class="ce-pick__n" aria-hidden="true">{s.n}</span>
-          <h3 class="ce-pick__title"><button type="button" data-pick={s.part} data-work={s.work} data-page={s.href} aria-pressed="false">{s.title}</button></h3>
+          <h3 class="ce-pick__title"><button type="button" data-pick={s.part} data-work={s.work} aria-pressed="false">{s.title}</button></h3>
           <p class="ce-pick__text">{s.text}</p>
         </li>
       ))}
@@ -110,11 +110,7 @@ const phases = JSON.stringify(data.az.phases.map((p) => p.title));
       <h3 class="ce-pick__title"><button type="button" data-pick="altro" data-work={data.other.title} data-cta={data.other.cta} aria-pressed="false">{data.other.title}</button></h3>
       <p class="ce-pick__text">{data.other.text}</p>
     </div>
-    <div class="ce-house__buttons">
-      <a class="ce-btn ce-btn--primary" href="#sopralluogo" data-house-cta>{data.ask.cta}</a>
-      <!-- the chosen job's own page (house.ts shows it once a job with a page is chosen) -->
-      <a class="ce-btn ce-btn--secondary" href="#servizi" data-house-page hidden>{data.ask.page}</a>
-    </div>
+    <a class="ce-btn ce-btn--primary" href="#sopralluogo" data-house-cta>{data.ask.cta}</a>
   </div>
 </div>
 <ul class="ce-house__facts">

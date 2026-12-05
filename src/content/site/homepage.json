@@ -50,13 +50,13 @@
     "items": [
       { "icon": "roof", "page": "tetti-e-facciate", "title": "Tetti e facciate", "text": "Rifacimento e riparazioni del tetto, isolamento, grondaie, linee vita, cappotto e intonaci. Il ponteggio è nostro." },
       { "icon": "renovation", "page": "ristrutturazioni", "title": "Ristrutturazioni", "text": "Appartamenti, case e locali chiavi in mano: bagni, massetti, pavimenti, tramezzi e cartongesso. Gli impianti li coordiniamo noi." },
-      { "icon": "house", "page": "nuove-costruzioni", "title": "Nuove costruzioni", "text": "Case e ampliamenti, dalle fondamenta al tetto: scavi, demolizioni, fognature e allacci." },
+      { "icon": "house", "page": "nuove-costruzioni", "title": "Nuove costruzioni", "text": "Case e ampliamenti, dalle fondamenta al tetto: scavi, fondamenta, fognature e allacci." },
       { "icon": "pool", "page": "piscine", "title": "Piscine", "text": "Piscine interrate e fuori terra: scavo, struttura, impermeabilizzazione, rivestimento e impianto di filtrazione." },
       { "icon": "stone", "page": "lavori-in-pietra", "title": "Lavori in pietra", "text": "Tutto ciò che è in pietra: muri, facciate, rivestimenti e pavimenti, recupero di casali e rustici, cotto." },
       { "icon": "floor", "page": "esterni-e-giardino", "title": "Esterni e giardino", "text": "Pavimentazioni esterne e vialetti, recinzioni, muri di contenimento e drenaggi." }
     ],
     "other": { "title": "Altro lavoro", "text": "Riparazioni, manutenzioni e tutto quello che non vedi qui: raccontacelo.", "cta": "un altro lavoro" },
-    "ask": { "cta": "Chiedi un sopralluogo", "page": "Vedi il lavoro" },
+    "ask": { "cta": "Chiedi un sopralluogo" },
     "az": {
       "alt": "Disegno di una casa che si costruisce: scavo e fondamenta, muri e ponteggio, tetto, impianti e finiture, pavimenti, esterni con muro in pietra e piscina",
       "phases": [
@@ -78,8 +78,8 @@
       "title": "Tutti i lavori",
       "groups": [
         { "title": "Tetti e facciate", "items": ["Rifacimento e riparazione del tetto", "Isolamento", "Grondaie e lattoneria", "Linee vita", "Cappotto termico", "Intonaci"] },
-        { "title": "Ristrutturazioni", "items": ["Ristrutturazioni chiavi in mano", "Bagni", "Massetti", "Pavimenti interni", "Tramezzi e cartongesso", "Impianti coordinati"] },
-        { "title": "Nuove costruzioni", "items": ["Case e ampliamenti", "Scavi", "Demolizioni", "Fognature e allacci"] },
+        { "title": "Ristrutturazioni", "items": ["Ristrutturazioni chiavi in mano", "Demolizioni", "Bagni", "Massetti", "Pavimenti interni", "Tramezzi e cartongesso", "Impianti coordinati"] },
+        { "title": "Nuove costruzioni", "items": ["Case e ampliamenti", "Scavi e fondamenta", "Muri e strutture", "Fognature e allacci"] },
         { "title": "Piscine", "items": ["Piscine interrate", "Piscine fuori terra", "Struttura e impermeabilizzazione", "Rivestimento e filtrazione"] },
         { "title": "Lavori in pietra", "items": ["Costruzioni in pietra", "Facciate e rivestimenti in pietra", "Pavimenti in pietra", "Recupero di casali e rustici", "Cotto"] },
         { "title": "Esterni e giardino", "items": ["Pavimentazioni esterne e vialetti", "Recinzioni", "Muri di contenimento", "Drenaggi"] }

@@ -34,7 +34,7 @@ Pagina: https://canguedil.it/ristrutturazioni/
 
 ### Nuove costruzioni
 
-Case e ampliamenti, dalle fondamenta al tetto: scavi, demolizioni, fognature e allacci.
+Case e ampliamenti, dalle fondamenta al tetto: scavi, fondamenta, fognature e allacci.
 Pagina: https://canguedil.it/nuove-costruzioni/
 
 ### Piscine
@@ -68,8 +68,8 @@ Pagina: https://canguedil.it/esterni-e-giardino/
 ## Tutti i lavori
 
 - Tetti e facciate: Rifacimento e riparazione del tetto, Isolamento, Grondaie e lattoneria, Linee vita, Cappotto termico, Intonaci
-- Ristrutturazioni: Ristrutturazioni chiavi in mano, Bagni, Massetti, Pavimenti interni, Tramezzi e cartongesso, Impianti coordinati
-- Nuove costruzioni: Case e ampliamenti, Scavi, Demolizioni, Fognature e allacci
+- Ristrutturazioni: Ristrutturazioni chiavi in mano, Demolizioni, Bagni, Massetti, Pavimenti interni, Tramezzi e cartongesso, Impianti coordinati
+- Nuove costruzioni: Case e ampliamenti, Scavi e fondamenta, Muri e strutture, Fognature e allacci
 - Piscine: Piscine interrate, Piscine fuori terra, Struttura e impermeabilizzazione, Rivestimento e filtrazione
 - Lavori in pietra: Costruzioni in pietra, Facciate e rivestimenti in pietra, Pavimenti in pietra, Recupero di casali e rustici, Cotto
 - Esterni e giardino: Pavimentazioni esterne e vialetti, Recinzioni, Muri di contenimento, Drenaggi
