@@ -1,6 +1,7 @@
 // Servizi: the house in the middle of the six jobs (HouseServices.astro).
 // - It builds itself once per visit, phase by phase, when it comes on screen ("dalla A alla Z").
-// - Tapping a job lights up its part and rebuilds it; "Nuove costruzioni" rebuilds the whole house.
+// - Tapping a job (its card or its numbered pin) lights up its parts and rebuilds the main one;
+//   "Nuove costruzioni" rebuilds the whole house.
 // - The one button below opens the site-visit form with that job already chosen (event "ce:preselect").
 // With reduced motion the house stays finished and a job only lights up its part.
 
@@ -15,8 +16,10 @@ export function house() {
     g,
     from: Number(g.dataset.from),
     to: Number(g.dataset.to ?? 99),
-    part: g.dataset.part ?? ''
+    parts: (g.dataset.parts ?? '').split(' ').filter(Boolean),
+    build: g.dataset.build ?? ''
   }));
+  const pins = Array.from(root.querySelectorAll<HTMLElement>('[data-pin]'));
   const picks = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-pick]'));
   const caption = root.querySelector<HTMLElement>('[data-house-caption]');
   const detail = root.querySelector<HTMLElement>('[data-house-detail]');
@@ -44,7 +47,7 @@ export function house() {
   const rebuild = async (part: string) => {
     const id = ++run;
     showPhase(6);
-    const mine = layers.filter((l) => l.part === part && l.to === 99);
+    const mine = layers.filter((l) => l.build === part);
     mine.forEach((l) => l.g.classList.remove('is-in'));
     await sleep(380);
     if (id === run) mine.forEach((l) => l.g.classList.add('is-in'));
@@ -58,16 +61,22 @@ export function house() {
       b.setAttribute('aria-pressed', String(on));
       b.closest('.ce-pick')?.classList.toggle('is-on', on);
     });
-    layers.forEach((l) => l.g.classList.toggle('is-on', l.part === part));
+    layers.forEach((l) => l.g.classList.toggle('is-lit', l.parts.includes(part)));
+    pins.forEach((p) => p.classList.toggle('is-on', p.dataset.pin === part));
     if (caption) caption.textContent = button.textContent ?? '';
     if (detail) detail.textContent = button.closest('.ce-pick')?.querySelector('.ce-pick__text')?.textContent ?? '';
     // on phones the jobs are under the house: bring the house back into view
-    if (stage && window.matchMedia('(max-width: 620px)').matches) stage.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
+    if (stage && window.matchMedia('(max-width: 640px)').matches) stage.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
     if (reduced) return;
     if (part === 'nuove') void build((p) => `${p} · ${phases[p - 1] ?? ''}`);
     else void rebuild(part);
   };
   picks.forEach((b) => b.addEventListener('click', () => choose(b)));
+  // the pins on the drawing choose the same job as their card
+  pins.forEach((p) => p.addEventListener('click', () => {
+    const b = picks.find((x) => x.dataset.pick === p.dataset.pin);
+    if (b) choose(b);
+  }));
 
   // The button takes the chosen job to the form (the link itself scrolls to it)
   cta?.addEventListener('click', () => {

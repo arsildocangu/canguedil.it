@@ -66,9 +66,15 @@ export function iso(K = 14) {
       + `<path class="ln tree" d="M${f(bx - 26)} ${f(by - 24)}c-4 -12 8 -20 16 -16c4 -10 20 -8 22 2c10 -2 16 10 8 16c2 8 -8 12 -14 8c-6 6 -20 6 -24 -2c-8 2 -12 -4 -8 -8z"/>`;
   };
 
+  /** Where a point lands, as a percentage of the viewBox (for HTML placed over the drawing). Call after drawing. */
+  const at = (x: number, y: number, z: number, pad = 8) => {
+    const sx = (x - y) * C * K, sy = (x + y) * 0.5 * K - z * K;
+    return [((sx - minX + pad) / (maxX - minX + pad * 2)) * 100, ((sy - minY + pad) / (maxY - minY + pad * 2)) * 100] as const;
+  };
+
   /** The viewBox around everything drawn so far. */
   const viewBox = (pad = 8) =>
     `${(minX - pad).toFixed(0)} ${(minY - pad).toFixed(0)} ${(maxX - minX + pad * 2).toFixed(0)} ${(maxY - minY + pad * 2).toFixed(0)}`;
 
-  return { face, line, dashed, box, winY, winX, pool, cypress, olive, viewBox };
+  return { face, line, dashed, box, winY, winX, pool, cypress, olive, viewBox, at };
 }
