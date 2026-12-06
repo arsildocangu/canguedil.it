@@ -136,7 +136,6 @@ if (request) {
       event.preventDefault();
       const message = request.querySelector<HTMLTextAreaElement>('textarea');
       request.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-      history.replaceState(null, '', '#sopralluogo');
       if (window.matchMedia('(pointer: fine)').matches) {
         window.setTimeout(() => { message?.focus({ preventScroll: true }); message?.setSelectionRange(message.value.length, message.value.length); }, reduced ? 0 : 700);
       }

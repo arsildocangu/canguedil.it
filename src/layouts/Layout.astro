@@ -157,6 +157,10 @@ const schema = { '@context': 'https://schema.org', '@graph': [business, website,
 
   <!-- js class for enhancements; a theme chosen in the footer (light or dark) applies before the first paint -->
   <script is:inline>document.documentElement.classList.add('js');try{var t=localStorage.getItem('ce-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <!-- A reload starts from the top: no jump back to where the visitor was, nor to a section left in the address
+       (#contatti). The browser's own restoring stays off (Chrome decides it before the page loads); a link opened
+       from elsewhere still goes to its section, and back/forward return to where the visitor was (kept here). -->
+  <script is:inline>try{var n=performance.getEntriesByType('navigation')[0],t=n&&n.type,k='ce-y'+location.pathname;if('scrollRestoration' in history)history.scrollRestoration='manual';if(t==='reload'&&location.hash)history.replaceState(history.state,'',location.pathname+location.search);if(t==='back_forward'){var y=+sessionStorage.getItem(k);if(y)addEventListener('load',function(){scrollTo(0,y);});}addEventListener('pagehide',function(){try{sessionStorage.setItem(k,String(Math.round(scrollY)));}catch(e){}});}catch(e){}</script>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
 </head>
 <body class="ce">
