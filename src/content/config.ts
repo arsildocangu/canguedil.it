@@ -100,7 +100,8 @@ const site = defineCollection({
       }),
       when: z.array(z.string()).min(2),
       // In the form, between the job and the description: problems in people's own words; one tap writes it in
-      problems: z.object({ title: z.string(), items: z.array(z.string()).min(2).max(8) })
+      // items with no job chosen; byJob: the suggestions for each job of the select (key = the job's title)
+      problems: z.object({ title: z.string(), items: z.array(z.string()).min(2).max(8), byJob: z.record(z.string(), z.array(z.string()).min(2).max(8)) })
     }),
 
     // Two cards, no numbers: Google (reviews and job photos) and Instagram

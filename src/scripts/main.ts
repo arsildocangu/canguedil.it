@@ -99,6 +99,7 @@ if (request) {
     const work = (event as CustomEvent<string>).detail;
     if (!workSelect || !Array.from(workSelect.options).some((o) => o.value === work)) return;
     workSelect.value = work;
+    showProblems();
     workSelect.classList.remove('is-preset');
     void workSelect.offsetWidth;
     workSelect.classList.add('is-preset');
@@ -108,6 +109,15 @@ if (request) {
   // the cursor waits after it for the details
   const chips = Array.from(request.querySelectorAll<HTMLButtonElement>('[data-problem]'));
   const text = request.querySelector<HTMLTextAreaElement>('textarea');
+  // The suggestions follow the job: each job has its own set, the general set shows when none is chosen
+  function showProblems() {
+    const job = workSelect?.value ?? '';
+    const sets = Array.from(request!.querySelectorAll<HTMLElement>('[data-problems-for]'));
+    const match = sets.some((s) => s.dataset.problemsFor === job) ? job : '';
+    sets.forEach((s) => { s.hidden = s.dataset.problemsFor !== match; });
+  }
+  workSelect?.addEventListener('change', showProblems);
+  showProblems();
   chips.forEach((chip) => chip.addEventListener('click', () => {
     if (!text) return;
     const problem = chip.dataset.problem ?? '';

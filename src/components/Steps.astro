@@ -37,9 +37,12 @@ const f = data.form;
       </div>
       <div class="ce-field">
         <span class="ce-request__label" id="ce-problemi">{data.problems.title}</span>
-        <div class="ce-chips" role="group" aria-labelledby="ce-problemi">
-          {data.problems.items.map((p) => <button type="button" class="ce-chip" data-problem={p} aria-controls="ce-messaggio" aria-pressed="false">{p}</button>)}
-        </div>
+        <!-- One set of suggestions per job; the chosen job's set shows (main.ts), the general one when none is chosen -->
+        {[['', data.problems.items] as const, ...jobs.map((j) => [j, data.problems.byJob[j] ?? data.problems.items] as const)].map(([job, items]) => (
+          <div class="ce-chips" role="group" aria-labelledby="ce-problemi" data-problems-for={job} hidden={job !== (preselect ?? '')}>
+            {items.map((p) => <button type="button" class="ce-chip" data-problem={p} aria-controls="ce-messaggio" aria-pressed="false">{p}</button>)}
+          </div>
+        ))}
       </div>
       <div class="ce-field">
         <label for="ce-messaggio">{f.message}</label>
@@ -80,6 +83,7 @@ const f = data.form;
   /* Problems: one tap writes it at the start of the description (main.ts) */
   .ce-request__label { font-weight: 600; font-size: 15px; }
   .ce-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .ce-chips[hidden] { display: none; }
   .ce-chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-4); border: 1.5px solid var(--blu); border-radius: var(--radius-pill);
     background: var(--carta); color: var(--blu); font: 600 15px/1.2 var(--font-body); cursor: pointer; transition: background-color .15s, color .15s; }
   .ce-chip:hover { background: var(--azzurro-chiaro); }

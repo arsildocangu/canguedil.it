@@ -2,7 +2,11 @@
 html { scroll-behavior: smooth; scroll-padding-top: calc(88px + env(safe-area-inset-top, 0px)); -webkit-text-size-adjust: 100%; }
 /* the sticky header is 84px tall (with its button), 62px up to 520px: what a link scrolls to stops 4px under it at every width */
 @media (max-width: 520px) { html { scroll-padding-top: calc(66px + env(safe-area-inset-top, 0px)); } }
-body { margin: 0; overflow-x: hidden; }
+/* Nothing may widen the page: phones (iOS Safari, Chrome, Firefox) let you drag a wider page sideways, and they keep the
+   width an animation once reached (the crane in "Chi siamo" brings its label in from off screen) even after it ends.
+   The viewport hides it, the body and every section with a scene clip it, without becoming scroll containers. */
+html { overflow-x: hidden; }
+body { margin: 0; overflow-x: clip; }
 img { max-width: 100%; }
 .ce-wrap { width: 100%; max-width: 1200px; margin-inline: auto; padding-left: max(var(--space-5), env(safe-area-inset-left, 0px)); padding-right: max(var(--space-5), env(safe-area-inset-right, 0px)); }
 .ce-section { padding-block: var(--space-9); }
@@ -10,7 +14,10 @@ img { max-width: 100%; }
 @media (max-width: 760px) {
   .ce-wrap { padding-left: max(var(--space-4), env(safe-area-inset-left, 0px)); padding-right: max(var(--space-4), env(safe-area-inset-right, 0px)); }
   .ce-section { padding-block: var(--space-8); }
+  /* phones: a title and its first block share the screen */
+  .ce-section > .ce-wrap { gap: var(--space-5); }
 }
+@media (max-width: 520px) { .ce-section { padding-block: var(--space-7); } }
 .ce-skip { position: absolute; left: -9999px; top: 8px; z-index: 50; padding: var(--space-3) var(--space-4); background: var(--blu); color: var(--on-blu); }
 .ce-skip:focus { left: 8px; }
 
@@ -80,7 +87,7 @@ a.ce-service:hover { transform: translateY(-3px); }
 /* Phone action bar: "Chiama" apart, one wide "Chiedi un sopralluogo" */
 .ce-mobilebar { display: none; }
 @media (max-width: 520px) {
-  .ce-mobilebar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; background: var(--bar-bg); border-top: 1px solid var(--bar-line); padding: var(--space-2) max(var(--space-2), env(safe-area-inset-right, 0px)) calc(var(--space-2) + env(safe-area-inset-bottom, 0px)) max(var(--space-2), env(safe-area-inset-left, 0px)); gap: var(--space-2); box-shadow: 0 -6px 18px rgba(0, 0, 0, .28); }
+  .ce-mobilebar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; overflow: clip; background: var(--bar-bg); border-top: 1px solid var(--bar-line); padding: var(--space-2) max(var(--space-2), env(safe-area-inset-right, 0px)) calc(var(--space-2) + env(safe-area-inset-bottom, 0px)) max(var(--space-2), env(safe-area-inset-left, 0px)); gap: var(--space-2); box-shadow: 0 -6px 18px rgba(0, 0, 0, .28); }
   .ce-mobilebar a { display: flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 52px; padding: 0 var(--space-4); color: var(--on-notte); text-decoration: none; font-size: 16px; font-weight: 600; border-radius: var(--radius-s); }
   .ce-mobilebar a svg { width: 22px; height: 22px; flex: none; }
   /* "Chiama" is a real button too: an outline, so it reads as one even alone */
@@ -296,6 +303,11 @@ a.ce-service:hover { transform: translateY(-3px); }
 @media (max-height: 560px) and (orientation: landscape) and (max-width: 760px) {
   .ce-house__canvas { max-width: min(620px, max(160px, calc((100svh - 282px - env(safe-area-inset-bottom, 0px)) * 1.5))); }
 }
+/* phones held upright: the services title, the house and its caption fit one screen between the header and the bar
+   (430px: the header, the title block, the caption, the bar and the gaps), never smaller than 240px */
+@media (max-width: 520px) and (orientation: portrait) {
+  .ce-house__canvas { max-width: min(620px, max(240px, calc((100svh - 430px - env(safe-area-inset-bottom, 0px)) * 1.5))); }
+}
 /* at rest (no JavaScript, reduced motion) the house is finished, as at the end of the build: no scaffolding */
 .ce-house [data-to] { display: none; }
 @media (prefers-reduced-motion: no-preference) { .js .ce-house [data-to] { display: inline; } }
@@ -311,7 +323,16 @@ a.ce-service:hover { transform: translateY(-3px); }
 .ce-who__lead { margin: 0; font-size: 20px; line-height: 30px; font-weight: 600; max-width: 52ch; }
 .ce-who__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
 /* one column only on phones, like the other grids; from 621px the three drawings stay side by side */
-@media (max-width: 620px) { .ce-who__list { grid-template-columns: 1fr; } }
+/* phones: one row each, small drawing beside its name, so the three fit one screen instead of three */
+@media (max-width: 620px) {
+  .ce-who { margin-top: var(--space-6); }
+  .ce-who__list { grid-template-columns: 1fr; gap: var(--space-3); }
+  .ce-who__item { grid-template-columns: 112px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: var(--space-4); row-gap: 2px; align-content: center; }
+  .ce-who__draw { grid-row: span 2; align-self: center; padding: var(--space-2); }
+  .ce-who__item b { align-self: end; }
+  .ce-who__item span { align-self: start; }
+  .ce-who__item b:last-child { grid-row: span 2; align-self: center; }
+}
 @media (min-width: 621px) and (max-width: 760px) { .ce-who__list { gap: var(--space-4); } }
 .ce-who__item { display: grid; gap: var(--space-2); align-content: start; }
 .ce-who__draw { aspect-ratio: 4 / 3; max-width: 100%; display: grid; place-items: center; padding: var(--space-3); background: var(--azzurro-chiaro); border: 1px solid var(--line); border-top: 3px solid var(--azzurro); }
@@ -320,8 +341,8 @@ a.ce-service:hover { transform: translateY(-3px); }
 .ce-who__item span { font-size: 15px; line-height: 22px; color: var(--ink-muted); }
 
 /* "Cantiere sui titoli" (cantiere.ts): figures in the drawings' line, over the section for a few seconds */
-[data-cantiere] { position: relative; }
-[data-cantiere].is-cantiere { overflow: hidden; }
+[data-cantiere] { position: relative; overflow-x: clip; }
+[data-cantiere].is-cantiere { overflow-y: clip; }
 .ce-fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; overflow: visible; }
 .ce-fx .ln { stroke: var(--draw-line); stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .ce-fx .thin { stroke-width: 1; }

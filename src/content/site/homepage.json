@@ -116,8 +116,17 @@
     },
     "when": ["Il prima possibile", "Entro 3 mesi", "Sto valutando"],
     "problems": {
-      "title": "Hai un problema?",
-      "items": ["Infiltrazioni dal tetto", "Terrazzo che perde", "Umidità e muffa", "Crepe nei muri", "Intonaco che si stacca", "Grondaie che perdono"]
+      "title": "Di cosa si tratta?",
+      "items": ["Infiltrazioni dal tetto", "Terrazzo che perde", "Umidità e muffa", "Crepe nei muri", "Intonaco che si stacca", "Grondaie che perdono"],
+      "byJob": {
+        "Tetti e facciate": ["Infiltrazioni dal tetto", "Tetto da rifare", "Tegole rotte o spostate", "Grondaie che perdono", "Intonaco che si stacca", "Cappotto termico", "Linea vita"],
+        "Ristrutturazioni": ["Casa da ristrutturare", "Bagno da rifare", "Pavimenti da cambiare", "Pareti da spostare", "Umidità e muffa", "Crepe nei muri", "Impianti da rifare"],
+        "Nuove costruzioni": ["Casa nuova", "Ampliamento della casa", "Scavi e fondamenta", "Fognatura e allacci"],
+        "Piscine": ["Piscina interrata", "Piscina fuori terra", "Piscina che perde", "Rivestimento da rifare"],
+        "Lavori in pietra": ["Muro in pietra", "Facciata in pietra", "Pavimento in pietra o cotto", "Casale o rustico da recuperare"],
+        "Esterni e giardino": ["Vialetto o cortile", "Recinzione", "Muro di contenimento", "Acqua che ristagna", "Terrazzo che perde"],
+        "Altro lavoro": ["Piccola riparazione", "Manutenzione", "Crepe nei muri", "Umidità e muffa"]
+      }
     }
   },
 
